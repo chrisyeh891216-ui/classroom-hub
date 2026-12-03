@@ -3,6 +3,7 @@ import { FISH_MAX_SIZE, Student } from '../../types';
 import { getTaipeiDateString } from '../../utils/date';
 import { drawVirtual, unlockedRarities, VIRTUAL_DRAW_COST } from '../../services/fishService';
 import { RARITIES } from '../../types';
+import FishProgress from './FishProgress';
 import PixelFish, { FISH_STAGES, stageOf } from './PixelFish';
 
 /** 白板點魚跳出的個人卡：成長、吃飽、積分；兩個獎池（實體獎品、虛寶點心），不需密碼 */
@@ -21,12 +22,10 @@ export default function FishCard({ student: s, code, onClose }: { student: Stude
         <h2 className="text-3xl font-black">{s.seatNumber} 號 {s.name}{s.role ? `・${s.role}` : ''}</h2>
         <PixelFish seat={s.seatNumber} level={s.fish?.size} color={s.fish?.color} role={s.role} pixel={12} />
         <p className="text-xl">{FISH_STAGES[stageOf(s.fish?.size)].name}・等級 {s.fish?.size || 1} / {FISH_MAX_SIZE}</p>
-        <p className="text-lg">{fed ? '🍚 今天吃飽了' : '今天還沒吃主食'}・點心 {s.fish?.snacks || 0} 份</p>
+        <p className="text-lg">{fed ? '🍚 今天吃飽了' : '今天還沒吃主食'}</p>
+        <FishProgress s={s} />
         <div className="text-center">
           <p>能抽到：{unlockedRarities(s.fish?.size).map((k) => RARITIES.find((r) => r.key === k)!.label).join('、')}</p>
-          {stageOf(s.fish?.size) < 4 && (
-            <p className="text-sm text-stone-500">長成「{FISH_STAGES[stageOf(s.fish?.size) + 1].name}」可解鎖「{RARITIES[stageOf(s.fish?.size) + 1].label}」</p>
-          )}
         </div>
         <div className="flex gap-8 text-center">
           <div><div className="text-4xl font-black">{s.currentPoints}</div><div className="text-sm text-stone-500">目前積分</div></div>

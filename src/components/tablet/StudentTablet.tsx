@@ -4,6 +4,7 @@ import { drawVirtual, feedSnack, setFishColor, VIRTUAL_DRAW_COST } from '../../s
 import { FISH_MAX_SIZE, Student, Subject, SUBJECTS } from '../../types';
 import { classGrade } from '../../services/quizService';
 import QuizView from './QuizView';
+import FishProgress from '../board/FishProgress';
 import { getTaipeiDateString } from '../../utils/date';
 import PixelFish, { FISH_COLORS, FISH_STAGES, stageOf } from '../board/PixelFish';
 import { useBoardClass } from '../board/useBoardClass';
@@ -36,6 +37,7 @@ export default function StudentTablet({ code }: { code: string | null }) {
         {growing && <p className="text-4xl font-black text-yellow-500">長大了！</p>}
         <p className="text-2xl">{FISH_STAGES[stageOf(me.fish?.size)].name}・等級 {me.fish?.size || 1} / {FISH_MAX_SIZE}　</p>
         <p className="text-xl">{me.fish?.fedDate === getTaipeiDateString() ? '🍚 今天吃飽了' : '😵 今天還沒吃主食（完成作業、訂正、運動）'}</p>
+        <FishProgress s={me} />
         <button className="bg-orange-500 px-6 py-3 text-2xl text-[#fbf8f1]"
           onClick={() => feedSnack(me.id).then(() => { setGrowing(true); setMsg(''); }, (e) => setMsg(e.message))}>
           餵點心升級（剩 {me.fish?.snacks || 0} 份）
