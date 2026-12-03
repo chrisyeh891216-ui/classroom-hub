@@ -22,11 +22,12 @@ export default function FishTank({ students, code }: { students: Student[]; code
   useEffect(() => {
     let raf = 0;
     const tick = () => {
+      const eggs = students.filter((s) => stageOf(s.fish?.size) === 0);
       students.forEach((s, i) => {
         const el = els.current[s.id];
         if (!el) return;
         if (stageOf(s.fish?.size) === 0) { // 蛋：沉底
-          el.style.left = `${4 + ((i * 41) % 88)}%`; el.style.top = ''; el.style.bottom = '4%';
+          el.style.left = `${2 + (eggs.indexOf(s) * 92) / Math.max(1, eggs.length)}%`; el.style.top = ''; el.style.bottom = '4%';
           return;
         }
         const m = (swims.current[s.id] ||= seed(i));
