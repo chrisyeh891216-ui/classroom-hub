@@ -96,7 +96,8 @@ export interface ClassDoc {
   teacherUid: string;
   publicToken: string;
   wonRewards?: StudentWonReward[]; // 全班保留之班級星獎品庫清單 (支援班級使用)
-  boardState?: BoardState; // 白板即時顯示狀態（老師手機控制）
+  boardState?: BoardState;
+  checkers?: Partial<Record<DailyTaskKey, string[]>>; // 每日任務檢核員（學生 id） // 白板即時顯示狀態（老師手機控制）
   createdAt: number;
   updatedAt?: number;
 }
@@ -163,6 +164,7 @@ export interface DailyTask {
   correction: boolean;
   lap: boolean;
   completeBonus: boolean;
+  checkedBy?: Partial<Record<DailyTaskKey, string>>; // 每一項是誰勾的（老師或檢核員姓名）
   updatedAt?: number;
 }
 
@@ -259,3 +261,10 @@ export interface FishState {
 export const FISH_MAX_SIZE = 10;
 export const SNACK_COST = 10; // 餵一次點心花費的目前積分
 export const DEFAULT_FISH: FishState = { size: 1 };
+
+export type DailyTaskKey = 'homework' | 'correction' | 'lap';
+export const DAILY_TASKS: { key: DailyTaskKey; label: string }[] = [
+  { key: 'homework', label: '作業' },
+  { key: 'correction', label: '訂正' },
+  { key: 'lap', label: '運動' },
+];

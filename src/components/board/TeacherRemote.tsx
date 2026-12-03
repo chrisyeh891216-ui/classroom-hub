@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
-import { saveBoardState } from '../../services/boardService';
+import { saveBoardState, saveCheckers } from '../../services/boardService';
+import DailyCheckGrid from './DailyCheckGrid';
 import {
   addClassBonus, addGroupBonus, adjustStudentPoints, payoutWeeklySalary, subscribeGroups, updateStudent,
 } from '../../services/dataService';
-import { EMPTY_BOARD_STATE, Student, StudentGroup } from '../../types';
+import { DAILY_TASKS, DailyTaskKey, EMPTY_BOARD_STATE, Student, StudentGroup } from '../../types';
 import { useBoardClass } from './useBoardClass';
 
-type Mode = 'correction' | 'missing' | 'plus' | 'minus' | 'role' | 'pin';
+type Mode = 'daily' | 'checker' | 'correction' | 'missing' | 'plus' | 'minus' | 'role' | 'pin';
 const MODES: { key: Mode; label: string; color: string }[] = [
+  { key: 'daily', label: '每日任務', color: 'bg-emerald-600' },
+  { key: 'checker', label: '檢核員', color: 'bg-teal-700' },
   { key: 'correction', label: '訂正', color: 'bg-rose-500' },
   { key: 'missing', label: '缺交', color: 'bg-amber-500' },
   { key: 'plus', label: '個人 +1', color: 'bg-indigo-600' },
@@ -20,7 +23,8 @@ const MODES: { key: Mode; label: string; color: string }[] = [
 export default function TeacherRemote({ code }: { code: string | null }) {
   const { cls, students, error } = useBoardClass(code);
   const [groups, setGroups] = useState<StudentGroup[]>([]);
-  const [mode, setMode] = useState<Mode>('correction');
+  const [mode, setMode] = useState<Mode>('daily');
+  const [task, setTask] = useState<DailyTaskKey>('homework');
   const [draft, setDraft] = useState<string | null>(null);
   const [toast, setToast] = useState('');
 
@@ -44,6 +48,9 @@ export default function TeacherRemote({ code }: { code: string | null }) {
     } else if (mode === 'plus' || mode === 'minus') {
       adjustStudentPoints(cls.id, s.id, mode === 'plus' ? 1 : -1);
       setToast(`${n} 號 ${s.name} ${mode === 'plus' ? '+1' : '−1'}`);
+    } else if (mode === 'checker') {
+      const list = cls.checkers?.[task] || [];
+      saveCheckers(cls.id, { ...cls.checkers, [task]: list.includes(s.id) ? list.filter((x) => x !== s.id) : [...list, s.id] });
     } else if (mode === 'role') {
       const role = prompt(`${n} 號 ${s.name} 的幹部職務（留空表示取消）`, s.role || '');
       if (role !== null) updateStudent(cls.id, s.id, { role: role.trim() });
@@ -54,6 +61,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
 
   const isOn = (s: Student) =>
     mode === 'correction' || mode === 'missing' ? state[mode].includes(s.seatNumber)
+      : mode === 'checker' ? !!cls.checkers?.[task]?.includes(s.id)
       : mode === 'role' ? !!s.role : mode === 'pin' ? !!s.pin : false;
   const active = MODES.find((m) => m.key === mode)!;
 
@@ -98,6 +106,16 @@ export default function TeacherRemote({ code }: { code: string | null }) {
         <button className="rounded-lg bg-indigo-600 px-4 text-[#fbf8f1]" onClick={() => { save({ announcement: draft ?? '' }); setDraft(null); }}>發布</button>
       </div>
 
+      {(mode === 'daily' || mode === 'checker') && (
+        <div className="mb-3 flex gap-2">
+          {DAILY_TASKS.map((t) => (
+            <button key={t.key} onClick={() => setTask(t.key)}
+              className={`flex-1 rounded-full border border-stone-300 py-1 ${task === t.key ? 'bg-stone-700 text-[#fbf8f1]' : 'bg-white'}`}>{t.label}</button>
+          ))}
+        </div>
+      )}
+      {mode === 'checker' && <p className="mb-2 text-sm text-stone-500">點座號指定或取消「{DAILY_TASKS.find((t) => t.key === task)!.label}」檢核員。</p>}
+      {mode === 'daily' ? <DailyCheckGrid classId={cls.id} students={students} task={task} by="老師" /> : (
       <div className="grid grid-cols-5 gap-2">
         {students.map((s) => (
           <button key={s.id} onClick={() => tapSeat(s)}
@@ -107,6 +125,8 @@ export default function TeacherRemote({ code }: { code: string | null }) {
           </button>
         ))}
       </div>
+      )}
+      {mode === 'daily' && <p className="mt-2 text-xs text-stone-500">格子下方顯示是誰勾的；再點一次即可撤銷。</p>}
       {(mode === 'correction' || mode === 'missing') && (
         <button className="mt-4 w-full rounded-lg bg-stone-200 py-2" onClick={() => save({ [mode]: [] })}>清空{active.label}名單</button>
       )}

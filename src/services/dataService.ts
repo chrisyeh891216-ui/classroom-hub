@@ -633,7 +633,8 @@ export function subscribeTodayDailyTasks(
 export async function toggleDailyTask(
   classId: string,
   studentId: string,
-  taskKey: 'homework' | 'correction' | 'lap'
+  taskKey: 'homework' | 'correction' | 'lap',
+  checkedBy: string = '老師'
 ) {
   const today = getTaipeiDateString();
   const taskId = `${classId}_${studentId}_${today}`;
@@ -697,6 +698,7 @@ export async function toggleDailyTask(
 
     transaction.set(taskRef, {
       ...newTask,
+      checkedBy: { ...(prevTask.checkedBy || {}), [taskKey]: newTask[taskKey] ? checkedBy : '' },
       updatedAt: Date.now(),
     });
 
