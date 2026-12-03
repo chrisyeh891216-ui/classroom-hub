@@ -63,12 +63,16 @@ export const FISH_COLORS: { name: string; hex: string }[] = [
   { name: '湖水', hex: '#3fb3b0' }, { name: '草綠', hex: '#6cb85a' }, { name: '銀白', hex: '#cfd6dc' },
 ];
 
-/** 幹部配件：依職務名稱決定，畫在魚頭上方（O=深色、Y=金、R=紅） */
-const ACCESSORIES: { match: RegExp; rows: string[] }[] = [
-  { match: /班長/, rows: ['Y.Y.Y', 'YYYYY', 'YRYRY'] }, // 皇冠
-  { match: /副班長/, rows: ['.Y.Y.', 'YYYYY', 'YYYYY'] },
-  { match: /股長|長/, rows: ['.OOO.', 'OOOOO', 'RRRRR'] }, // 帽子
-  { match: /.+/, rows: ['.....', '.R.R.', '..R..'] }, // 其他職務：領結
+/** 幹部配件：依職務名稱比對，畫在魚頭上方（Y金 R紅 O深 B木 W白 L藍） */
+const ACCESSORIES: { match: RegExp; name: string; rows: string[] }[] = [
+  { match: /副班長/, name: '小皇冠', rows: ['.....', '.Y.Y.', 'YYYYY', 'YYYYY'] },
+  { match: /班長/, name: '皇冠', rows: ['Y.Y.Y', 'YYYYY', 'YRYRY', 'YYYYY'] },
+  { match: /體育/, name: '運動頭帶', rows: ['.....', '.....', '.....R', 'RWRRRR'] },
+  { match: /學藝/, name: '鉛筆', rows: ['..RR.', '..YY.', '..YY.', '..BO.'] },
+  { match: /衛生/, name: '掃把', rows: ['..B..', '..B..', '.YYY.', 'YYYYY'] },
+  { match: /午餐/, name: '廚師帽', rows: ['.WWW.', 'WWWWW', 'WWWWW', '.OOO.'] },
+  { match: /值日/, name: '值日鴨舌帽', rows: ['.....', '.LLL.', 'LLLLL', 'LLLLLLL'] },
+  { match: /.+/, name: '領結', rows: ['.....', '.....', '.R.R.', '..R..'] },
 ];
 /** 等級 1~10 對應五個階段，每兩級一個階段 */
 export const stageOf = (level = 1) => Math.min(4, Math.floor((Math.max(1, level) - 1) / 2));
@@ -83,7 +87,7 @@ export default function PixelFish({ seat, level = 1, pixel = 4, color, role }: {
   const { shape } = FISH_STAGES[stageOf(level)];
   const base = FISH_COLORS[(color ?? seat) % FISH_COLORS.length].hex;
   const acc = role ? ACCESSORIES.find((a) => a.match.test(role))?.rows : undefined;
-  const top = 3; // 上方留給配件的列數
+  const top = 4; // 上方留給配件的列數
   // 外圍補一格，空白但貼著身體的格子畫深色描邊
   const w = shape[0].length + 2, h = shape.length + 2 + top;
   const at = (x: number, y: number) => shape[y - 1 - top]?.[x - 1] ?? '.';
@@ -100,10 +104,17 @@ export default function PixelFish({ seat, level = 1, pixel = 4, color, role }: {
     if (fill) cells.push(<rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={fill} />);
   }
   // 配件畫在頭頂（翻轉前的左側＝頭）
+  // 配件貼齊頭頂：找配件所在欄位中身體最上緣
+  const ax = 3;
+  const headTop = acc ? Math.min(...[...acc[acc.length - 1]].map((_, rx) => {
+    for (let y = 0; y < h; y++) if (at(ax + rx, y) !== '.') return y;
+    return h;
+  })) : 0;
+  const ay = Math.max(0, headTop - (acc?.length ?? 0) + 1);
   acc?.forEach((row, ry) => [...row].forEach((c, rx) => {
     if (c === '.') return;
-    cells.push(<rect key={`a${rx}-${ry}`} x={2 + rx} y={ry + 1} width={1} height={1}
-      fill={{ Y: '#e8b83a', R: '#c0473a', O: '#2b2118' }[c]} />);
+    cells.push(<rect key={`a${rx}-${ry}`} x={ax + rx} y={ay + ry} width={1} height={1}
+      fill={{ Y: '#e8b83a', R: '#c0473a', O: '#2b2118', B: '#8a5a32', W: '#f4efe4', L: '#4f7fc0' }[c]} />);
   }));
   return (
     <svg width={w * pixel} height={h * pixel} viewBox={`0 0 ${w} ${h}`} shapeRendering="crispEdges" style={{ transform: 'scaleX(-1)' }}>
