@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { updateStudent } from '../../services/dataService';
-import { feedSnack } from '../../services/fishService';
+import { feedSnack, setFishColor } from '../../services/fishService';
 import { FISH_MAX_SIZE, SNACK_COST, Student } from '../../types';
 import { getTaipeiDateString } from '../../utils/date';
-import PixelFish, { FISH_STAGES, stageOf } from '../board/PixelFish';
+import PixelFish, { FISH_COLORS, FISH_STAGES, stageOf } from '../board/PixelFish';
 import { useBoardClass } from '../board/useBoardClass';
 
 /** 學生端（掃白板 QR 進入）：點自己的魚 → 輸入四位數密碼（第一次登入即設定）→ 看自己的魚 */
@@ -25,7 +25,7 @@ export default function StudentTablet({ code }: { code: string | null }) {
         <h1 className="text-3xl font-bold">{me.seatNumber} 號 {me.name}</h1>
         <style>{`@keyframes grow{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-8deg)}70%{transform:scale(.9)}100%{transform:scale(1)}}`}</style>
         <div style={growing ? { animation: 'grow 1.2s ease-out' } : undefined} onAnimationEnd={() => setGrowing(false)}>
-          <PixelFish seat={me.seatNumber} level={me.fish?.size} pixel={16} />
+          <PixelFish seat={me.seatNumber} level={me.fish?.size} color={me.fish?.color} role={me.role} pixel={16} />
         </div>
         {growing && <p className="text-4xl font-black text-yellow-500">長大了！</p>}
         <p className="text-2xl">{FISH_STAGES[stageOf(me.fish?.size)].name}・等級 {me.fish?.size || 1} / {FISH_MAX_SIZE}　目前積分 {me.currentPoints}</p>
@@ -35,6 +35,13 @@ export default function StudentTablet({ code }: { code: string | null }) {
           餵點心升級（{SNACK_COST} 分）
         </button>
         {msg && <p className="text-rose-600">{msg}</p>}
+        <div className="flex flex-wrap justify-center gap-2">
+          {FISH_COLORS.map((c, i) => (
+            <button key={c.name} title={c.name} onClick={() => setFishColor(me, i)}
+              className={`h-10 w-10 border-4 ${(me.fish?.color ?? me.seatNumber % FISH_COLORS.length) === i ? 'border-stone-900' : 'border-transparent'}`}
+              style={{ background: c.hex }} />
+          ))}
+        </div>
         <p className="text-xl">累計積分 {me.totalPoints}</p>
         <a className="bg-indigo-600 px-6 py-3 text-2xl text-[#fbf8f1]" href={`?view=student&class=${encodeURIComponent(code!)}&seat=${me.seatNumber}`}>去抽獎</a>
         <button className="bg-slate-800 px-6 py-3 text-white" onClick={() => { setLoggedIn(false); setPicked(null); setPin(''); }}>登出</button>
@@ -69,7 +76,7 @@ export default function StudentTablet({ code }: { code: string | null }) {
       <div className="grid grid-cols-3 gap-4 sm:grid-cols-5">
         {students.map((s) => (
           <button key={s.id} onClick={() => setPicked(s)} className="flex flex-col items-center gap-1">
-            <PixelFish seat={s.seatNumber} level={s.fish?.size} pixel={5} />
+            <PixelFish seat={s.seatNumber} level={s.fish?.size} color={s.fish?.color} role={s.role} pixel={5} />
             <span className="bg-stone-900/80 px-2 text-sm text-[#fbf8f1]">{s.seatNumber} {s.name}</span>
           </button>
         ))}

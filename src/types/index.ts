@@ -257,6 +257,7 @@ export interface FishState {
   fedDate?: string; // 最近吃到主食（每日三項任務全完成）的日期 YYYY-MM-DD
   settledDate?: string; // 已結算到哪一天（之前沒吃主食的上課日會縮小）
   grewAt?: number; // 最近一次長大的時間，白板用來顯示發光
+  color?: number; // 學生自選的魚色（FISH_COLORS 索引）
 }
 export const FISH_MAX_SIZE = 10;
 export const SNACK_COST = 10; // 餵一次點心花費的目前積分

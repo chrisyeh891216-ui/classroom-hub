@@ -17,7 +17,7 @@ export default function FishCard({ student: s, code, onClose }: { student: Stude
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50" onClick={onClose}>
       <div className="flex w-[28rem] flex-col items-center gap-4 border border-stone-300 bg-[#fbf8f1] p-8" onClick={(e) => e.stopPropagation()}>
         <h2 className="text-3xl font-black">{s.seatNumber} 號 {s.name}{s.role ? `・${s.role}` : ''}</h2>
-        <PixelFish seat={s.seatNumber} level={s.fish?.size} pixel={12} />
+        <PixelFish seat={s.seatNumber} level={s.fish?.size} color={s.fish?.color} role={s.role} pixel={12} />
         <p className="text-xl">{FISH_STAGES[stageOf(s.fish?.size)].name}・等級 {s.fish?.size || 1} / {FISH_MAX_SIZE}</p>
         <p className="text-lg">{fed ? '🍚 今天吃飽了' : '今天還沒吃主食'}</p>
         <div className="flex gap-8 text-center">

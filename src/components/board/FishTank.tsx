@@ -18,7 +18,7 @@ export default function FishTank({ students, code }: { students: Student[]; code
             className="flex flex-col items-center"
             style={{ animation: `swim ${3 + (i % 4)}s ease-in-out infinite` }}>
             <div className={now - (s.fish?.grewAt || 0) < 15000 ? 'animate-pulse drop-shadow-[0_0_12px_#fde047]' : ''}>
-              <PixelFish seat={s.seatNumber} level={s.fish?.size} pixel={4 + (s.fish?.size || 1) / 3} />
+              <PixelFish seat={s.seatNumber} level={s.fish?.size} color={s.fish?.color} role={s.role} pixel={4 + (s.fish?.size || 1) / 3} />
             </div>
             <span className="bg-slate-900 px-2 text-2xl font-bold text-white">{s.seatNumber}</span>
           </button>

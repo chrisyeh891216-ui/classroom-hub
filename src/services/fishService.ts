@@ -51,3 +51,8 @@ export function stapleUpdate(s: Student, allDone: boolean, today: string): FishS
   const fish = { ...DEFAULT_FISH, ...s.fish };
   return { ...fish, fedDate: allDone ? today : fish.fedDate === today ? undefined : fish.fedDate };
 }
+
+/** 學生自己挑魚的顏色 */
+export async function setFishColor(s: Student, color: number) {
+  await updateDoc(doc(db, 'students', s.id), { fish: { ...DEFAULT_FISH, ...s.fish, color } });
+}
