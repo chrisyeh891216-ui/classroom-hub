@@ -72,7 +72,7 @@ import {
   deleteEntireClass,
 } from './services/dataService';
 
-import { HomePage } from './components/HomePage';
+import EntryHome, { entryUrl, rememberEntry, takeEntryPending } from './components/EntryHome';
 import { TeacherClassHub } from './components/TeacherClassHub';
 import { StudentDrawView } from './components/StudentDrawView';
 import { Navbar } from './components/Navbar';
@@ -290,6 +290,11 @@ export default function App() {
       isMounted = false;
     };
   }, [currentTeacherUid, currentTeacherEmail, urlClassQuery]);
+
+  // 從首頁入口登入完成後，自動前往選班級
+  useEffect(() => {
+    if (viewMode === 'home' && isTeacherLoggedIn && takeEntryPending()) navigateTo('teacher_hub');
+  }, [viewMode, isTeacherLoggedIn]);
 
   // 4. View-aware & on-demand Firestore subscriptions (drastically cuts daily read consumption)
   const activeClassId = currentClass?.id;
@@ -668,15 +673,14 @@ export default function App() {
   if (viewMode === 'home') {
     return (
       <>
-        <HomePage
-          onSelectRole={handleSelectRole}
-          isTeacherLoggedIn={isTeacherLoggedIn}
-          teacherEmail={currentTeacherEmail}
-          teacherName={currentClass?.teacherName || teacherClasses[0]?.teacherName}
-          classesList={allSystemClasses}
-          onSearchAndEnterClass={handleSearchAndEnterClass}
-          onOpenAuth={handleOpenAuth}
+        <EntryHome
+          loggedIn={isTeacherLoggedIn}
           onLogout={handleLogout}
+          onEnter={(e) => {
+            rememberEntry(e);
+            if (isTeacherLoggedIn) { takeEntryPending(); navigateTo('teacher_hub'); }
+            else handleOpenAuth('login');
+          }}
         />
 
         <AuthModal
@@ -748,6 +752,8 @@ export default function App() {
           teacherEmail={currentTeacherEmail || ''}
           classes={teacherClasses}
           onSelectClass={(cls) => {
+            const url = entryUrl(cls.code || cls.id);
+            if (url) { window.location.href = url; return; }
             setCurrentClass(cls);
             navigateTo('teacher', cls.code || cls.id);
           }}

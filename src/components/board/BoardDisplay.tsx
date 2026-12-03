@@ -44,9 +44,9 @@ export default function BoardDisplay({ code }: { code: string | null }) {
         </div>
       </div>
       <footer className="flex items-end justify-end gap-3 text-slate-500">
-        <span>學生平板掃描登入</span>
+        <span>學生掃描練習</span>
         <QRCodeSVG value={remoteUrl.replace('view=remote', 'view=tablet')} size={140} />
-        <span>老師手機遙控</span>
+        <span>教師後台</span>
         <QRCodeSVG value={remoteUrl} size={72} />
       </footer>
     </div>

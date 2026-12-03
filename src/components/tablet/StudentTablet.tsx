@@ -6,7 +6,7 @@ import { getTaipeiDateString } from '../../utils/date';
 import PixelFish, { FISH_STAGES, stageOf } from '../board/PixelFish';
 import { useBoardClass } from '../board/useBoardClass';
 
-/** 學生平板端：點座號 → 輸入四位數密碼（第一次登入即設定）→ 看自己的魚 */
+/** 學生端（掃白板 QR 進入）：點自己的魚 → 輸入四位數密碼（第一次登入即設定）→ 看自己的魚 */
 export default function StudentTablet({ code }: { code: string | null }) {
   const { cls, students, error } = useBoardClass(code);
   const [picked, setPicked] = useState<Student | null>(null);
@@ -62,11 +62,14 @@ export default function StudentTablet({ code }: { code: string | null }) {
   }
 
   return (
-    <div className="min-h-screen bg-sky-100 p-4">
-      <h1 className="mb-4 text-2xl font-bold">{cls.className}・選你的座號</h1>
-      <div className="grid grid-cols-5 gap-3 sm:grid-cols-8">
+    <div className="min-h-screen p-4" style={{ background: 'linear-gradient(#7dd3fc 0 15%,#38bdf8 15% 40%,#0284c7 40% 70%,#075985 70%)' }}>
+      <h1 className="mb-4 text-2xl font-bold text-[#fbf8f1]">{cls.className}・點你的魚</h1>
+      <div className="grid grid-cols-3 gap-4 sm:grid-cols-5">
         {students.map((s) => (
-          <button key={s.id} onClick={() => setPicked(s)} className="aspect-square bg-white text-3xl font-bold shadow">{s.seatNumber}</button>
+          <button key={s.id} onClick={() => setPicked(s)} className="flex flex-col items-center gap-1">
+            <PixelFish seat={s.seatNumber} level={s.fish?.size} pixel={5} />
+            <span className="bg-stone-900/80 px-2 text-sm text-[#fbf8f1]">{s.seatNumber} {s.name}</span>
+          </button>
         ))}
       </div>
     </div>
