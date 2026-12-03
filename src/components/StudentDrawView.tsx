@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   ArrowLeft,
   Sparkles,
@@ -78,6 +78,13 @@ export const StudentDrawView: React.FC<StudentDrawViewProps> = React.memo(({
     () => [...safeStudents].sort((a, b) => a.seatNumber - b.seatNumber),
     [safeStudents]
   );
+  // 從白板魚缸點魚進來時，網址帶 seat=座號，直接選到該生
+  useEffect(() => {
+    const seat = Number(new URLSearchParams(window.location.search).get('seat'));
+    const hit = seat ? safeStudents.find((s) => s.seatNumber === seat) : undefined;
+    if (hit && !selectedStudentId) setSelectedStudentId(hit.id);
+  }, [safeStudents]);
+
   const currentStudent = selectedStudentId
     ? safeStudents.find((s) => s.id === selectedStudentId) || null
     : null;
