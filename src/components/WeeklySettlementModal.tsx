@@ -190,7 +190,7 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-50/60 backdrop-blur-xs">
       <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700 max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700 shrink-0">
@@ -205,7 +205,7 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer"
+            className="p-1 text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -221,8 +221,8 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
             }}
             className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
               activeTab === 'salary'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                ? 'bg-indigo-600 text-stone-800 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300'
             }`}
           >
             <Coins className="w-4 h-4" />
@@ -237,8 +237,8 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
             }}
             className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
               activeTab === 'subject'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                ? 'bg-indigo-600 text-stone-800 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -300,7 +300,7 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
                     type="button"
                     disabled={isPayingSalary || roleStudents.length === 0}
                     onClick={handleSalaryPayoutClick}
-                    className="px-4 py-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 disabled:opacity-50 rounded-lg shadow-xs transition-colors cursor-pointer"
+                    className="px-4 py-2 text-xs font-bold text-stone-800 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 rounded-lg shadow-xs transition-colors cursor-pointer"
                   >
                     {isPayingSalary ? '發放中...' : '發放本週俸祿 (+3分)'}
                   </button>
@@ -313,7 +313,7 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
                   目前幹部名單（共 {roleStudents.length} 位）：
                 </h4>
                 {roleStudents.length === 0 ? (
-                  <p className="text-xs text-slate-400 italic py-2">
+                  <p className="text-xs text-stone-500 italic py-2">
                     目前沒有學生設定職位。可在學生卡右上角「⋯」設定職位。
                   </p>
                 ) : (
@@ -358,7 +358,7 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
                 <button
                   type="submit"
                   disabled={isAddingSubject || !newSubjectName.trim()}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-lg hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-stone-800 bg-stone-50 dark:bg-slate-100 dark:text-slate-900 rounded-lg hover:bg-stone-200 disabled:opacity-50 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>新增科目</span>
@@ -404,7 +404,7 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
                           <button
                             type="button"
                             onClick={() => onDeleteSubject(subject.id)}
-                            className="p-1 text-slate-400 hover:text-rose-500 rounded-md cursor-pointer"
+                            className="p-1 text-stone-500 hover:text-rose-500 rounded-md cursor-pointer"
                             title="刪除此科目"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -417,7 +417,7 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
                           <span>禮貌度: {evalRecord.politeness ? '✓ 達標' : '✗ 未達標'}</span>
                           <span>踴躍度: {evalRecord.enthusiasm ? '✓ 達標' : '✗ 未達標'}</span>
                           <span>讀書態度: {evalRecord.attitude ? '✓ 達標' : '✗ 未達標'}</span>
-                          <span className="ml-auto text-[10px] text-slate-400">
+                          <span className="ml-auto text-[10px] text-stone-500">
                             {formatTaipeiDateTime(evalRecord.awardedAt || 0)}
                           </span>
                         </div>
@@ -445,7 +445,7 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
                               type="button"
                               disabled={isSubmittingThis}
                               onClick={() => handleSubmitEvaluation(subject)}
-                              className="px-4 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg shadow-xs transition-colors cursor-pointer"
+                              className="px-4 py-1.5 text-xs font-bold text-stone-800 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg shadow-xs transition-colors cursor-pointer"
                             >
                               {isSubmittingThis ? '結算中...' : '提交本週評分'}
                             </button>
@@ -465,7 +465,7 @@ export const WeeklySettlementModal: React.FC<WeeklySettlementModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg cursor-pointer"
+            className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg cursor-pointer"
           >
             關閉
           </button>

@@ -99,7 +99,7 @@ export const StudentCard: React.FC<StudentCardProps> = React.memo(({
               className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                 wonCount > 0
                   ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 shadow-2xs'
-                  : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-stone-300'
               }`}
               title={`點進去背面：獎品存摺（目前保留 ${wonCount} 件獎品，可增減）`}
             >
@@ -110,7 +110,7 @@ export const StudentCard: React.FC<StudentCardProps> = React.memo(({
             <button
               type="button"
               onClick={handleEditClick}
-              className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md transition-colors shrink-0 cursor-pointer"
+              className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-md transition-colors shrink-0 cursor-pointer"
               title="學生管理選單"
               aria-label="學生管理選單"
             >
@@ -165,7 +165,7 @@ export const StudentCard: React.FC<StudentCardProps> = React.memo(({
             className={`p-1.5 rounded-lg border flex flex-col items-center justify-center transition-all duration-75 active:scale-90 cursor-pointer ${
               homework
                 ? 'bg-emerald-500 text-white border-emerald-600 dark:bg-emerald-600 dark:border-emerald-500 shadow-xs font-bold'
-                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/60 hover:border-slate-300'
+                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-stone-300/60 hover:border-slate-300'
             }`}
           >
             <span className="text-xs font-semibold mb-0.5">作業</span>
@@ -185,7 +185,7 @@ export const StudentCard: React.FC<StudentCardProps> = React.memo(({
             className={`p-1.5 rounded-lg border flex flex-col items-center justify-center transition-all duration-75 active:scale-90 cursor-pointer ${
               correction
                 ? 'bg-emerald-500 text-white border-emerald-600 dark:bg-emerald-600 dark:border-emerald-500 shadow-xs font-bold'
-                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/60 hover:border-slate-300'
+                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-stone-300/60 hover:border-slate-300'
             }`}
           >
             <span className="text-xs font-semibold mb-0.5">訂正</span>
@@ -205,7 +205,7 @@ export const StudentCard: React.FC<StudentCardProps> = React.memo(({
             className={`p-1.5 rounded-lg border flex flex-col items-center justify-center transition-all duration-75 active:scale-90 cursor-pointer ${
               lap
                 ? 'bg-emerald-500 text-white border-emerald-600 dark:bg-emerald-600 dark:border-emerald-500 shadow-xs font-bold'
-                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/60 hover:border-slate-300'
+                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-stone-300/60 hover:border-slate-300'
             }`}
           >
             <span className="text-xs font-semibold mb-0.5">操場</span>
@@ -240,7 +240,7 @@ export const StudentCard: React.FC<StudentCardProps> = React.memo(({
             type="button"
             disabled={student.currentPoints <= 0}
             onClick={() => handlePointChange(-1)}
-            className="py-1.5 px-3 text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 disabled:opacity-30 disabled:cursor-not-allowed rounded-lg transition-all active:scale-90 text-center cursor-pointer"
+            className="py-1.5 px-3 text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-stone-300 disabled:opacity-30 disabled:cursor-not-allowed rounded-lg transition-all active:scale-90 text-center cursor-pointer"
             title="減 1 分"
           >
             −

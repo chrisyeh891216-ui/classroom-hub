@@ -74,7 +74,7 @@ export const CreateClassModal: React.FC<CreateClassModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-100/80 backdrop-blur-md animate-in fade-in duration-150">
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
         <div className="text-center space-y-2">
           <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60 flex items-center justify-center text-2xl mx-auto shadow-inner">
@@ -141,7 +141,7 @@ export const CreateClassModal: React.FC<CreateClassModalProps> = ({
           <div className="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/80 text-xs space-y-1">
             <div className="flex justify-between items-center text-indigo-900 dark:text-indigo-200 font-bold">
               <span>🏷️ 班級代碼預覽：</span>
-              <span className="font-mono text-sm font-black px-2 py-0.5 bg-indigo-600 text-white rounded-lg">
+              <span className="font-mono text-sm font-black px-2 py-0.5 bg-indigo-600 text-stone-800 rounded-lg">
                 {generatedCode || '請輸入'}
               </span>
             </div>
@@ -152,7 +152,7 @@ export const CreateClassModal: React.FC<CreateClassModalProps> = ({
 
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-              自訂班級顯示名稱 <span className="text-slate-400 text-[10px] font-normal">（選填，預設為 {defaultDisplayName}）</span>
+              自訂班級顯示名稱 <span className="text-stone-500 text-[10px] font-normal">（選填，預設為 {defaultDisplayName}）</span>
             </label>
             <input
               type="text"
@@ -174,7 +174,7 @@ export const CreateClassModal: React.FC<CreateClassModalProps> = ({
             <button
               type="submit"
               disabled={loading || !generatedCode}
-              className="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-black shadow-lg shadow-indigo-500/20 transition-transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-stone-800 text-sm font-black shadow-lg shadow-indigo-500/20 transition-transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? (
                 <>

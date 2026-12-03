@@ -25,13 +25,13 @@ export const PersonalDrawConfirmModal: React.FC<PersonalDrawConfirmModalProps> =
   const actualError = drawError || error;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-50/60 backdrop-blur-xs">
       <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700 text-center">
         <div className="flex justify-end">
           <button
             onClick={onClose}
             disabled={isDrawing}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer"
+            className="p-1 text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -67,7 +67,7 @@ export const PersonalDrawConfirmModal: React.FC<PersonalDrawConfirmModalProps> =
             type="button"
             disabled={isDrawing}
             onClick={onConfirm}
-            className="py-2.5 px-4 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 rounded-xl shadow-xs transition-transform active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+            className="py-2.5 px-4 text-xs font-bold text-stone-800 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 rounded-xl shadow-xs transition-transform active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
           >
             {isDrawing ? (
               <span>抽獎中...</span>
@@ -106,13 +106,13 @@ export const ClassDrawConfirmModal: React.FC<ClassDrawConfirmModalProps> = ({
   const actualError = drawError || error;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-50/60 backdrop-blur-xs">
       <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700 text-center">
         <div className="flex justify-end">
           <button
             onClick={onClose}
             disabled={isDrawing}
-            className="p-1 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer"
+            className="p-1 text-stone-500 hover:text-slate-600 rounded-lg cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -148,7 +148,7 @@ export const ClassDrawConfirmModal: React.FC<ClassDrawConfirmModalProps> = ({
             type="button"
             disabled={isDrawing}
             onClick={onConfirm}
-            className="py-2.5 px-4 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 rounded-xl shadow-xs transition-transform active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+            className="py-2.5 px-4 text-xs font-bold text-stone-800 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 rounded-xl shadow-xs transition-transform active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
           >
             {isDrawing ? (
               <span>抽獎中...</span>

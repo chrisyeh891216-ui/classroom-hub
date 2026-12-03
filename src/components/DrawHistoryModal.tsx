@@ -47,16 +47,16 @@ export const DrawHistoryModal: React.FC<DrawHistoryModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-50/60 backdrop-blur-xs animate-in fade-in">
       <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-3xl w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700 max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700 shrink-0 gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <History className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+            <History className="w-5 h-5 text-[#8a7a66] dark:text-purple-400" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
               抽獎歷史紀錄
             </h2>
-            <span className="text-xs text-slate-400">({safeHistory.length} 筆)</span>
+            <span className="text-xs text-stone-500">({safeHistory.length} 筆)</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -68,14 +68,14 @@ export const DrawHistoryModal: React.FC<DrawHistoryModalProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/60 dark:hover:bg-purple-900/80 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
                 title="將歷史所有抽獎紀錄全數比對並同步回學生背包與全班大獎庫"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-purple-600' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-[#8a7a66]' : ''}`} />
                 <span>{isSyncing ? '全面同步中...' : '一鍵同步歷史至存摺'}</span>
               </button>
             )}
 
             <button
               onClick={onClose}
-              className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer"
+              className="p-1 text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -89,7 +89,7 @@ export const DrawHistoryModal: React.FC<DrawHistoryModalProps> = ({
             <button
               type="button"
               onClick={() => setSyncFeedback(null)}
-              className="text-purple-600 hover:text-purple-800 cursor-pointer"
+              className="text-[#8a7a66] hover:text-purple-800 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -99,7 +99,7 @@ export const DrawHistoryModal: React.FC<DrawHistoryModalProps> = ({
         {/* Content */}
         <div className="overflow-y-auto py-3 flex-1">
           {safeHistory.length === 0 ? (
-            <div className="p-12 text-center text-slate-400 text-sm">
+            <div className="p-12 text-center text-stone-500 text-sm">
               尚無抽獎紀錄
             </div>
           ) : (
@@ -121,7 +121,7 @@ export const DrawHistoryModal: React.FC<DrawHistoryModalProps> = ({
                     return (
                       <tr
                         key={item.id}
-                        className="hover:bg-slate-50/70 dark:hover:bg-slate-700/30 transition-colors"
+                        className="hover:bg-slate-50/70 dark:hover:bg-stone-300/30 transition-colors"
                       >
                         <td className="py-2.5 px-3 whitespace-nowrap text-slate-500 dark:text-slate-400 font-mono text-[11px]">
                           {formatTaipeiDateTime(item.timestamp)}
@@ -177,7 +177,7 @@ export const DrawHistoryModal: React.FC<DrawHistoryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg cursor-pointer"
+            className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg cursor-pointer"
           >
             關閉
           </button>

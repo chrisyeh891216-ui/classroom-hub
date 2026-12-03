@@ -210,7 +210,7 @@ export const ClassGroupsSection: React.FC<ClassGroupsSectionProps> = ({
             <button
               type="button"
               onClick={() => onOpenGroupModal()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-stone-300 text-slate-800 dark:text-slate-200 text-xs font-bold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>自訂新增小組</span>

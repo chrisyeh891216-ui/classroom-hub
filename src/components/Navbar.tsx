@@ -105,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => setIsClassMenuOpen(false)}
                   />
                   <div className="absolute top-full left-0 mt-2 z-50 w-72 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-2 space-y-1 animate-in fade-in zoom-in-95">
-                    <div className="px-3 py-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                    <div className="px-3 py-1.5 text-[11px] font-bold text-stone-500 uppercase tracking-wider flex items-center justify-between">
                       <span>我的所有班級</span>
                       <span className="font-mono text-indigo-500">{teacherClasses.length} 班</span>
                     </div>
@@ -124,8 +124,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                               }}
                               className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors cursor-pointer ${
                                 isCurrent
-                                  ? 'bg-indigo-600 text-white font-black'
-                                  : 'hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold'
+                                  ? 'bg-indigo-600 text-stone-800 font-black'
+                                  : 'hover:bg-slate-100 dark:hover:bg-stone-300 text-slate-700 dark:text-slate-200 font-semibold'
                               }`}
                             >
                               <div className="truncate pr-2">
@@ -144,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         })}
                       </div>
                     ) : (
-                      <div className="px-3 py-2 text-xs text-slate-400">目前尚無其他班級</div>
+                      <div className="px-3 py-2 text-xs text-stone-500">目前尚無其他班級</div>
                     )}
 
                     <div className="border-t border-slate-200 dark:border-slate-700 my-1 pt-1 space-y-1">
@@ -169,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             setIsClassMenuOpen(false);
                             onOpenCreateClass();
                           }}
-                          className="w-full text-left px-3 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold flex items-center gap-2 transition-colors cursor-pointer"
+                          className="w-full text-left px-3 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-stone-300 font-semibold flex items-center gap-2 transition-colors cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5 text-emerald-500" />
                           <span>建立新班級</span>
@@ -182,7 +182,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           setIsClassMenuOpen(false);
                           onGoToHome();
                         }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-medium flex items-center gap-2 transition-colors cursor-pointer"
+                        className="w-full text-left px-3 py-2 rounded-xl text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300 font-medium flex items-center gap-2 transition-colors cursor-pointer"
                       >
                         <Home className="w-3.5 h-3.5 text-amber-500" />
                         <span>返回系統首頁</span>
@@ -199,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenClassBonus}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
               <Award className="w-4 h-4 text-amber-500" />
               <span>全班加分</span>
@@ -208,7 +208,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenWeeklySettlement}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4 text-blue-500" />
               <span>週結算</span>
@@ -217,7 +217,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenRewardPool}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
               <PackageOpen className="w-4 h-4 text-emerald-500" />
               <span>獎池管理</span>
@@ -226,16 +226,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenDrawHistory}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
-              <History className="w-4 h-4 text-purple-500" />
+              <History className="w-4 h-4 text-[#8a7a66]" />
               <span>抽獎紀錄</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenParentShare}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
               <Share2 className="w-4 h-4 text-cyan-500" />
               <span>家長排行榜</span>
@@ -246,7 +246,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={onGoToStudentDraw}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/60 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
-              <Monitor className="w-4 h-4 text-purple-500" />
+              <Monitor className="w-4 h-4 text-[#8a7a66]" />
               <span>白板抽獎</span>
             </button>
 
@@ -281,7 +281,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={onOpenSettings}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-stone-300 rounded-lg transition-colors cursor-pointer"
                   title="班級與網址設定"
                 >
                   <Settings className="w-3.5 h-3.5 text-slate-500" />
@@ -301,7 +301,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white rounded-lg transition-colors shadow-xs whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-stone-800 bg-stone-50 hover:bg-stone-200 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white rounded-lg transition-colors shadow-xs whitespace-nowrap cursor-pointer"
               >
                 <LogIn className="w-4 h-4" />
                 <span>教師登入</span>

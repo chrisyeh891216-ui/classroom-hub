@@ -88,7 +88,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = React.memo(({ students = 
                 return (
                   <tr
                     key={student.id}
-                    className="hover:bg-slate-50/70 dark:hover:bg-slate-700/30 transition-colors"
+                    className="hover:bg-slate-50/70 dark:hover:bg-stone-300/30 transition-colors"
                   >
                     <td className="py-3 px-4 sm:px-6 text-center font-bold">
                       {getRankBadge(rank)}

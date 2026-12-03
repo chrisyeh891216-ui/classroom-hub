@@ -59,7 +59,7 @@ export const DrawCelebrationModal: React.FC<DrawCelebrationModalProps> = ({
   const displayName = isClassStar ? '全班獎勵' : actualStudentName || '同學';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-100/80 backdrop-blur-md animate-in fade-in zoom-in-95 duration-200">
       <div
         className={`bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-8 text-center shadow-2xl border-2 ${rarityInfo.borderColor} relative overflow-hidden`}
       >
@@ -69,7 +69,7 @@ export const DrawCelebrationModal: React.FC<DrawCelebrationModalProps> = ({
           <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase bg-slate-100 dark:bg-slate-800 shadow-xs mb-2">
             <span className="text-base">{rarityInfo.emoji}</span>
             <span className={rarityInfo.colorClass}>{rarityInfo.label}</span>
-            <span className="text-slate-400 dark:text-slate-500 font-mono text-[10px]">
+            <span className="text-stone-500 dark:text-slate-500 font-mono text-[10px]">
               {rarityInfo.enLabel}
             </span>
           </div>
@@ -117,7 +117,7 @@ export const DrawCelebrationModal: React.FC<DrawCelebrationModalProps> = ({
             type="button"
             onClick={onClose}
             autoFocus
-            className="w-full py-3.5 px-6 text-sm font-black text-white bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 rounded-xl shadow-md active:scale-95 transition-transform cursor-pointer"
+            className="w-full py-3.5 px-6 text-sm font-black text-stone-800 bg-stone-50 hover:bg-stone-200 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 rounded-xl shadow-md active:scale-95 transition-transform cursor-pointer"
           >
             完成
           </button>

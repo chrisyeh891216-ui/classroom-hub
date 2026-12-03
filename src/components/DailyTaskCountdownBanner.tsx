@@ -66,7 +66,7 @@ export const DailyTaskCountdownBanner: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowDetail(!showDetail)}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-white/60 dark:hover:bg-stone-300/60 transition-colors cursor-pointer"
             title="查看加分保留與重置機制說明"
           >
             <HelpCircle className="w-4 h-4" />

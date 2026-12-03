@@ -65,7 +65,7 @@ export const ClassBonusModal: React.FC<ClassBonusModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-50/60 backdrop-blur-xs">
       <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
           <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-lg">
@@ -74,7 +74,7 @@ export const ClassBonusModal: React.FC<ClassBonusModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg"
+            className="p-1 text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg"
           >
             <X className="w-5 h-5" />
           </button>
@@ -111,7 +111,7 @@ export const ClassBonusModal: React.FC<ClassBonusModalProps> = ({
                 type="button"
                 disabled={isSubmitting || studentCount === 0}
                 onClick={() => handleQuickAdd(8, '全班競賽 🥈 第二名獎勵 +8')}
-                className="p-2.5 text-xs font-bold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl transition-all active:scale-95 disabled:opacity-50 text-center"
+                className="p-2.5 text-xs font-bold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/60 hover:bg-slate-200 dark:hover:bg-stone-300 border border-slate-300 dark:border-slate-600 rounded-xl transition-all active:scale-95 disabled:opacity-50 text-center"
               >
                 <div className="text-base">🥈</div>
                 <div>第二名 +8</div>
@@ -181,14 +181,14 @@ export const ClassBonusModal: React.FC<ClassBonusModalProps> = ({
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg"
+                className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg"
               >
                 取消
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting || !customAmount}
-                className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition-colors disabled:opacity-50"
+                className="px-5 py-2 text-xs font-bold text-stone-800 bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? '加分中...' : '確認加分'}
               </button>

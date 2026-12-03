@@ -35,7 +35,7 @@ export const ParentShareModal: React.FC<ParentShareModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-50/60 backdrop-blur-xs">
       <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
           <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-lg">
@@ -44,7 +44,7 @@ export const ParentShareModal: React.FC<ParentShareModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer"
+            className="p-1 text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -77,8 +77,8 @@ export const ParentShareModal: React.FC<ParentShareModalProps> = ({
                 onClick={() => handleCopy('parent', parentUrl)}
                 className={`inline-flex items-center gap-1 px-4 py-2 text-xs font-bold rounded-lg transition-colors shrink-0 cursor-pointer ${
                   copiedType === 'parent'
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-cyan-600 hover:bg-cyan-700 text-white'
+                    ? 'bg-emerald-600 text-stone-800'
+                    : 'bg-cyan-600 hover:bg-cyan-700 text-stone-800'
                 }`}
               >
                 {copiedType === 'parent' ? (
@@ -112,8 +112,8 @@ export const ParentShareModal: React.FC<ParentShareModalProps> = ({
                 onClick={() => handleCopy('student', studentUrl)}
                 className={`inline-flex items-center gap-1 px-4 py-2 text-xs font-bold rounded-lg transition-colors shrink-0 cursor-pointer ${
                   copiedType === 'student'
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-purple-600 hover:bg-purple-700 text-white'
+                    ? 'bg-emerald-600 text-stone-800'
+                    : 'bg-[#8a7a66] hover:bg-purple-700 text-stone-800'
                 }`}
               >
                 {copiedType === 'student' ? (
@@ -147,7 +147,7 @@ export const ParentShareModal: React.FC<ParentShareModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg cursor-pointer"
+              className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg cursor-pointer"
             >
               完成
             </button>

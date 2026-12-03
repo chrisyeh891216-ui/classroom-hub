@@ -268,7 +268,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-50/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[90vh] overflow-y-auto">
         {/* Header with Tabs */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
@@ -280,7 +280,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <h2 className="text-lg font-black text-slate-900 dark:text-white leading-tight">
                 {mode === 'register' ? '創建教師帳號' : '導師登入'}
               </h2>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-stone-500">
                 {mode === 'register' ? '免費註冊並開通專屬班級系統' : '管理學生名冊、任務與獎勵池'}
               </p>
             </div>
@@ -288,7 +288,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors cursor-pointer"
+            className="p-1.5 text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-xl transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -305,7 +305,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             className={`py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               mode === 'login'
                 ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-stone-900'
             }`}
           >
             <LogIn className="w-3.5 h-3.5" />
@@ -319,8 +319,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             }}
             className={`py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               mode === 'register'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-indigo-600 text-stone-800 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-stone-900'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -351,7 +351,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 教師姓名 / 稱謂 <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
-                <UserIcon className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <UserIcon className="w-4 h-4 text-stone-500 absolute left-3 top-2.5" />
                 <input
                   type="text"
                   value={teacherName}
@@ -368,7 +368,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 教師電子信箱 <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <Mail className="w-4 h-4 text-stone-500 absolute left-3 top-2.5" />
                 <input
                   type="email"
                   value={registerEmail}
@@ -386,7 +386,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   設定密碼 (至少6碼) <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <Key className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <Key className="w-4 h-4 text-stone-500 absolute left-3 top-2.5" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={registerPassword}
@@ -399,7 +399,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+                    className="absolute right-2.5 top-2.5 text-stone-500 hover:text-slate-600 dark:hover:text-slate-300"
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -411,7 +411,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   確認密碼 <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <Key className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <Key className="w-4 h-4 text-stone-500 absolute left-3 top-2.5" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={confirmPassword}
@@ -484,7 +484,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 px-4 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 px-4 text-sm font-bold text-stone-800 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <span>正在建立教師帳號...</span>
@@ -517,7 +517,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 教師電子信箱
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <Mail className="w-4 h-4 text-stone-500 absolute left-3 top-2.5" />
                 <input
                   type="email"
                   value={loginEmail}
@@ -534,7 +534,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 密碼
               </label>
               <div className="relative">
-                <Key className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <Key className="w-4 h-4 text-stone-500 absolute left-3 top-2.5" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={loginPassword}
@@ -546,7 +546,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+                  className="absolute right-2.5 top-2.5 text-stone-500 hover:text-slate-600 dark:hover:text-slate-300"
                 >
                   {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
@@ -556,7 +556,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-2.5 px-4 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-xl shadow-xs transition-colors mt-2 flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-2.5 px-4 text-sm font-bold text-stone-800 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-xl shadow-xs transition-colors mt-2 flex items-center justify-center gap-1.5 cursor-pointer"
             >
               {isSubmitting ? (
                 <span>登入中...</span>
@@ -589,7 +589,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 type="button"
                 disabled={isSubmitting}
                 onClick={handleQuickDemoLogin}
-                className="w-full py-2 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/80 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/80 hover:bg-slate-200 dark:hover:bg-stone-300 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>⚡ 快速免密碼進入體驗 (示範模式)</span>

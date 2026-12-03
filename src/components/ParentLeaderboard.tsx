@@ -93,7 +93,7 @@ export const ParentLeaderboard: React.FC<ParentLeaderboardProps> = React.memo(({
             {onBackToTeacherView && (
               <button
                 onClick={onBackToTeacherView}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-stone-300 border border-slate-200 dark:border-slate-700 rounded-lg transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>返回首頁</span>
@@ -106,11 +106,11 @@ export const ParentLeaderboard: React.FC<ParentLeaderboardProps> = React.memo(({
         <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
           <div className="p-6 sm:p-8 bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-800 text-white">
             <div className="flex items-center gap-3 mb-2">
-              <div className="p-2.5 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/30">
+              <div className="p-2.5 rounded-xl bg-amber-400/20 text-amber-700 border border-amber-400/30">
                 <Trophy className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                <span className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
                   {teacherName ? `${teacherName} 的班級 · ` : ''}家長專區・唯讀公開榜
                 </span>
                 <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">

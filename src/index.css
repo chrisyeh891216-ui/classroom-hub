@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* 文青風主題：紙質米白底、低飽和大地色、襯線字、細線少陰影 */
 @theme {

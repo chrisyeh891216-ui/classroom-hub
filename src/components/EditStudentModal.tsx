@@ -342,7 +342,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
   const formattedSeat = String(student.seatNumber).padStart(2, '0');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-stone-50/60 backdrop-blur-xs overflow-y-auto">
       <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 my-auto transition-all">
         {/* Header with Title & Close button */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
@@ -351,14 +351,14 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
               {formattedSeat} 號
             </span>
             <span className="truncate">{student.name}</span>
-            <span className="text-xs font-normal text-slate-400 dark:text-slate-500">
+            <span className="text-xs font-normal text-stone-500 dark:text-slate-500">
               個人檔案卡
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg transition-colors cursor-pointer"
             aria-label="關閉"
           >
             <X className="w-5 h-5" />
@@ -439,7 +439,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                     type="button"
                     onClick={() => setIsDeletingConfirm(false)}
                     disabled={isSubmitting}
-                    className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg cursor-pointer"
                   >
                     取消
                   </button>
@@ -447,7 +447,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                     type="button"
                     onClick={handleDelete}
                     disabled={isSubmitting}
-                    className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-xs transition-colors cursor-pointer"
+                    className="px-4 py-2 text-xs font-bold text-stone-800 bg-rose-600 hover:bg-rose-700 rounded-lg shadow-xs transition-colors cursor-pointer"
                   >
                     {isSubmitting ? '刪除中...' : '確認刪除'}
                   </button>
@@ -573,14 +573,14 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                       type="button"
                       onClick={onClose}
                       disabled={isSubmitting}
-                      className="px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg cursor-pointer"
+                      className="px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg cursor-pointer"
                     >
                       取消
                     </button>
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition-colors cursor-pointer"
+                      className="px-4 py-2 text-xs font-bold text-stone-800 bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition-colors cursor-pointer"
                     >
                       {isSubmitting ? '儲存中...' : '儲存變更'}
                     </button>
@@ -615,7 +615,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                     onClick={handleSyncHistory}
                     disabled={isRewardLoading}
                     title="從過去抽獎紀錄同步獎品至此背面"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-stone-300 transition-colors cursor-pointer"
                   >
                     <RotateCw className={`w-3.5 h-3.5 ${isRewardLoading ? 'animate-spin' : ''}`} />
                     <span className="hidden sm:inline">歷史</span>同步
@@ -625,7 +625,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddRewardOpen(!isAddRewardOpen)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-stone-800 shadow-xs transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{isAddRewardOpen ? '收起表單' : '手動發放獎品'}</span>
@@ -647,7 +647,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsAddRewardOpen(false)}
-                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="text-stone-500 hover:text-slate-600 dark:hover:text-slate-200"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -734,7 +734,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                   <button
                     type="submit"
                     disabled={isRewardLoading}
-                    className="px-3.5 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-xs transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 text-xs font-bold text-stone-800 bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-xs transition-colors cursor-pointer"
                   >
                     {isRewardLoading ? '存入中...' : '確認發放存入'}
                   </button>
@@ -746,11 +746,11 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
             <div className="max-h-72 overflow-y-auto pr-1 space-y-2.5">
               {localWonRewards.length === 0 ? (
                 <div className="py-8 px-4 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/30 space-y-2">
-                  <Package className="w-8 h-8 text-slate-400 mx-auto opacity-70" />
+                  <Package className="w-8 h-8 text-stone-500 mx-auto opacity-70" />
                   <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
                     此學生背包目前尚無獎品
                   </p>
-                  <p className="text-[11px] text-slate-400 max-w-xs mx-auto">
+                  <p className="text-[11px] text-stone-500 max-w-xs mx-auto">
                     當學生進行「個人抽獎」或全班抽獎時，抽到的獎品會自動保留在此處；您也可以點擊上方「手動發放獎品」直接存入！
                   </p>
                 </div>
@@ -787,7 +787,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                           <h5
                             className={`text-sm font-bold truncate ${
                               isDepleted
-                                ? 'line-through text-slate-400'
+                                ? 'line-through text-stone-500'
                                 : 'text-slate-900 dark:text-white'
                             }`}
                           >
@@ -801,7 +801,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                           </p>
                         )}
 
-                        <div className="flex items-center gap-2 text-[10px] text-slate-400 dark:text-slate-500">
+                        <div className="flex items-center gap-2 text-[10px] text-stone-500 dark:text-slate-500">
                           {formattedDate && (
                             <span className="flex items-center gap-0.5">
                               <Calendar className="w-3 h-3" />
@@ -823,7 +823,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                           type="button"
                           onClick={() => handleAdjustCount(item.id, -1)}
                           disabled={isDepleted}
-                          className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-90 font-bold text-sm cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-stone-300 text-slate-700 dark:text-slate-200 disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-90 font-bold text-sm cursor-pointer"
                           title="減少 1 件 (例如學生已兌換使用)"
                         >
                           <Minus className="w-3.5 h-3.5" />
@@ -833,7 +833,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                         <span
                           className={`min-w-10 px-2 py-1 text-center rounded-md font-extrabold text-xs tabular-nums border ${
                             isDepleted
-                              ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'
+                              ? 'bg-slate-100 dark:bg-slate-800 text-stone-500 border-slate-200 dark:border-slate-700'
                               : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800'
                           }`}
                         >
@@ -855,10 +855,10 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                           type="button"
                           onClick={() => handleUseRewardItem(item.id, item.name)}
                           disabled={isDepleted}
-                          className="px-2 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-xs active:scale-90 transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="px-2 py-1 rounded-lg bg-[#8a7a66] hover:bg-purple-700 text-stone-800 font-bold text-xs shadow-xs active:scale-90 transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                           title="學生使用此獎品（扣除 1 份，若為 0 則消失）"
                         >
-                          <Check className="w-3 h-3 text-emerald-300" />
+                          <Check className="w-3 h-3 text-emerald-700" />
                           <span>使用</span>
                         </button>
 
@@ -866,7 +866,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDeleteRewardItem(item.id, item.name)}
-                          className="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors ml-0.5 cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center rounded-lg text-stone-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors ml-0.5 cursor-pointer"
                           title="從學生背包中刪除此獎品"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -893,7 +893,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-stone-800 bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition-colors cursor-pointer"
               >
                 完成
               </button>

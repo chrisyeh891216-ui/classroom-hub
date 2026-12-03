@@ -183,7 +183,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-stone-50/60 backdrop-blur-xs">
       <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-xl border border-slate-200 dark:border-slate-700 max-h-[90vh] flex flex-col">
         {/* Modal Top */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700 shrink-0">
@@ -199,7 +199,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
                 type="button"
                 onClick={handleResetDefaults}
                 disabled={isResetting}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer disabled:opacity-50"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer disabled:opacity-50"
                 title="若獎池有缺失或想重設，點此恢復標準獎池"
               >
                 <RotateCcw className={`w-3.5 h-3.5 ${isResetting ? 'animate-spin' : ''}`} />
@@ -208,7 +208,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
             )}
             <button
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg"
+              className="p-1.5 text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg"
             >
               <X className="w-5 h-5" />
             </button>
@@ -231,8 +231,8 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
               onClick={() => setActiveTab('personal')}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                 activeTab === 'personal'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  ? 'bg-indigo-600 text-stone-800 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300'
               }`}
             >
               <span>👤 個人星獎池</span>
@@ -246,8 +246,8 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
               onClick={() => setActiveTab('class')}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                 activeTab === 'class'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  ? 'bg-indigo-600 text-stone-800 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-stone-300'
               }`}
             >
               <span>👥 班級星獎池</span>
@@ -261,7 +261,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
           <button
             type="button"
             onClick={() => openAddForm(activeTab, 'rare')}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg shadow-xs transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-stone-800 bg-indigo-600 hover:bg-indigo-500 rounded-lg shadow-xs transition-colors cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span className="hidden sm:inline">新增自訂獎品</span>
@@ -294,7 +294,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono">
                       機率 {rarity.rate}%
                     </span>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-stone-500">
                       ({tierRewards.length} 項)
                     </span>
                   </div>
@@ -321,7 +321,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
                     <button
                       type="button"
                       onClick={() => openAddForm(activeTab, rarity.key)}
-                      className="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white rounded text-[11px] font-bold shrink-0 cursor-pointer"
+                      className="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-stone-800 rounded text-[11px] font-bold shrink-0 cursor-pointer"
                     >
                       立刻新增
                     </button>
@@ -357,7 +357,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
                           <button
                             type="button"
                             onClick={() => openEditForm(item)}
-                            className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md cursor-pointer transition-colors"
+                            className="p-1.5 text-stone-500 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-md cursor-pointer transition-colors"
                             title="修改獎品"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -365,7 +365,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleDelete(item.id, item.name)}
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-md cursor-pointer transition-colors"
+                            className="p-1.5 text-stone-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-md cursor-pointer transition-colors"
                             title="刪除獎品"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -399,7 +399,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg cursor-pointer"
+              className="px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg cursor-pointer"
             >
               完成關閉
             </button>
@@ -409,7 +409,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
 
       {/* Add / Edit Form Modal */}
       {isFormOpen && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-stone-50/75 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -418,7 +418,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
               </h3>
               <button
                 onClick={() => setIsFormOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-600 rounded-lg"
+                className="p-1 text-stone-500 hover:text-slate-600 rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -660,7 +660,7 @@ export const RewardPoolModal: React.FC<RewardPoolModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 text-xs font-bold text-stone-800 bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? '儲存中...' : '儲存獎品'}
                 </button>

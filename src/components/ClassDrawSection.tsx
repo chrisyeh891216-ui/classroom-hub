@@ -146,16 +146,16 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
       )}
 
       {/* Draw Trigger Box */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-700/50 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-gradient-to-r from-stone-100 via-stone-100 to-stone-200 text-stone-800 rounded-2xl p-6 sm:p-8 shadow-md border border-stone-300/50 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/20 text-amber-700 border border-amber-500/30 rounded-full text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>全班同心協力</span>
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2 justify-center md:justify-start">
+          <h2 className="text-2xl font-bold tracking-tight text-stone-800 flex items-center gap-2 justify-center md:justify-start">
             <span>🎁 全班抽獎 (班級星)</span>
           </h2>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-stone-700">
             每位學生消耗 20 班級積分，抽取全班共享之「班級星」大獎！
           </p>
         </div>
@@ -167,15 +167,15 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
             onClick={handleOpen}
             className={`w-full md:w-auto px-8 py-4 text-base font-bold rounded-xl transition-all flex items-center justify-center gap-3 ${
               allEligible
-                ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg hover:shadow-emerald-500/25 active:scale-95 cursor-pointer ring-4 ring-emerald-500/20'
-                : 'bg-slate-700 text-slate-400 border border-slate-600 cursor-not-allowed'
+                ? 'bg-emerald-500 hover:bg-emerald-600 text-stone-800 shadow-lg hover:shadow-emerald-500/25 active:scale-95 cursor-pointer ring-4 ring-emerald-500/20'
+                : 'bg-stone-300 text-stone-500 border border-stone-300 cursor-not-allowed'
             }`}
           >
             <span className="text-xl">🎁</span>
             <span>全班抽獎 (每人 20 分)</span>
           </button>
           {!allEligible && (
-            <p className="text-xs text-slate-400 mt-2">
+            <p className="text-xs text-stone-500 mt-2">
               {!hasStudents
                 ? '請先新增學生'
                 : '目前全班尚未全員達到 20 班級積分'}
@@ -192,7 +192,7 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                 <span>全班班級星大獎庫</span>
-                <span className="text-xs font-normal text-slate-400">(全班共享)</span>
+                <span className="text-xs font-normal text-stone-500">(全班共享)</span>
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 全班已抽中並保留的大獎，點選「班級使用」後該項目將會扣除並消失
@@ -211,7 +211,7 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
                 type="button"
                 onClick={handleSyncClassDraws}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-stone-300 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
                 title="從過去全班抽獎紀錄中比對匯入尚未歸戶的班級大獎"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-indigo-500' : ''}`} />
@@ -224,7 +224,7 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setIsAddOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-stone-800 text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>教師發放大獎</span>
@@ -234,7 +234,7 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
         </div>
 
         {activeClassRewards.length === 0 ? (
-          <div className="py-8 text-center rounded-xl bg-slate-50 dark:bg-slate-950/50 border border-dashed border-slate-200 dark:border-slate-800 text-slate-400 text-xs space-y-2">
+          <div className="py-8 text-center rounded-xl bg-slate-50 dark:bg-slate-950/50 border border-dashed border-slate-200 dark:border-slate-800 text-stone-500 text-xs space-y-2">
             <p>目前全班尚未有已保留的班級星大獎。</p>
             <p className="text-[11px] text-slate-500">
               抽中班級星或點選上方「同步歷史紀錄」即可將過去抽到的班級獎勵歸戶至此！
@@ -272,14 +272,14 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
                   </div>
 
                   <div className="pt-2 border-t border-slate-200 dark:border-slate-700/60 flex items-center justify-between gap-2">
-                    <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                    <span className="text-[10px] text-stone-500 dark:text-slate-500">
                       全班共同持有
                     </span>
                     {/* 班級使用按鈕：使用則消失 */}
                     <button
                       type="button"
                       onClick={() => setUseTarget(item)}
-                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-stone-800 font-bold text-xs shadow-xs active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
                     >
                       <Users className="w-3.5 h-3.5" />
                       <span>班級使用</span>
@@ -294,7 +294,7 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
 
       {/* 班級使用確認彈窗 */}
       {useTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-100/70 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4 text-center">
             <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-xl">
               <Gift className="w-6 h-6" />
@@ -319,7 +319,7 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
                 type="button"
                 onClick={() => setUseTarget(null)}
                 disabled={isUsing}
-                className="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
+                className="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-stone-300 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
               >
                 取消
               </button>
@@ -327,7 +327,7 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
                 type="button"
                 onClick={handleConfirmClassUse}
                 disabled={isUsing}
-                className="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-stone-800 text-xs font-black shadow-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {isUsing ? (
                   <span>處理中...</span>
@@ -345,7 +345,7 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
 
       {/* 教師發放全班大獎彈窗 */}
       {isAddOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-100/70 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-700">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -355,7 +355,7 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setIsAddOpen(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -457,14 +457,14 @@ export const ClassDrawSection: React.FC<ClassDrawSectionProps> = ({
                   type="button"
                   onClick={() => setIsAddOpen(false)}
                   disabled={isAdding}
-                  className="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
+                  className="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-stone-300 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
                   disabled={isAdding}
-                  className="py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-stone-800 text-xs font-bold shadow-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {isAdding ? <span>存入中...</span> : <span>確認發放存入</span>}
                 </button>

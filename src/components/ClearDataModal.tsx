@@ -65,7 +65,7 @@ export const ClearDataModal: React.FC<ClearDataModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-50/60 backdrop-blur-xs animate-in fade-in">
       <div className="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700">
@@ -90,7 +90,7 @@ export const ClearDataModal: React.FC<ClearDataModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors cursor-pointer"
+            className="p-1.5 text-stone-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-xl transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -139,7 +139,7 @@ export const ClearDataModal: React.FC<ClearDataModalProps> = ({
                   (res) => `已成功清除今日 ${res.affectedStudents} 位學生的任務打勾狀態！`
                 )
               }
-              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-black shadow-xs transition-all whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-stone-800 text-xs font-black shadow-xs transition-all whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer"
             >
               {loadingAction === 'clearTodayTasks' ? '清除中...' : '清除今日打勾'}
             </button>
@@ -170,7 +170,7 @@ export const ClearDataModal: React.FC<ClearDataModalProps> = ({
                   );
                 }
               }}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-black shadow-xs transition-all whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-stone-800 text-xs font-black shadow-xs transition-all whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer"
             >
               {loadingAction === 'resetCurrentPoints' ? '重置中...' : '可用點數歸零'}
             </button>
@@ -180,7 +180,7 @@ export const ClearDataModal: React.FC<ClearDataModalProps> = ({
           <div className="p-4 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200/80 dark:border-purple-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <History className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <History className="w-4 h-4 text-[#8a7a66] dark:text-purple-400" />
                 <h3 className="text-sm font-black text-slate-900 dark:text-white">
                   一鍵清空「抽獎歷史紀錄」
                 </h3>
@@ -201,7 +201,7 @@ export const ClearDataModal: React.FC<ClearDataModalProps> = ({
                   );
                 }
               }}
-              className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 active:scale-95 text-white text-xs font-black shadow-xs transition-all whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#8a7a66] hover:bg-purple-500 active:scale-95 text-stone-800 text-xs font-black shadow-xs transition-all whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer"
             >
               {loadingAction === 'clearDrawHistory' ? '清空中...' : '清空抽獎紀錄'}
             </button>
@@ -247,7 +247,7 @@ export const ClearDataModal: React.FC<ClearDataModalProps> = ({
                         );
                       }
                     }}
-                    className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-stone-800 text-xs font-bold whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer"
                   >
                     {loadingAction === 'resetAllPoints' ? '歸零中...' : '全部點數歸零'}
                   </button>
@@ -285,7 +285,7 @@ export const ClearDataModal: React.FC<ClearDataModalProps> = ({
                           }
                         );
                       }}
-                      className="px-3.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-lg bg-rose-700 hover:bg-stone-200 text-stone-800 text-xs font-bold whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {loadingAction === 'clearAllStudents' ? '刪除中...' : '確認清空所有學生'}
                     </button>
@@ -301,7 +301,7 @@ export const ClearDataModal: React.FC<ClearDataModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-stone-300 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
           >
             關閉視窗
           </button>

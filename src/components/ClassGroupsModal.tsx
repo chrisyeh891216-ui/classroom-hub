@@ -38,7 +38,7 @@ const AVAILABLE_COLORS = [
   { key: 'emerald', label: '翡翠綠', bg: 'bg-emerald-500' },
   { key: 'amber', label: '琥珀黃', bg: 'bg-amber-500' },
   { key: 'rose', label: '玫瑰紅', bg: 'bg-rose-500' },
-  { key: 'purple', label: '紫羅蘭', bg: 'bg-purple-500' },
+  { key: 'purple', label: '紫羅蘭', bg: 'bg-[#8a7a66]' },
   { key: 'cyan', label: '青空藍', bg: 'bg-cyan-500' },
   { key: 'teal', label: '松石綠', bg: 'bg-teal-500' },
   { key: 'blue', label: '天藍', bg: 'bg-blue-500' },
@@ -225,12 +225,12 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-stone-50/60 backdrop-blur-xs">
       <div className="bg-white dark:bg-slate-850 rounded-2xl max-w-3xl w-full flex flex-col max-h-[90vh] shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden animate-in fade-in zoom-in-95">
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-100 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800/40">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-indigo-600 text-white shadow-xs">
+            <div className="p-2 rounded-xl bg-indigo-600 text-stone-800 shadow-xs">
               <Users className="w-5 h-5" />
             </div>
             <div>
@@ -246,7 +246,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="p-1.5 text-stone-500 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-stone-300 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -254,7 +254,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
 
         {/* Success Toast */}
         {successMsg && (
-          <div className="bg-emerald-500 text-white text-xs font-bold px-4 py-2 flex items-center justify-center gap-1.5 transition-all">
+          <div className="bg-emerald-500 text-stone-800 text-xs font-bold px-4 py-2 flex items-center justify-center gap-1.5 transition-all">
             <Check className="w-4 h-4" />
             <span>{successMsg}</span>
           </div>
@@ -306,7 +306,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
                     type="button"
                     onClick={() => handleAutoDistribute('sequential')}
                     disabled={isProcessing || safeGroups.length === 0}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-stone-800 text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5" />
                     <span>依座號平均分配至各組</span>
@@ -316,7 +316,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
                     type="button"
                     onClick={handleClearAllAssignments}
                     disabled={isProcessing}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-stone-300 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 cursor-pointer disabled:opacity-50"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>清除全部分組</span>
@@ -327,7 +327,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
               {/* Filter & Search Bar */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-500" />
                   <input
                     type="text"
                     placeholder="搜尋座號或學生姓名..."
@@ -367,13 +367,13 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveTab('groups')}
-                    className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-indigo-600 text-stone-800 text-xs font-bold cursor-pointer"
                   >
                     前往建立小組
                   </button>
                 </div>
               ) : filteredStudents.length === 0 ? (
-                <div className="p-8 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-700 text-xs text-slate-400">
+                <div className="p-8 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-700 text-xs text-stone-500">
                   沒有符合搜尋條件的學生
                 </div>
               ) : (
@@ -398,7 +398,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
                                 {student.role}
                               </span>
                             ) : (
-                              <span className="text-[10px] text-slate-400">
+                              <span className="text-[10px] text-stone-500">
                                 積分: {student.currentPoints || 0}
                               </span>
                             )}
@@ -475,7 +475,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
                     <button
                       type="submit"
                       disabled={isProcessing || !newGroupName.trim()}
-                      className="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-xs cursor-pointer disabled:opacity-50"
+                      className="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-stone-800 text-xs font-bold flex items-center justify-center gap-1 shadow-xs cursor-pointer disabled:opacity-50"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>新增小組</span>
@@ -523,13 +523,13 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
                   <span>目前小組清單 ({safeGroups.length})</span>
-                  <span className="text-[11px] text-slate-400 font-normal">
+                  <span className="text-[11px] text-stone-500 font-normal">
                     修改組名或顏色會即時同步至學生小組
                   </span>
                 </div>
 
                 {safeGroups.length === 0 ? (
-                  <div className="p-6 text-center text-xs text-slate-400 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
+                  <div className="p-6 text-center text-xs text-stone-500 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
                     尚未建立任何小組
                   </div>
                 ) : (
@@ -566,7 +566,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleSaveEditGroup(group.id)}
-                                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg cursor-pointer"
+                                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-stone-800 text-xs font-bold rounded-lg cursor-pointer"
                               >
                                 儲存
                               </button>
@@ -585,7 +585,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
                                 <h4 className="text-xs font-black text-slate-900 dark:text-white">
                                   {group.name}
                                 </h4>
-                                <p className="text-[11px] text-slate-400 mt-0.5">
+                                <p className="text-[11px] text-stone-500 mt-0.5">
                                   目前組員：<strong>{membersCount}</strong> 位學生
                                 </p>
                               </div>
@@ -601,7 +601,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
                                   setEditingName(group.name);
                                   setEditingColor(group.color || 'indigo');
                                 }}
-                                className="p-1.5 text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                                className="p-1.5 text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-100 dark:hover:bg-stone-300 cursor-pointer"
                                 title="修改小組名稱與顏色"
                               >
                                 <Edit2 className="w-4 h-4" />
@@ -609,7 +609,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleDeleteGroup(group.id, group.name)}
-                                className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"
+                                className="p-1.5 text-stone-500 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"
                                 title="刪除小組"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -634,7 +634,7 @@ export const ClassGroupsModal: React.FC<ClassGroupsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-stone-800 text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             完成並返回
           </button>
