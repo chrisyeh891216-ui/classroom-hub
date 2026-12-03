@@ -2,9 +2,6 @@ import { useEffect, useState } from 'react';
 import { Student } from '../../types';
 import PixelFish from './PixelFish';
 
-/** 魚的尺寸 1~10 對應像素寬度 */
-export const fishPx = (size = 1) => 32 + size * 10;
-
 /** 像素魚缸座號區：每位學生一條魚，魚依養成尺寸顯示，剛長大的魚會發光；點魚進入該生抽獎 */
 export default function FishTank({ students, code }: { students: Student[]; code: string }) {
   const [now, setNow] = useState(Date.now());
@@ -19,7 +16,7 @@ export default function FishTank({ students, code }: { students: Student[]; code
             className="flex flex-col items-center"
             style={{ animation: `swim ${3 + (i % 4)}s ease-in-out infinite` }}>
             <div className={now - (s.fish?.grewAt || 0) < 15000 ? 'animate-pulse drop-shadow-[0_0_12px_#fde047]' : ''}>
-              <PixelFish seat={s.seatNumber} size={fishPx(s.fish?.size)} />
+              <PixelFish seat={s.seatNumber} level={s.fish?.size} pixel={4 + (s.fish?.size || 1) / 3} />
             </div>
             <span className="bg-slate-900 px-2 text-2xl font-bold text-white">{s.seatNumber}</span>
           </a>

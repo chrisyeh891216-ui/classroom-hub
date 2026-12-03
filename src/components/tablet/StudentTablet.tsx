@@ -3,7 +3,7 @@ import { updateStudent } from '../../services/dataService';
 import { feedSnack } from '../../services/fishService';
 import { FISH_MAX_SIZE, SNACK_COST, Student } from '../../types';
 import { getTaipeiDateString } from '../../utils/date';
-import PixelFish from '../board/PixelFish';
+import PixelFish, { FISH_STAGES, stageOf } from '../board/PixelFish';
 import { useBoardClass } from '../board/useBoardClass';
 
 /** 學生平板端：點座號 → 輸入四位數密碼（第一次登入即設定）→ 看自己的魚 */
@@ -25,10 +25,10 @@ export default function StudentTablet({ code }: { code: string | null }) {
         <h1 className="text-3xl font-bold">{me.seatNumber} 號 {me.name}</h1>
         <style>{`@keyframes grow{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-8deg)}70%{transform:scale(.9)}100%{transform:scale(1)}}`}</style>
         <div style={growing ? { animation: 'grow 1.2s ease-out' } : undefined} onAnimationEnd={() => setGrowing(false)}>
-          <PixelFish seat={me.seatNumber} size={80 + (me.fish?.size || 1) * 20} />
+          <PixelFish seat={me.seatNumber} level={me.fish?.size} pixel={16} />
         </div>
         {growing && <p className="text-4xl font-black text-yellow-500">長大了！</p>}
-        <p className="text-2xl">魚的大小 {me.fish?.size || 1} / {FISH_MAX_SIZE}　目前積分 {me.currentPoints}</p>
+        <p className="text-2xl">{FISH_STAGES[stageOf(me.fish?.size)].name}・等級 {me.fish?.size || 1} / {FISH_MAX_SIZE}　目前積分 {me.currentPoints}</p>
         <p className="text-xl">{me.fish?.fedDate === getTaipeiDateString() ? '🍚 今天吃飽了' : '😵 今天還沒吃主食（完成作業、訂正、運動）'}</p>
         <button className="bg-orange-500 px-6 py-3 text-2xl text-white"
           onClick={() => feedSnack(me.id).then(() => { setGrowing(true); setMsg(''); }, (e) => setMsg(e.message))}>
