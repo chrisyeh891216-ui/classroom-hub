@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { saveBoardState, saveCheckers } from '../../services/boardService';
+import BoardListEditor from './BoardListEditor';
 import DailyCheckGrid from './DailyCheckGrid';
 import QuestionBankPanel from './QuestionBankPanel';
 import {
   addClassBonus, addGroupBonus, adjustStudentPoints, payoutWeeklySalary, subscribeGroups, updateStudent,
 } from '../../services/dataService';
 import { teacherFeed } from '../../services/fishService';
-import { DAILY_TASKS, DailyTaskKey, EMPTY_BOARD_STATE, Student, StudentGroup } from '../../types';
+import { BoardListKey, boardSeats, DAILY_TASKS, DailyTaskKey, EMPTY_BOARD_STATE, Student, StudentGroup } from '../../types';
 import { useBoardClass } from './useBoardClass';
 import { useTeacherGuard } from './useTeacherGuard';
 
@@ -22,6 +23,7 @@ const MODES: { key: Mode; label: string; color: string }[] = [
   { key: 'pin', label: '重設密碼', color: 'bg-stone-700' },
   { key: 'bank', label: '題庫', color: 'bg-indigo-600' },
 ];
+const LIST_OF: Partial<Record<Mode, BoardListKey>> = { correction: 'corrections', missing: 'missings' };
 
 /** 教師後台（手機）：上方功能表，下方座號按鈕，操作即時同步白板與資料 */
 export default function TeacherRemote({ code }: { code: string | null }) {
@@ -47,16 +49,14 @@ export default function TeacherRemote({ code }: { code: string | null }) {
 
   const state = { ...EMPTY_BOARD_STATE, ...cls.boardState };
   const save = (patch: Partial<typeof state>) => {
-    const { updatedAt, ...rest } = { ...state, ...patch };
-    saveBoardState(cls.id, rest);
+    const { corrections, missings, announcement } = { ...state, ...patch };
+    saveBoardState(cls.id, { corrections, missings, announcement });
   };
+  const listKey = LIST_OF[mode];
 
   const tapSeat = (s: Student) => {
     const n = s.seatNumber;
-    if (mode === 'correction' || mode === 'missing') {
-      const list = state[mode];
-      save({ [mode]: list.includes(n) ? list.filter((x) => x !== n) : [...list, n].sort((a, b) => a - b) });
-    } else if (mode === 'plus' || mode === 'minus') {
+    if (mode === 'plus' || mode === 'minus') {
       adjustStudentPoints(cls.id, s.id, mode === 'plus' ? 1 : -1);
       setToast(`${n} 號 ${s.name} ${mode === 'plus' ? '+1' : '−1'}`);
     } else if (mode === 'checker') {
@@ -71,8 +71,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
   };
 
   const isOn = (s: Student) =>
-    mode === 'correction' || mode === 'missing' ? state[mode].includes(s.seatNumber)
-      : mode === 'checker' ? !!cls.checkers?.[task]?.includes(s.id)
+    mode === 'checker' ? !!cls.checkers?.[task]?.includes(s.id)
       : mode === 'role' ? !!s.role : mode === 'pin' ? !!s.pin : false;
   const active = MODES.find((m) => m.key === mode)!;
 
@@ -89,7 +88,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
         {MODES.map((m) => (
           <button key={m.key} onClick={() => setMode(m.key)}
             className={`h-11 rounded-md border border-stone-300 text-sm font-bold ${mode === m.key ? `${m.color} text-[#fbf8f1]` : 'bg-white'}`}>
-            {m.label}{m.key === 'correction' || m.key === 'missing' ? `（${state[m.key].length}）` : ''}
+            {m.label}{LIST_OF[m.key] ? `（${boardSeats(state[LIST_OF[m.key]!]).length}）` : ''}
           </button>
         ))}
       </nav>
@@ -144,7 +143,10 @@ export default function TeacherRemote({ code }: { code: string | null }) {
         </div>
       )}
       {mode === 'checker' && <p className="mb-2 text-sm text-stone-500">點座號指定或取消「{DAILY_TASKS.find((t) => t.key === task)!.label}」檢核員。</p>}
-      {mode === 'bank' ? <QuestionBankPanel teacherUid={cls.teacherUid} /> : mode === 'daily' ? <DailyCheckGrid classId={cls.id} students={students} task={task} by="老師" /> : (
+      {listKey ? (
+        <BoardListEditor label={active.label} items={state[listKey]} students={students} color={active.color}
+          onChange={(items) => save({ [listKey]: items })} />
+      ) : mode === 'bank' ? <QuestionBankPanel teacherUid={cls.teacherUid} /> : mode === 'daily' ? <DailyCheckGrid classId={cls.id} students={students} task={task} by="老師" /> : (
       <div className="grid grid-cols-5 gap-2">
         {students.map((s) => (
           <button key={s.id} onClick={() => tapSeat(s)}
@@ -156,9 +158,6 @@ export default function TeacherRemote({ code }: { code: string | null }) {
       </div>
       )}
       {mode === 'daily' && <p className="mt-2 text-xs text-stone-500">格子下方顯示是誰勾的；再點一次即可撤銷。</p>}
-      {(mode === 'correction' || mode === 'missing') && (
-        <button className="mt-4 w-full rounded-lg bg-stone-200 py-2" onClick={() => save({ [mode]: [] })}>清空{active.label}名單</button>
-      )}
       {toast && <div className="fixed inset-x-4 bottom-6 rounded-lg bg-stone-800 p-3 text-center text-[#fbf8f1]">{toast}</div>}
     </div>
   );

@@ -243,14 +243,21 @@ export interface SalaryPayout {
 }
 
 /** 白板即時顯示狀態：老師手機按座號，白板同步顯示 */
-export type BoardListKey = 'correction' | 'missing';
+export type BoardListKey = 'corrections' | 'missings';
+/** 白板上的一個項目（例如「數習 P.12」）與要處理的座號 */
+export interface BoardItem {
+  title: string;
+  seats: number[];
+}
 export interface BoardState {
-  correction: number[]; // 需要訂正的座號
-  missing: number[]; // 缺交的座號
+  corrections: BoardItem[]; // 要訂正的項目
+  missings: BoardItem[]; // 缺交的項目
   announcement: string; // 公告文字
   updatedAt: number;
 }
-export const EMPTY_BOARD_STATE: BoardState = { correction: [], missing: [], announcement: '', updatedAt: 0 };
+export const EMPTY_BOARD_STATE: BoardState = { corrections: [], missings: [], announcement: '', updatedAt: 0 };
+/** 名單裡所有不重複的座號 */
+export const boardSeats = (items: BoardItem[]) => [...new Set(items.flatMap((i) => i.seats))];
 
 /** 魚的養成：主食來自每日三項任務，點心來自做題全對，只能讓魚長大；不會死，最小為 1 */
 export interface FishState {
