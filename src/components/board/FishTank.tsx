@@ -9,7 +9,7 @@ export default function FishTank({ students, code }: { students: Student[]; code
   const [open, setOpen] = useState<Student | null>(null);
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 2000); return () => clearInterval(t); }, []);
   return (
-    <section className="relative flex-[2] overflow-hidden rounded-none border-8 border-slate-800 p-4"
+    <section className="relative flex-1 overflow-hidden rounded-none border-8 border-slate-800 p-4"
       style={{ background: 'linear-gradient(#7dd3fc 0 15%,#38bdf8 15% 40%,#0284c7 40% 70%,#075985 70%)', imageRendering: 'pixelated', fontFamily: 'monospace' }}>
       <style>{`@keyframes swim{0%,100%{transform:translateX(0)}50%{transform:translateX(24px)}}`}</style>
       <div className="relative z-10 grid grid-cols-6 gap-3">

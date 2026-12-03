@@ -13,3 +13,4 @@ export async function saveBoardState(classId: string, state: Omit<BoardState, 'u
 export async function saveCheckers(classId: string, checkers: NonNullable<ClassDoc['checkers']>) {
   await updateDoc(doc(db, 'classes', classId), { checkers });
 }
+
