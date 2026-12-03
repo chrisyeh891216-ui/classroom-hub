@@ -1,0 +1,16 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
+import BoardDisplay from './components/board/BoardDisplay.tsx';
+import TeacherRemote from './components/board/TeacherRemote.tsx';
+import './index.css';
+
+const params = new URLSearchParams(window.location.search);
+const view = params.get('view');
+const code = params.get('class');
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    {view === 'board' ? <BoardDisplay code={code} /> : view === 'remote' ? <TeacherRemote code={code} /> : <App />}
+  </StrictMode>,
+);

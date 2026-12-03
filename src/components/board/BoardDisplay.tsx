@@ -1,0 +1,40 @@
+import { QRCodeSVG } from 'qrcode.react';
+import { EMPTY_BOARD_STATE } from '../../types';
+import { useBoardClass } from './useBoardClass';
+
+/** 教室大白板：大字顯示訂正、缺交座號與公告，並提供老師遙控 QR code */
+export default function BoardDisplay({ code }: { code: string | null }) {
+  const { cls, error } = useBoardClass(code);
+  if (error) return <p className="p-6 text-center text-rose-600">{error}</p>;
+  if (!cls) return <p className="p-6 text-center text-slate-500">載入中…</p>;
+  const state = { ...EMPTY_BOARD_STATE, ...cls.boardState };
+  const remoteUrl = `${location.origin}${location.pathname}?view=remote&class=${encodeURIComponent(code!)}`;
+
+  const Panel = ({ title, seats, color }: { title: string; seats: number[]; color: string }) => (
+    <section className="flex-1 rounded-3xl bg-white p-6 shadow">
+      <h2 className={`text-4xl font-black mb-4 ${color}`}>{title}</h2>
+      <div className="flex flex-wrap gap-4">
+        {seats.length === 0 ? <span className="text-3xl text-slate-400">全部完成 🎉</span> :
+          seats.map((n) => <span key={n} className={`text-7xl font-black ${color}`}>{n}</span>)}
+      </div>
+    </section>
+  );
+
+  return (
+    <div className="min-h-screen bg-sky-100 p-6 flex flex-col gap-6">
+      <header className="flex items-center justify-between">
+        <h1 className="text-4xl font-black">{cls.className}</h1>
+        <a href={`?view=student&class=${encodeURIComponent(code!)}`} className="rounded-2xl bg-indigo-600 px-6 py-3 text-2xl text-white">抽獎專區</a>
+      </header>
+      {state.announcement && <div className="rounded-3xl bg-yellow-200 p-6 text-5xl font-bold">📢 {state.announcement}</div>}
+      <div className="flex flex-1 gap-6">
+        <Panel title="要訂正" seats={state.correction} color="text-rose-600" />
+        <Panel title="缺交" seats={state.missing} color="text-amber-600" />
+      </div>
+      <footer className="flex items-end justify-end gap-3 text-slate-500">
+        <span>老師手機掃描遙控</span>
+        <QRCodeSVG value={remoteUrl} size={96} />
+      </footer>
+    </div>
+  );
+}

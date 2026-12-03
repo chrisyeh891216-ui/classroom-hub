@@ -1,0 +1,248 @@
+export type StarType = 'personal' | 'class';
+
+export type Rarity = 'rare' | 'super_rare' | 'epic' | 'mythic' | 'legendary';
+
+export interface RarityConfig {
+  key: Rarity;
+  label: string;
+  enLabel: string;
+  emoji: string;
+  rate: number; // percentage, e.g. 50 for 50%
+  colorClass: string;
+  badgeBg: string;
+  badgeText: string;
+  borderColor: string;
+}
+
+export const RARITIES: RarityConfig[] = [
+  {
+    key: 'rare',
+    label: '稀有',
+    enLabel: 'RARE',
+    emoji: '🟢',
+    rate: 50,
+    colorClass: 'text-emerald-600 dark:text-emerald-400',
+    badgeBg: 'bg-emerald-100 dark:bg-emerald-950/60',
+    badgeText: 'text-emerald-800 dark:text-emerald-200',
+    borderColor: 'border-emerald-500',
+  },
+  {
+    key: 'super_rare',
+    label: '超稀有',
+    enLabel: 'SUPER RARE',
+    emoji: '🔵',
+    rate: 28,
+    colorClass: 'text-blue-600 dark:text-blue-400',
+    badgeBg: 'bg-blue-100 dark:bg-blue-950/60',
+    badgeText: 'text-blue-800 dark:text-blue-200',
+    borderColor: 'border-blue-500',
+  },
+  {
+    key: 'epic',
+    label: '史詩',
+    enLabel: 'EPIC',
+    emoji: '🟣',
+    rate: 15,
+    colorClass: 'text-purple-600 dark:text-purple-400',
+    badgeBg: 'bg-purple-100 dark:bg-purple-950/60',
+    badgeText: 'text-purple-800 dark:text-purple-200',
+    borderColor: 'border-purple-500',
+  },
+  {
+    key: 'mythic',
+    label: '神話',
+    enLabel: 'MYTHIC',
+    emoji: '🔴',
+    rate: 5,
+    colorClass: 'text-rose-600 dark:text-rose-400',
+    badgeBg: 'bg-rose-100 dark:bg-rose-950/60',
+    badgeText: 'text-rose-800 dark:text-rose-200',
+    borderColor: 'border-rose-500',
+  },
+  {
+    key: 'legendary',
+    label: '傳奇',
+    enLabel: 'LEGENDARY',
+    emoji: '🟡',
+    rate: 2,
+    colorClass: 'text-amber-600 dark:text-amber-400',
+    badgeBg: 'bg-amber-100 dark:bg-amber-950/60',
+    badgeText: 'text-amber-800 dark:text-amber-200',
+    borderColor: 'border-amber-500',
+  },
+];
+
+export const getRarityConfig = (rKey?: Rarity): RarityConfig => {
+  return RARITIES.find((r) => r.key === rKey) || RARITIES[0];
+};
+
+export type RewardEffectType = 'text' | 'personal_points' | 'class_points' | 'both_points';
+
+export interface UserDoc {
+  uid: string;
+  displayName: string;
+  email: string;
+  classId: string;
+  createdAt: number;
+}
+
+export interface ClassDoc {
+  id: string; // classId
+  code?: string; // e.g. "114602", "115503"
+  academicYear?: string; // e.g. "114"
+  classNumber?: string; // e.g. "602"
+  className: string; // e.g. "114學年度 602班"
+  teacherName: string; // e.g. "葉展辰"
+  teacherUid: string;
+  publicToken: string;
+  wonRewards?: StudentWonReward[]; // 全班保留之班級星獎品庫清單 (支援班級使用)
+  boardState?: BoardState; // 白板即時顯示狀態（老師手機控制）
+  createdAt: number;
+  updatedAt?: number;
+}
+
+export interface Reward {
+  id: string;
+  classId?: string;
+  starType: StarType;
+  rarity: Rarity;
+  name: string;
+  description?: string;
+  effectType: RewardEffectType;
+  personalPointsValue?: number;
+  classPointsValue?: number;
+  createdAt?: number;
+}
+
+export interface StudentGroup {
+  id: string;
+  classId: string;
+  name: string;
+  color?: string;
+  order?: number;
+  createdAt?: number;
+}
+
+export interface StudentWonReward {
+  id: string; // unique item id
+  rewardId?: string;
+  name: string;
+  rarity?: Rarity;
+  starType?: StarType;
+  description?: string;
+  effectType?: RewardEffectType;
+  personalPointsValue?: number;
+  classPointsValue?: number;
+  count: number; // 數量，可增減
+  obtainedAt: number; // 獲得時間戳記
+  updatedAt?: number;
+}
+
+export interface Student {
+  id: string;
+  classId?: string;
+  seatNumber: number;
+  name: string;
+  role?: string;
+  groupId?: string;
+  groupName?: string;
+  currentPoints: number;
+  totalPoints: number;
+  wonRewards?: StudentWonReward[]; // 抽中/保留的獎品背包清單 (可增減數量)
+  createdAt: number;
+}
+
+export interface DailyTask {
+  id: string; // ${studentId}_${date}
+  classId?: string;
+  studentId: string;
+  date: string; // YYYY-MM-DD
+  homework: boolean;
+  correction: boolean;
+  lap: boolean;
+  completeBonus: boolean;
+  updatedAt?: number;
+}
+
+export interface DrawHistoryItem {
+  id: string;
+  classId?: string;
+  timestamp: number;
+  targetType: StarType;
+  studentId?: string;
+  studentNameSnapshot?: string;
+  starType: StarType;
+  rarity: Rarity;
+  rewardId: string;
+  rewardNameSnapshot: string;
+  rewardDescriptionSnapshot?: string;
+  pointsCost: number;
+  rewardEffectText?: string;
+}
+
+export type PointSource =
+  | 'daily_homework'
+  | 'daily_correction'
+  | 'daily_lap'
+  | 'daily_complete_bonus'
+  | 'manual_plus'
+  | 'manual_minus'
+  | 'salary'
+  | 'subject_weekly'
+  | 'class_bonus'
+  | 'group_bonus'
+  | 'competition'
+  | 'personal_draw_cost'
+  | 'class_draw_cost'
+  | 'reward_personal_points'
+  | 'reward_class_points';
+
+export interface PointTransaction {
+  id: string;
+  classId?: string;
+  studentId: string;
+  timestamp: number;
+  source: PointSource;
+  currentDelta: number;
+  totalDelta: number;
+  relatedDrawId?: string;
+  note?: string;
+}
+
+export interface SubjectItem {
+  id: string;
+  classId?: string;
+  name: string;
+  createdAt?: number;
+}
+
+export interface SubjectWeeklyEvaluation {
+  id: string; // ${classId}_${subjectId}_${yearWeek} or ${subjectId}_${yearWeek}
+  classId?: string;
+  subjectId: string;
+  subjectName: string;
+  yearWeek: string; // YYYY-Www
+  politeness: boolean;
+  enthusiasm: boolean;
+  attitude: boolean;
+  passed: boolean;
+  awardedAt?: number;
+}
+
+export interface SalaryPayout {
+  id: string; // ${classId}_${yearWeek}
+  classId?: string;
+  yearWeek: string; // YYYY-Www
+  paidAt: number;
+  studentCount: number;
+}
+
+/** 白板即時顯示狀態：老師手機按座號，白板同步顯示 */
+export type BoardListKey = 'correction' | 'missing';
+export interface BoardState {
+  correction: number[]; // 需要訂正的座號
+  missing: number[]; // 缺交的座號
+  announcement: string; // 公告文字
+  updatedAt: number;
+}
+export const EMPTY_BOARD_STATE: BoardState = { correction: [], missing: [], announcement: '', updatedAt: 0 };

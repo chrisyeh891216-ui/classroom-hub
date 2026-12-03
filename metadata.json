@@ -1,0 +1,6 @@
+{
+  "name": "⭐ 班級積分 × 獎勵星抽選系統",
+  "description": "國小導師專用班級積分管理、每日任務、個人與全班抽獎、週結算及家長排行榜系統",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
