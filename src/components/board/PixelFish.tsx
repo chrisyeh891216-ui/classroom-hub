@@ -1,3 +1,4 @@
+import type React from 'react';
 /** 像素魚：五個成長階段（蛋→成魚），顏色依座號決定 */
 // X=身體色 O=眼睛 W=白 F=鰭（深色）
 export const FISH_STAGES: { name: string; shape: string[] }[] = [
@@ -58,7 +59,7 @@ export default function PixelFish({ seat, level = 1, pixel = 4 }: { seat: number
   // 外圍補一格，空白但貼著身體的格子畫深色描邊
   const w = shape[0].length + 2, h = shape.length + 2;
   const at = (x: number, y: number) => shape[y - 1]?.[x - 1] ?? '.';
-  const cells: JSX.Element[] = [];
+  const cells: React.ReactElement[] = [];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const c = at(x, y);
     let fill: string | null = null;
