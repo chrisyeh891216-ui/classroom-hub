@@ -1,11 +1,19 @@
 import { QRCodeSVG } from 'qrcode.react';
 import { EMPTY_BOARD_STATE } from '../../types';
+import { useEffect, useRef } from 'react';
+import { settleFish } from '../../services/fishService';
 import FishTank from './FishTank';
 import { useBoardClass } from './useBoardClass';
 
 /** 教室大白板：大字顯示訂正、缺交座號與公告，並提供老師遙控 QR code */
 export default function BoardDisplay({ code }: { code: string | null }) {
   const { cls, students, error } = useBoardClass(code);
+  const settled = useRef(false);
+  useEffect(() => {
+    if (settled.current || students.length === 0) return;
+    settled.current = true;
+    settleFish(students);
+  }, [students]);
   if (error) return <p className="p-6 text-center text-rose-600">{error}</p>;
   if (!cls) return <p className="p-6 text-center text-slate-500">載入中…</p>;
   const state = { ...EMPTY_BOARD_STATE, ...cls.boardState };

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { updateStudent } from '../../services/dataService';
-import { Student } from '../../types';
+import { feedSnack } from '../../services/fishService';
+import { FISH_MAX_SIZE, SNACK_COST, Student } from '../../types';
+import { getTaipeiDateString } from '../../utils/date';
 import PixelFish from '../board/PixelFish';
 import { useBoardClass } from '../board/useBoardClass';
 
@@ -11,6 +13,7 @@ export default function StudentTablet({ code }: { code: string | null }) {
   const [pin, setPin] = useState('');
   const [loggedIn, setLoggedIn] = useState(false);
   const [msg, setMsg] = useState('');
+  const [growing, setGrowing] = useState(false);
 
   if (error) return <p className="p-6 text-center text-rose-600">{error}</p>;
   if (!cls) return <p className="p-6 text-center">載入中…</p>;
@@ -20,8 +23,18 @@ export default function StudentTablet({ code }: { code: string | null }) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-sky-200 p-6" style={{ fontFamily: 'monospace' }}>
         <h1 className="text-3xl font-bold">{me.seatNumber} 號 {me.name}</h1>
-        <PixelFish seat={me.seatNumber} size={240} />
-        <p className="text-2xl">目前積分 {me.currentPoints}　累積 {me.totalPoints}</p>
+        <style>{`@keyframes grow{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-8deg)}70%{transform:scale(.9)}100%{transform:scale(1)}}`}</style>
+        <div style={growing ? { animation: 'grow 1.2s ease-out' } : undefined} onAnimationEnd={() => setGrowing(false)}>
+          <PixelFish seat={me.seatNumber} size={80 + (me.fish?.size || 1) * 20} />
+        </div>
+        {growing && <p className="text-4xl font-black text-yellow-500">長大了！</p>}
+        <p className="text-2xl">魚的大小 {me.fish?.size || 1} / {FISH_MAX_SIZE}　目前積分 {me.currentPoints}</p>
+        <p className="text-xl">{me.fish?.fedDate === getTaipeiDateString() ? '🍚 今天吃飽了' : '😵 今天還沒吃主食（完成作業、訂正、運動）'}</p>
+        <button className="bg-orange-500 px-6 py-3 text-2xl text-white"
+          onClick={() => feedSnack(me.id).then(() => { setGrowing(true); setMsg(''); }, (e) => setMsg(e.message))}>
+          餵點心升級（{SNACK_COST} 分）
+        </button>
+        {msg && <p className="text-rose-600">{msg}</p>}
         <button className="bg-slate-800 px-6 py-3 text-white" onClick={() => { setLoggedIn(false); setPicked(null); setPin(''); }}>登出</button>
       </div>
     );

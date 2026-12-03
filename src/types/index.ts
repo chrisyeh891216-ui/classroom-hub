@@ -149,6 +149,7 @@ export interface Student {
   currentPoints: number;
   totalPoints: number;
   wonRewards?: StudentWonReward[]; // 抽中/保留的獎品背包清單 (可增減數量)
+  fish?: FishState; // 魚的養成狀態
   pin?: string; // 學生平板登入用四位數密碼（第一次登入時自己設定，老師清空即可重設）
   createdAt: number;
 }
@@ -247,3 +248,14 @@ export interface BoardState {
   updatedAt: number;
 }
 export const EMPTY_BOARD_STATE: BoardState = { correction: [], missing: [], announcement: '', updatedAt: 0 };
+
+/** 魚的養成：主食來自每日三項任務，點心用積分換，只能讓魚長大；不會死，最小為 1 */
+export interface FishState {
+  size: number; // 1 ~ FISH_MAX_SIZE
+  fedDate?: string; // 最近吃到主食（每日三項任務全完成）的日期 YYYY-MM-DD
+  settledDate?: string; // 已結算到哪一天（之前沒吃主食的上課日會縮小）
+  grewAt?: number; // 最近一次長大的時間，白板用來顯示發光
+}
+export const FISH_MAX_SIZE = 10;
+export const SNACK_COST = 10; // 餵一次點心花費的目前積分
+export const DEFAULT_FISH: FishState = { size: 1 };

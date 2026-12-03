@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { saveBoardState } from '../../services/boardService';
+import { updateStudent } from '../../services/dataService';
 import { BoardListKey, EMPTY_BOARD_STATE } from '../../types';
 import { useBoardClass } from './useBoardClass';
 
@@ -11,7 +12,7 @@ const TABS: { key: BoardListKey; label: string; color: string }[] = [
 /** 老師手機遙控：按座號切換訂正／缺交，打字發布公告，即時同步到白板 */
 export default function TeacherRemote({ code }: { code: string | null }) {
   const { cls, students, error } = useBoardClass(code);
-  const [tab, setTab] = useState<BoardListKey>('correction');
+  const [tab, setTab] = useState<BoardListKey | 'pin'>('correction');
   const [draft, setDraft] = useState<string | null>(null);
 
   if (error) return <p className="p-6 text-center text-rose-600">{error}</p>;
@@ -23,10 +24,15 @@ export default function TeacherRemote({ code }: { code: string | null }) {
     saveBoardState(cls.id, rest);
   };
   const toggle = (seat: number) => {
+    if (tab === 'pin') {
+      const s = students.find((x) => x.seatNumber === seat);
+      if (s?.pin && confirm(`重設 ${seat} 號的密碼？學生下次登入可重新設定`)) updateStudent(cls.id, s.id, { pin: '' });
+      return;
+    }
     const list = state[tab];
     save({ [tab]: list.includes(seat) ? list.filter((s) => s !== seat) : [...list, seat].sort((a, b) => a - b) });
   };
-  const active = TABS.find((t) => t.key === tab)!;
+  const active = TABS.find((t) => t.key === tab) ?? { key: 'pin', label: '密碼', color: 'bg-slate-700' };
 
   return (
     <div className="min-h-screen bg-slate-100 p-3 max-w-md mx-auto">
@@ -47,10 +53,11 @@ export default function TeacherRemote({ code }: { code: string | null }) {
             {t.label}（{state[t.key].length}）
           </button>
         ))}
+        <button onClick={() => setTab('pin')} className={`flex-1 rounded-lg py-2 font-bold ${tab === 'pin' ? 'bg-slate-700 text-white' : 'bg-white'}`}>重設密碼</button>
       </div>
       <div className="grid grid-cols-5 gap-2">
         {students.map((s) => {
-          const on = state[tab].includes(s.seatNumber);
+          const on = tab === 'pin' ? !!s.pin : state[tab].includes(s.seatNumber);
           return (
             <button key={s.id} onClick={() => toggle(s.seatNumber)}
               className={`aspect-square rounded-xl text-xl font-bold shadow ${on ? `${active.color} text-white` : 'bg-white'}`}>
@@ -60,7 +67,8 @@ export default function TeacherRemote({ code }: { code: string | null }) {
           );
         })}
       </div>
-      <button className="mt-4 w-full rounded-lg bg-slate-300 py-2" onClick={() => save({ [tab]: [] })}>清空{active.label}名單</button>
+      {tab !== 'pin' && <button className="mt-4 w-full rounded-lg bg-slate-300 py-2" onClick={() => save({ [tab]: [] })}>清空{active.label}名單</button>}
+      {tab === 'pin' && <p className="mt-3 text-sm text-slate-500">深色＝已設密碼，點一下可重設。</p>}
     </div>
   );
 }

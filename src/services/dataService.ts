@@ -1,3 +1,4 @@
+import { stapleUpdate } from './fishService';
 import {
   collection,
   doc,
@@ -699,9 +700,11 @@ export async function toggleDailyTask(
       updatedAt: Date.now(),
     });
 
+    const fish = stapleUpdate(studentData, allThreeDone, today);
     transaction.update(studentRef, {
       currentPoints: newCurrent,
       totalPoints: newTotal,
+      fish: Object.fromEntries(Object.entries(fish).filter(([, v]) => v !== undefined)),
     });
 
     // Record transaction log
