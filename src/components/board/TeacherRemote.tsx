@@ -94,7 +94,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
         ))}
       </nav>
 
-      <h2 className="mb-1 text-xs tracking-widest text-stone-500">餵魚（點心丟進白板魚缸，魚越大、今天任務做越多越搶得到）</h2>
+<details className="my-3 rounded border border-stone-300 p-3"><summary>班務工具・餵魚、加分、週俸與公告</summary>      <h2 className="mb-1 text-xs tracking-widest text-stone-500">餵魚（點心丟進白板魚缸，魚越大、今天任務做越多越搶得到）</h2>
       <div className="mb-4 grid grid-cols-3 gap-2">
         {[1, 3, 5].map((n) => (
           <button key={n} className="h-11 rounded-md border border-stone-300 bg-white text-sm font-bold"
@@ -135,7 +135,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
         <button className="h-11 rounded-md bg-indigo-600 px-5 text-[#fbf8f1]" onClick={() => { save({ announcement: draft ?? '' }); setDraft(null); }}>發布</button>
       </div>
 
-      {(mode === 'daily' || mode === 'checker') && (
+</details>      {(mode === 'daily' || mode === 'checker') && (
         <div className="mb-3 flex gap-2">
           {DAILY_TASKS.map((t) => (
             <button key={t.key} onClick={() => setTask(t.key)}

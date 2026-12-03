@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import {getStudentAttempts} from '../../services/quizService';
+import type {Attempt} from '../../types';
+import { useState, useEffect } from 'react';
 import { updateStudent } from '../../services/dataService';
 import { drawVirtual, feedSnack, setFishColor, VIRTUAL_DRAW_COST } from '../../services/fishService';
 import { FISH_MAX_SIZE, Student, Subject, SUBJECTS } from '../../types';
@@ -19,6 +21,8 @@ export default function StudentTablet({ code }: { code: string | null }) {
   const [growing, setGrowing] = useState(false);
   const [quiz, setQuiz] = useState<{ subject: Subject; grade: number } | null>(null);
 
+  const [records,setRecords]=useState<Attempt[]>([]);
+  useEffect(()=>{let active=true; setRecords([]); if(loggedIn && picked && !quiz) getStudentAttempts(picked.id).then(rows=>{if(active)setRecords(rows)}).catch(()=>{if(active)setMsg('讀取試卷紀錄失敗')}); return ()=>{active=false}},[picked?.id,loggedIn,quiz]);
   if (error) return <p className="p-6 text-center text-rose-600">{error}</p>;
   if (!cls) return <p className="p-6 text-center">載入中…</p>;
   const me = picked && students.find((s) => s.id === picked.id);
@@ -37,7 +41,7 @@ export default function StudentTablet({ code }: { code: string | null }) {
         {growing && <p className="text-4xl font-black text-yellow-500">長大了！</p>}
         <p className="text-2xl">{FISH_STAGES[stageOf(me.fish?.size)].name}・等級 {me.fish?.size || 1} / {FISH_MAX_SIZE}　</p>
         <p className="text-xl">{me.fish?.fedDate === getTaipeiDateString() ? '🍚 今天吃飽了' : '😵 今天還沒吃主食（完成作業、訂正、運動）'}</p>
-        <FishProgress s={me} />
+        <FishProgress s={me} /><section><h2 className="text-xl font-bold">試卷與點心紀錄</h2>{records.map(r=><p key={r.id}>{r.date}・{r.grade}年級{r.subject}・{r.items.filter(i=>i.correct).length}/5 題・{r.rewarded?"點心 +1":"未獲點心"}</p>)}{!records.length && <p>尚無試卷紀錄</p>}</section>
         <button className="bg-orange-500 px-6 py-3 text-2xl text-[#fbf8f1]"
           onClick={() => feedSnack(me.id).then(() => { setGrowing(true); setMsg(''); }, (e) => setMsg(e.message))}>
           餵點心升級（剩 {me.fish?.snacks || 0} 份）

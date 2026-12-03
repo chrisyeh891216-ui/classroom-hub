@@ -62,3 +62,5 @@ export async function importQuestionRows(teacherUid: string, rows: Record<string
   }
   return { added: valid.length, errors };
 }
+
+export async function getStudentAttempts(studentId:string){const snap=await getDocs(query(collection(db,'attempts'),where('studentId','==',studentId)));return snap.docs.map(d=>({...d.data() as Attempt,id:d.id})).sort((a,b)=>b.createdAt-a.createdAt)}

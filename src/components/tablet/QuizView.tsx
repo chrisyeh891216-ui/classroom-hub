@@ -54,6 +54,7 @@ export default function QuizView({ cls, me, subject, grade: gradeOverride, onExi
     </div>
   );
   const k = chosen.length;
+  if(k >= qs.length) return <p role='status'>正在批改試卷…</p>;
   const q = qs[k];
   return (
     <div className={box}>
