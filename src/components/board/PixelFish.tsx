@@ -48,15 +48,31 @@ const PALETTE = ['#f97316', '#ef4444', '#eab308', '#22c55e', '#06b6d4', '#3b82f6
 /** 等級 1~10 對應五個階段，每兩級一個階段 */
 export const stageOf = (level = 1) => Math.min(4, Math.floor((Math.max(1, level) - 1) / 2));
 
+/** 依座號色產生亮、暗兩層，做出明暗分層 */
+const shade = (hex: string, k: number) => '#' + [1, 3, 5].map((i) =>
+  Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
+
 export default function PixelFish({ seat, level = 1, pixel = 4 }: { seat: number; level?: number; pixel?: number }) {
   const { shape } = FISH_STAGES[stageOf(level)];
-  const color = PALETTE[seat % PALETTE.length];
-  const fill = { X: color, O: '#111', W: '#f8fafc', F: '#334155' } as Record<string, string>;
-  const w = shape[0].length, h = shape.length;
+  const base = PALETTE[seat % PALETTE.length];
+  // 外圍補一格，空白但貼著身體的格子畫深色描邊
+  const w = shape[0].length + 2, h = shape.length + 2;
+  const at = (x: number, y: number) => shape[y - 1]?.[x - 1] ?? '.';
+  const cells: JSX.Element[] = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const c = at(x, y);
+    let fill: string | null = null;
+    if (c === '.') {
+      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => at(x + dx, y + dy) !== '.')) fill = '#0f172a';
+    } else if (c === 'X') {
+      const t = (y - 1) / shape.length;
+      fill = t < 0.3 ? shade(base, 1.35) : t > 0.7 ? shade(base, 0.7) : base;
+    } else fill = { O: '#0f172a', W: '#f8fafc', F: shade(base, 0.5) }[c]!;
+    if (fill) cells.push(<rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={fill} />);
+  }
   return (
     <svg width={w * pixel} height={h * pixel} viewBox={`0 0 ${w} ${h}`} shapeRendering="crispEdges" style={{ transform: 'scaleX(-1)' }}>
-      {shape.flatMap((row, y) => [...row].map((c, x) =>
-        c === '.' ? null : <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={fill[c]} />))}
+      {cells}
     </svg>
   );
 }

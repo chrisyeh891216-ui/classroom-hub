@@ -8,9 +8,9 @@ export default function FishTank({ students, code }: { students: Student[]; code
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 2000); return () => clearInterval(t); }, []);
   return (
     <section className="relative flex-[2] overflow-hidden rounded-none border-8 border-slate-800 p-4"
-      style={{ background: 'linear-gradient(#38bdf8,#0369a1)', imageRendering: 'pixelated', fontFamily: 'monospace' }}>
+      style={{ background: 'linear-gradient(#7dd3fc 0 15%,#38bdf8 15% 40%,#0284c7 40% 70%,#075985 70%)', imageRendering: 'pixelated', fontFamily: 'monospace' }}>
       <style>{`@keyframes swim{0%,100%{transform:translateX(0)}50%{transform:translateX(24px)}}`}</style>
-      <div className="grid grid-cols-6 gap-3">
+      <div className="relative z-10 grid grid-cols-6 gap-3">
         {students.map((s, i) => (
           <a key={s.id} href={`?view=student&class=${encodeURIComponent(code)}&seat=${s.seatNumber}`}
             className="flex flex-col items-center"
@@ -22,7 +22,14 @@ export default function FishTank({ students, code }: { students: Student[]; code
           </a>
         ))}
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-6 bg-amber-300" />
+      {/* 原創像素造景：水草、岩石、分層沙地 */}
+      {[8, 30, 62, 85].map((left, i) => (
+        <div key={left} className="absolute bottom-6 w-3 border-2 border-slate-900 bg-green-600"
+          style={{ left: `${left}%`, height: 40 + (i % 2) * 30 }} />
+      ))}
+      <div className="absolute bottom-6 left-[45%] h-8 w-16 border-4 border-slate-900 bg-stone-500" />
+      <div className="absolute inset-x-0 bottom-0 h-6 border-t-4 border-slate-900"
+        style={{ background: 'linear-gradient(#fcd34d 0 50%,#d97706 50%)' }} />
     </section>
   );
 }
