@@ -72,7 +72,7 @@ import {
   deleteEntireClass,
 } from './services/dataService';
 
-import EntryHome, { entryUrl, rememberEntry, takeEntryPending } from './components/EntryHome';
+import EntryHome, { Entry, rememberEntry, takeEntry } from './components/EntryHome';
 import { TeacherClassHub } from './components/TeacherClassHub';
 import { StudentDrawView } from './components/StudentDrawView';
 import { Navbar } from './components/Navbar';
@@ -135,6 +135,7 @@ export default function App() {
   const [allSystemClasses, setAllSystemClasses] = useState<ClassDoc[]>([]);
   const [isCheckingClass, setIsCheckingClass] = useState(false);
   const [isCreateClassOpen, setIsCreateClassOpen] = useState(false);
+  const [pickingBoard, setPickingBoard] = useState(false);
 
   // Data State for the Active Class
   const [students, setStudents] = useState<Student[]>([]);
@@ -289,9 +290,14 @@ export default function App() {
     };
   }, [currentTeacherUid, currentTeacherEmail, urlClassQuery]);
 
-  // 從首頁入口登入完成後，自動前往選班級
+  // 首頁入口：白板 → 選班級開白板；班級管理 → 班級管理中心
+  const startEntry = (e: Entry) => (e === 'board' ? setPickingBoard(true) : navigateTo('teacher_hub'));
+
+  // 從首頁入口登入完成後，接著前往剛才按的入口
   useEffect(() => {
-    if (viewMode === 'home' && isTeacherLoggedIn && takeEntryPending()) navigateTo('teacher_hub');
+    if (viewMode !== 'home' || !isTeacherLoggedIn) return;
+    const e = takeEntry();
+    if (e) startEntry(e);
   }, [viewMode, isTeacherLoggedIn]);
 
   // 4. View-aware & on-demand Firestore subscriptions (drastically cuts daily read consumption)
@@ -673,11 +679,13 @@ export default function App() {
       <>
         <EntryHome
           loggedIn={isTeacherLoggedIn}
-          onLogout={handleLogout}
+          boardClasses={isTeacherLoggedIn && pickingBoard ? teacherClasses : null}
+          loadingClasses={isCheckingClass}
+          onLogout={() => { setPickingBoard(false); handleLogout(); }}
+          onCancelBoard={() => setPickingBoard(false)}
           onEnter={(e) => {
-            rememberEntry(e);
-            if (isTeacherLoggedIn) { takeEntryPending(); navigateTo('teacher_hub'); }
-            else handleOpenAuth('login');
+            if (isTeacherLoggedIn) startEntry(e);
+            else { rememberEntry(e); handleOpenAuth('login'); }
           }}
         />
 
@@ -685,10 +693,9 @@ export default function App() {
           isOpen={isAuthOpen}
           initialMode={authModalMode}
           onClose={() => setIsAuthOpen(false)}
-          onLocalLogin={(email, teacherName) => {
+          onLocalLogin={(email) => {
             setLocalTeacherEmail(email);
             setIsAuthOpen(false);
-            navigateTo('teacher_hub');
           }}
           onClassCreated={(newClass) => {
             setCurrentClass(newClass);
@@ -750,16 +757,10 @@ export default function App() {
           teacherEmail={currentTeacherEmail || ''}
           classes={teacherClasses}
           onSelectClass={(cls) => {
-            const url = entryUrl(cls.code || cls.id);
-            if (url) { window.location.href = url; return; }
             setCurrentClass(cls);
             navigateTo('teacher', cls.code || cls.id);
           }}
           onOpenCreateClass={() => setIsCreateClassOpen(true)}
-          onOpenStudentDraw={(cls) => {
-            setCurrentClass(cls);
-            navigateTo('student_draw', cls.code || cls.id);
-          }}
           onOpenQuestionBank={(cls) => { window.location.href = `?view=bank&class=${encodeURIComponent(cls.code || cls.id)}`; }}
           onDeleteClass={handleDeleteClassFromHub}
           onGoToHome={() => navigateTo('home')}
