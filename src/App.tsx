@@ -82,7 +82,6 @@ import { ClassGroupsSection } from './components/ClassGroupsSection';
 import { ClassBonusSection } from './components/ClassBonusSection';
 import { ClassDrawSection } from './components/ClassDrawSection';
 import { Leaderboard } from './components/Leaderboard';
-import { ParentLeaderboard } from './components/ParentLeaderboard';
 import { CreateClassModal } from './components/CreateClassModal';
 import { AuthModal } from './components/AuthModal';
 import { TeacherModals } from './components/TeacherModals';
@@ -160,7 +159,6 @@ export default function App() {
   const [isWeeklySettlementOpen, setIsWeeklySettlementOpen] = useState(false);
   const [isRewardPoolOpen, setIsRewardPoolOpen] = useState(false);
   const [isDrawHistoryOpen, setIsDrawHistoryOpen] = useState(false);
-  const [isParentShareOpen, setIsParentShareOpen] = useState(false);
   const [isClearDataOpen, setIsClearDataOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
@@ -762,10 +760,7 @@ export default function App() {
             setCurrentClass(cls);
             navigateTo('student_draw', cls.code || cls.id);
           }}
-          onOpenParentLeaderboard={(cls) => {
-            setCurrentClass(cls);
-            navigateTo('parent', cls.code || cls.id);
-          }}
+          onOpenQuestionBank={(cls) => { window.location.href = `?view=bank&class=${encodeURIComponent(cls.code || cls.id)}`; }}
           onDeleteClass={handleDeleteClassFromHub}
           onGoToHome={() => navigateTo('home')}
           onLogout={handleLogout}
@@ -834,23 +829,6 @@ export default function App() {
           await useClassWonReward(activeClassId, rewardItemId);
         }}
         onBackToHome={() => navigateTo('home')}
-      />
-    );
-  }
-
-  // =========================================================================
-  // VIEW 4: PARENT LEADERBOARD (Public Read-Only)
-  // =========================================================================
-  if (viewMode === 'parent') {
-    return (
-      <ParentLeaderboard
-        students={students}
-        className={currentClass?.className || '班級'}
-        classCode={currentClass?.code || currentClass?.id}
-        teacherName={currentClass?.teacherName}
-        onBackToTeacherView={() => navigateTo('home')}
-        onChangeClass={() => navigateTo('home')}
-        isStandalone={true}
       />
     );
   }
@@ -954,7 +932,7 @@ export default function App() {
         onOpenWeeklySettlement={() => setIsWeeklySettlementOpen(true)}
         onOpenRewardPool={() => setIsRewardPoolOpen(true)}
         onOpenDrawHistory={() => setIsDrawHistoryOpen(true)}
-        onOpenParentShare={() => setIsParentShareOpen(true)}
+        onOpenQuestionBank={() => { window.location.href = `?view=bank&class=${encodeURIComponent(currentClass?.code || currentClass?.id || '')}`; }}
         onOpenClearData={() => setIsClearDataOpen(true)}
         onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenAuth={() => setIsAuthOpen(true)}
@@ -1224,8 +1202,6 @@ export default function App() {
         setIsRewardPoolOpen={setIsRewardPoolOpen}
         isDrawHistoryOpen={isDrawHistoryOpen}
         setIsDrawHistoryOpen={setIsDrawHistoryOpen}
-        isParentShareOpen={isParentShareOpen}
-        setIsParentShareOpen={setIsParentShareOpen}
         isClearDataOpen={isClearDataOpen}
         setIsClearDataOpen={setIsClearDataOpen}
         personalDrawTarget={personalDrawTarget}

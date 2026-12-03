@@ -1,6 +1,6 @@
 import { doc, runTransaction, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
-import { DEFAULT_FISH, FISH_MAX_SIZE, FishState, Student } from '../types';
+import { DEFAULT_FISH, FISH_MAX_SIZE, FishState, Rarity, RARITIES, Student } from '../types';
 import { getTaipeiDateString } from '../utils/date';
 
 const addDays = (d: string, n: number) => {
@@ -69,4 +69,10 @@ export async function drawVirtual(studentId: string): Promise<number> {
     tx.update(ref, { currentPoints: s.currentPoints - VIRTUAL_DRAW_COST, fish: { ...fish, snacks: (fish.snacks || 0) + n } });
     return n;
   });
+}
+
+/** 魚的階段（0 蛋～4 成魚）決定個人抽獎能抽到的稀有度：蛋只有稀有，每長一階多解鎖一級 */
+export function unlockedRarities(level = 1): Rarity[] {
+  const stage = Math.min(4, Math.floor((Math.max(1, level) - 1) / 2));
+  return RARITIES.slice(0, stage + 1).map((r) => r.key);
 }

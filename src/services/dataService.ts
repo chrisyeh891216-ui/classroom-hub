@@ -1,4 +1,4 @@
-import { stapleUpdate } from './fishService';
+import { stapleUpdate, unlockedRarities } from './fishService';
 import {
   collection,
   doc,
@@ -1585,8 +1585,12 @@ export async function executePersonalDraw(
   allRewards: Reward[]
 ): Promise<{ drawnReward: Reward; rarity: Rarity; studentName: string }> {
   // 1. Get pool safely (guaranteed non-empty with default fallback)
-  const pool = await getValidRewardPool(classId, 'personal', allRewards);
-  const { chosenReward, rarity: drawnRarity } = selectRewardFromPool(pool);
+  const fullPool = await getValidRewardPool(classId, 'personal', allRewards);
+  // 魚的成長階段決定能抽到的最高稀有度
+  const studentSnap = await getDoc(doc(db, STUDENTS_COL, studentId));
+  const allowed = unlockedRarities((studentSnap.data() as Student | undefined)?.fish?.size);
+  const pool = fullPool.filter((r) => allowed.includes(r.rarity || 'rare'));
+  const { chosenReward, rarity: drawnRarity } = selectRewardFromPool(pool.length ? pool : fullPool);
 
   const studentRef = doc(db, STUDENTS_COL, studentId);
   const now = Date.now();

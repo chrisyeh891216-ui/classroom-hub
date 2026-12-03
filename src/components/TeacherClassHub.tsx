@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   X,
   Home,
+  BookOpen,
 } from 'lucide-react';
 import { ClassDoc } from '../types';
 
@@ -24,7 +25,7 @@ interface TeacherClassHubProps {
   onSelectClass: (classDoc: ClassDoc) => void;
   onOpenCreateClass: () => void;
   onOpenStudentDraw: (classDoc: ClassDoc) => void;
-  onOpenParentLeaderboard: (classDoc: ClassDoc) => void;
+  onOpenQuestionBank: (classDoc: ClassDoc) => void;
   onDeleteClass?: (classDoc: ClassDoc) => Promise<void>;
   onGoToHome?: () => void;
   onLogout: () => void;
@@ -37,7 +38,7 @@ export const TeacherClassHub: React.FC<TeacherClassHubProps> = ({
   onSelectClass,
   onOpenCreateClass,
   onOpenStudentDraw,
-  onOpenParentLeaderboard,
+  onOpenQuestionBank,
   onDeleteClass,
   onGoToHome,
   onLogout,
@@ -239,12 +240,12 @@ export const TeacherClassHub: React.FC<TeacherClassHubProps> = ({
 
                       <button
                         type="button"
-                        onClick={() => onOpenParentLeaderboard(cls)}
+                        onClick={() => onOpenQuestionBank(cls)}
                         className="py-2 px-3 rounded-xl bg-stone-200 hover:bg-stone-200 text-cyan-700 border border-stone-300 text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                        title="開啟此班家長排行榜"
+                        title="管理題庫"
                       >
-                        <Trophy className="w-3.5 h-3.5" />
-                        <span>家長排行榜</span>
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>題庫</span>
                       </button>
                     </div>
                   </div>

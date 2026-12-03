@@ -83,44 +83,52 @@ export default function TeacherRemote({ code }: { code: string | null }) {
       </header>
 
       {/* 老師功能表 */}
-      <nav className="mb-3 grid grid-cols-3 gap-2">
+      <h2 className="mb-1 text-xs tracking-widest text-stone-500">功能</h2>
+      <nav className="mb-4 grid grid-cols-3 gap-2">
         {MODES.map((m) => (
           <button key={m.key} onClick={() => setMode(m.key)}
-            className={`rounded-lg border border-stone-300 py-2 text-sm font-bold ${mode === m.key ? `${m.color} text-[#fbf8f1]` : 'bg-white'}`}>
+            className={`h-11 rounded-md border border-stone-300 text-sm font-bold ${mode === m.key ? `${m.color} text-[#fbf8f1]` : 'bg-white'}`}>
             {m.label}{m.key === 'correction' || m.key === 'missing' ? `（${state[m.key].length}）` : ''}
           </button>
         ))}
-        <button className="rounded-lg border border-stone-300 bg-white py-2 text-sm font-bold" onClick={async () => {
+      </nav>
+
+      <h2 className="mb-1 text-xs tracking-widest text-stone-500">全班</h2>
+      <div className="mb-4 grid grid-cols-2 gap-2">
+        <button className="h-11 rounded-md border border-stone-300 bg-white text-sm font-bold" onClick={async () => {
           if (!confirm('發放本週幹部俸祿？')) return;
           setToast((await payoutWeeklySalary(cls.id)).message);
         }}>發週俸</button>
-        <button className="rounded-lg border border-stone-300 bg-white py-2 text-sm font-bold" onClick={() => {
+        <button className="h-11 rounded-md border border-stone-300 bg-white text-sm font-bold" onClick={() => {
           const n = Number(prompt('全班每人加幾分？', '1'));
           if (n > 0) addClassBonus(cls.id, n).then(() => setToast(`全班 +${n}`));
         }}>全班加分</button>
-      </nav>
+      </div>
 
       {groups.length > 0 && (
-        <div className="mb-3 flex flex-wrap gap-2">
-          <span className="self-center text-sm text-stone-500">分組 +1：</span>
+        <>
+        <h2 className="mb-1 text-xs tracking-widest text-stone-500">分組 +1</h2>
+        <div className="mb-4 grid grid-cols-6 gap-2">
           {groups.map((g) => (
-            <button key={g.id} className="rounded-full border border-stone-300 bg-white px-3 py-1 text-sm"
+            <button key={g.id} className="h-10 truncate rounded-md border border-stone-300 bg-white text-sm"
               onClick={() => addGroupBonus(cls.id, g.id, g.name, 1).then(() => setToast(`${g.name} +1`))}>{g.name}</button>
           ))}
         </div>
+        </>
       )}
 
-      <div className="mb-3 flex gap-2">
-        <input className="flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2" placeholder="公告（顯示在白板）"
+      <h2 className="mb-1 text-xs tracking-widest text-stone-500">公告</h2>
+      <div className="mb-4 flex gap-2">
+        <input className="h-11 flex-1 rounded-md border border-stone-300 bg-white px-3" placeholder="公告（顯示在白板）"
           value={draft ?? state.announcement} onChange={(e) => setDraft(e.target.value)} />
-        <button className="rounded-lg bg-indigo-600 px-4 text-[#fbf8f1]" onClick={() => { save({ announcement: draft ?? '' }); setDraft(null); }}>發布</button>
+        <button className="h-11 rounded-md bg-indigo-600 px-5 text-[#fbf8f1]" onClick={() => { save({ announcement: draft ?? '' }); setDraft(null); }}>發布</button>
       </div>
 
       {(mode === 'daily' || mode === 'checker') && (
         <div className="mb-3 flex gap-2">
           {DAILY_TASKS.map((t) => (
             <button key={t.key} onClick={() => setTask(t.key)}
-              className={`flex-1 rounded-full border border-stone-300 py-1 ${task === t.key ? 'bg-stone-700 text-[#fbf8f1]' : 'bg-white'}`}>{t.label}</button>
+              className={`h-10 flex-1 rounded-md border border-stone-300 ${task === t.key ? 'bg-stone-700 text-[#fbf8f1]' : 'bg-white'}`}>{t.label}</button>
           ))}
         </div>
       )}
@@ -129,7 +137,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
       <div className="grid grid-cols-5 gap-2">
         {students.map((s) => (
           <button key={s.id} onClick={() => tapSeat(s)}
-            className={`aspect-square rounded-lg border border-stone-300 text-xl font-bold ${isOn(s) ? `${active.color} text-[#fbf8f1]` : 'bg-white'}`}>
+            className={`aspect-square rounded-md border border-stone-300 text-xl font-bold ${isOn(s) ? `${active.color} text-[#fbf8f1]` : 'bg-white'}`}>
             {s.seatNumber}
             <span className="block truncate px-1 text-[10px] font-normal">{mode === 'role' && s.role ? s.role : s.name}</span>
           </button>

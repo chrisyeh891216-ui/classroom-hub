@@ -16,7 +16,7 @@ export default function DailyCheckGrid({ classId, students, task, by, excludeId 
         const self = s.id === excludeId;
         return (
           <button key={s.id} disabled={self} onClick={() => toggleDailyTask(classId, s.id, task, by)}
-            className={`aspect-square rounded-lg border border-stone-300 text-xl font-bold disabled:opacity-30 ${done ? 'bg-emerald-600 text-[#fbf8f1]' : 'bg-white'}`}>
+            className={`aspect-square rounded-md border border-stone-300 text-xl font-bold disabled:opacity-30 ${done ? 'bg-emerald-600 text-[#fbf8f1]' : 'bg-white'}`}>
             {s.seatNumber}
             <span className="block truncate px-1 text-[10px] font-normal">{done ? `✓ ${t?.checkedBy?.[task] || ''}` : s.name}</span>
           </button>

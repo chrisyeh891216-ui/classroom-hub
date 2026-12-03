@@ -17,7 +17,6 @@ import { ClassGroupsModal } from './ClassGroupsModal';
 import { WeeklySettlementModal } from './WeeklySettlementModal';
 import { RewardPoolModal } from './RewardPoolModal';
 import { DrawHistoryModal } from './DrawHistoryModal';
-import { ParentShareModal } from './ParentShareModal';
 import { ClearDataModal } from './ClearDataModal';
 import { PersonalDrawConfirmModal, ClassDrawConfirmModal } from './DrawConfirmModals';
 import { DrawCelebrationModal } from './DrawCelebrationModal';
@@ -55,8 +54,6 @@ interface TeacherModalsProps {
   setIsRewardPoolOpen: (open: boolean) => void;
   isDrawHistoryOpen: boolean;
   setIsDrawHistoryOpen: (open: boolean) => void;
-  isParentShareOpen: boolean;
-  setIsParentShareOpen: (open: boolean) => void;
   isClearDataOpen: boolean;
   setIsClearDataOpen: (open: boolean) => void;
 
@@ -159,8 +156,6 @@ export const TeacherModals: React.FC<TeacherModalsProps> = ({
   setIsRewardPoolOpen,
   isDrawHistoryOpen,
   setIsDrawHistoryOpen,
-  isParentShareOpen,
-  setIsParentShareOpen,
   isClearDataOpen,
   setIsClearDataOpen,
   personalDrawTarget,
@@ -301,12 +296,6 @@ export const TeacherModals: React.FC<TeacherModalsProps> = ({
         onSyncAllHistory={onSyncAllHistory}
       />
 
-      <ParentShareModal
-        isOpen={isParentShareOpen}
-        onClose={() => setIsParentShareOpen(false)}
-        onPreviewParentView={() => navigateTo('parent')}
-        classDoc={currentClass}
-      />
 
       <ClearDataModal
         isOpen={isClearDataOpen}

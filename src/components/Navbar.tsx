@@ -15,6 +15,7 @@ import {
   ArrowLeftRight,
   Eraser,
   Home,
+  BookOpen,
 } from 'lucide-react';
 import { User } from 'firebase/auth';
 import { ClassDoc } from '../types';
@@ -31,7 +32,7 @@ interface NavbarProps {
   onOpenWeeklySettlement: () => void;
   onOpenRewardPool: () => void;
   onOpenDrawHistory: () => void;
-  onOpenParentShare: () => void;
+  onOpenQuestionBank: () => void;
   onOpenClearData?: () => void;
   onOpenSettings: () => void;
   onOpenAuth: () => void;
@@ -52,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenWeeklySettlement,
   onOpenRewardPool,
   onOpenDrawHistory,
-  onOpenParentShare,
+  onOpenQuestionBank,
   onOpenClearData,
   onOpenSettings,
   onOpenAuth,
@@ -234,11 +235,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               type="button"
-              onClick={onOpenParentShare}
+              onClick={onOpenQuestionBank}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-stone-300 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
-              <Share2 className="w-4 h-4 text-cyan-500" />
-              <span>家長排行榜</span>
+              <BookOpen className="w-4 h-4 text-indigo-600" />
+              <span>題庫</span>
             </button>
 
             <button
