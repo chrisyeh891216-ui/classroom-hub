@@ -149,6 +149,7 @@ export interface Student {
   currentPoints: number;
   totalPoints: number;
   wonRewards?: StudentWonReward[]; // 抽中/保留的獎品背包清單 (可增減數量)
+  pin?: string; // 學生平板登入用四位數密碼（第一次登入時自己設定，老師清空即可重設）
   createdAt: number;
 }
 

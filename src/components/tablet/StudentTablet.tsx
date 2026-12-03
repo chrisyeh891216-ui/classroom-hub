@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import { updateStudent } from '../../services/dataService';
+import { Student } from '../../types';
+import PixelFish from '../board/PixelFish';
+import { useBoardClass } from '../board/useBoardClass';
+
+/** 學生平板端：點座號 → 輸入四位數密碼（第一次登入即設定）→ 看自己的魚 */
+export default function StudentTablet({ code }: { code: string | null }) {
+  const { cls, students, error } = useBoardClass(code);
+  const [picked, setPicked] = useState<Student | null>(null);
+  const [pin, setPin] = useState('');
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [msg, setMsg] = useState('');
+
+  if (error) return <p className="p-6 text-center text-rose-600">{error}</p>;
+  if (!cls) return <p className="p-6 text-center">載入中…</p>;
+  const me = picked && students.find((s) => s.id === picked.id);
+
+  if (me && loggedIn) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-sky-200 p-6" style={{ fontFamily: 'monospace' }}>
+        <h1 className="text-3xl font-bold">{me.seatNumber} 號 {me.name}</h1>
+        <PixelFish seat={me.seatNumber} size={240} />
+        <p className="text-2xl">目前積分 {me.currentPoints}　累積 {me.totalPoints}</p>
+        <button className="bg-slate-800 px-6 py-3 text-white" onClick={() => { setLoggedIn(false); setPicked(null); setPin(''); }}>登出</button>
+      </div>
+    );
+  }
+
+  if (me) {
+    const submit = async () => {
+      if (!/^\d{4}$/.test(pin)) return setMsg('請輸入四位數字');
+      if (!me.pin) { await updateStudent(cls.id, me.id, { pin }); setLoggedIn(true); return; }
+      if (me.pin === pin) setLoggedIn(true); else setMsg('密碼錯誤');
+    };
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-sky-100 p-6">
+        <h1 className="text-2xl font-bold">{me.seatNumber} 號 {me.name}</h1>
+        <p>{me.pin ? '輸入你的四位數密碼' : '第一次登入，請設定四位數密碼'}</p>
+        <input className="w-48 border-4 border-slate-800 p-3 text-center text-3xl tracking-widest" inputMode="numeric"
+          maxLength={4} type="password" value={pin} onChange={(e) => { setPin(e.target.value); setMsg(''); }} />
+        {msg && <p className="text-rose-600">{msg}</p>}
+        <div className="flex gap-3">
+          <button className="bg-slate-300 px-6 py-3" onClick={() => { setPicked(null); setPin(''); }}>返回</button>
+          <button className="bg-indigo-600 px-6 py-3 text-white" onClick={submit}>登入</button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-sky-100 p-4">
+      <h1 className="mb-4 text-2xl font-bold">{cls.className}・選你的座號</h1>
+      <div className="grid grid-cols-5 gap-3 sm:grid-cols-8">
+        {students.map((s) => (
+          <button key={s.id} onClick={() => setPicked(s)} className="aspect-square bg-white text-3xl font-bold shadow">{s.seatNumber}</button>
+        ))}
+      </div>
+    </div>
+  );
+}

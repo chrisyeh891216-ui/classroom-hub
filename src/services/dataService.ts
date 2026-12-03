@@ -579,7 +579,7 @@ export async function addStudent(classId: string, seatNumber: number, name: stri
 export async function updateStudent(
   classId: string,
   id: string,
-  updates: Partial<Pick<Student, 'name' | 'seatNumber' | 'role' | 'groupId' | 'groupName'>>
+  updates: Partial<Pick<Student, 'name' | 'seatNumber' | 'role' | 'groupId' | 'groupName' | 'pin'>>
 ) {
   const ref = doc(db, STUDENTS_COL, id);
   await updateDoc(ref, updates);

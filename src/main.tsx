@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import BoardDisplay from './components/board/BoardDisplay.tsx';
+import StudentTablet from './components/tablet/StudentTablet.tsx';
 import TeacherRemote from './components/board/TeacherRemote.tsx';
 import './index.css';
 
@@ -11,6 +12,6 @@ const code = params.get('class');
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {view === 'board' ? <BoardDisplay code={code} /> : view === 'remote' ? <TeacherRemote code={code} /> : <App />}
+    {view === 'board' ? <BoardDisplay code={code} /> : view === 'remote' ? <TeacherRemote code={code} /> : view === 'tablet' ? <StudentTablet code={code} /> : <App />}
   </StrictMode>,
 );
