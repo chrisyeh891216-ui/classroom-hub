@@ -12,5 +12,8 @@ export function useTeacherGuard(cls: ClassDoc | null): 'loading' | 'ok' | 'denie
     setIds([u?.uid, u?.email, local].filter(Boolean).map((x) => x!.toLowerCase()));
   }), []);
   if (!cls || ids === null) return 'loading';
-  return ids.includes((cls.teacherUid || '').toLowerCase()) ? 'ok' : 'denied';
+  const owner = (cls.teacherUid || '').trim().toLowerCase();
+  const localEmail = ids.find((id) => id.includes('@'));
+  const localUid = localEmail ? `local_${localEmail.replace(/[^a-z0-9]/g, '_')}` : '';
+  return ids.some((id) => id === owner) || owner === localUid ? 'ok' : 'denied';
 }
