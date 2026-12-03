@@ -35,6 +35,8 @@ export default function StudentTablet({ code }: { code: string | null }) {
           餵點心升級（{SNACK_COST} 分）
         </button>
         {msg && <p className="text-rose-600">{msg}</p>}
+        <p className="text-xl">累計積分 {me.totalPoints}</p>
+        <a className="bg-indigo-600 px-6 py-3 text-2xl text-[#fbf8f1]" href={`?view=student&class=${encodeURIComponent(code!)}&seat=${me.seatNumber}`}>去抽獎</a>
         <button className="bg-slate-800 px-6 py-3 text-white" onClick={() => { setLoggedIn(false); setPicked(null); setPin(''); }}>登出</button>
       </div>
     );
