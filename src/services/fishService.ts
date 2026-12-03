@@ -1,6 +1,6 @@
 import { doc, runTransaction, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
-import { DEFAULT_FISH, FISH_MAX_SIZE, FishState, SNACK_COST, Student } from '../types';
+import { DEFAULT_FISH, FISH_MAX_SIZE, FishState, Student } from '../types';
 import { getTaipeiDateString } from '../utils/date';
 
 const addDays = (d: string, n: number) => {
@@ -30,7 +30,7 @@ export async function settleFish(students: Student[]) {
   }));
 }
 
-/** 學生在平板餵點心：今天要先吃過主食，花積分讓魚長大 */
+/** 學生在平板餵點心：今天要先吃過主食，用一份點心讓魚長大 */
 export async function feedSnack(studentId: string) {
   const ref = doc(db, 'students', studentId);
   await runTransaction(db, async (tx) => {
@@ -38,10 +38,9 @@ export async function feedSnack(studentId: string) {
     const fish = { ...DEFAULT_FISH, ...s.fish };
     if (fish.fedDate !== getTaipeiDateString()) throw new Error('今天三項任務還沒完成，魚還沒吃主食');
     if (fish.size >= FISH_MAX_SIZE) throw new Error('魚已經長到最大了');
-    if ((s.currentPoints || 0) < SNACK_COST) throw new Error(`積分不足 ${SNACK_COST} 分`);
+    if (!fish.snacks) throw new Error('沒有點心了，去做題目全對就能拿到');
     tx.update(ref, {
-      currentPoints: s.currentPoints - SNACK_COST,
-      fish: { ...fish, size: fish.size + 1, grewAt: Date.now() },
+      fish: { ...fish, snacks: fish.snacks - 1, size: fish.size + 1, grewAt: Date.now() },
     });
   });
 }
@@ -55,4 +54,19 @@ export function stapleUpdate(s: Student, allDone: boolean, today: string): FishS
 /** 學生自己挑魚的顏色 */
 export async function setFishColor(s: Student, color: number) {
   await updateDoc(doc(db, 'students', s.id), { fish: { ...DEFAULT_FISH, ...s.fish, color } });
+}
+
+/** 虛寶抽獎：花目前積分抽點心（機率：1 份 60%、2 份 30%、3 份 10%） */
+export const VIRTUAL_DRAW_COST = 10;
+export async function drawVirtual(studentId: string): Promise<number> {
+  const ref = doc(db, 'students', studentId);
+  return runTransaction(db, async (tx) => {
+    const s = (await tx.get(ref)).data() as Student;
+    if ((s.currentPoints || 0) < VIRTUAL_DRAW_COST) throw new Error(`積分不足 ${VIRTUAL_DRAW_COST} 分`);
+    const r = Math.random();
+    const n = r < 0.6 ? 1 : r < 0.9 ? 2 : 3;
+    const fish = { ...DEFAULT_FISH, ...s.fish };
+    tx.update(ref, { currentPoints: s.currentPoints - VIRTUAL_DRAW_COST, fish: { ...fish, snacks: (fish.snacks || 0) + n } });
+    return n;
+  });
 }

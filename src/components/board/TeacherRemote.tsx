@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { saveBoardState, saveCheckers } from '../../services/boardService';
 import DailyCheckGrid from './DailyCheckGrid';
+import QuestionBankPanel from './QuestionBankPanel';
 import {
   addClassBonus, addGroupBonus, adjustStudentPoints, payoutWeeklySalary, subscribeGroups, updateStudent,
 } from '../../services/dataService';
@@ -8,7 +9,7 @@ import { DAILY_TASKS, DailyTaskKey, EMPTY_BOARD_STATE, Student, StudentGroup } f
 import { useBoardClass } from './useBoardClass';
 import { useTeacherGuard } from './useTeacherGuard';
 
-type Mode = 'daily' | 'checker' | 'correction' | 'missing' | 'plus' | 'minus' | 'role' | 'pin';
+type Mode = 'bank' | 'daily' | 'checker' | 'correction' | 'missing' | 'plus' | 'minus' | 'role' | 'pin';
 const MODES: { key: Mode; label: string; color: string }[] = [
   { key: 'daily', label: '每日任務', color: 'bg-emerald-600' },
   { key: 'checker', label: '檢核員', color: 'bg-teal-700' },
@@ -18,6 +19,7 @@ const MODES: { key: Mode; label: string; color: string }[] = [
   { key: 'minus', label: '個人 −1', color: 'bg-stone-500' },
   { key: 'role', label: '幹部', color: 'bg-emerald-600' },
   { key: 'pin', label: '重設密碼', color: 'bg-stone-700' },
+  { key: 'bank', label: '題庫', color: 'bg-indigo-600' },
 ];
 
 /** 教師後台（手機）：上方功能表，下方座號按鈕，操作即時同步白板與資料 */
@@ -123,7 +125,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
         </div>
       )}
       {mode === 'checker' && <p className="mb-2 text-sm text-stone-500">點座號指定或取消「{DAILY_TASKS.find((t) => t.key === task)!.label}」檢核員。</p>}
-      {mode === 'daily' ? <DailyCheckGrid classId={cls.id} students={students} task={task} by="老師" /> : (
+      {mode === 'bank' ? <QuestionBankPanel teacherUid={cls.teacherUid} /> : mode === 'daily' ? <DailyCheckGrid classId={cls.id} students={students} task={task} by="老師" /> : (
       <div className="grid grid-cols-5 gap-2">
         {students.map((s) => (
           <button key={s.id} onClick={() => tapSeat(s)}

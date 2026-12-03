@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { updateStudent } from '../../services/dataService';
-import { feedSnack, setFishColor } from '../../services/fishService';
-import { FISH_MAX_SIZE, SNACK_COST, Student } from '../../types';
+import { drawVirtual, feedSnack, setFishColor, VIRTUAL_DRAW_COST } from '../../services/fishService';
+import { FISH_MAX_SIZE, Student, Subject, SUBJECTS } from '../../types';
+import { classGrade } from '../../services/quizService';
+import QuizView from './QuizView';
 import { getTaipeiDateString } from '../../utils/date';
 import PixelFish, { FISH_COLORS, FISH_STAGES, stageOf } from '../board/PixelFish';
 import { useBoardClass } from '../board/useBoardClass';
@@ -14,12 +16,16 @@ export default function StudentTablet({ code }: { code: string | null }) {
   const [loggedIn, setLoggedIn] = useState(false);
   const [msg, setMsg] = useState('');
   const [growing, setGrowing] = useState(false);
+  const [quiz, setQuiz] = useState<{ subject: Subject; grade: number } | null>(null);
 
   if (error) return <p className="p-6 text-center text-rose-600">{error}</p>;
   if (!cls) return <p className="p-6 text-center">載入中…</p>;
   const me = picked && students.find((s) => s.id === picked.id);
 
+  if (me && loggedIn && quiz) return <QuizView cls={cls} me={me} {...quiz} onExit={() => setQuiz(null)} />;
+
   if (me && loggedIn) {
+    const grade = classGrade(cls);
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-stone-100 p-6" style={{ fontFamily: 'monospace' }}>
         <h1 className="text-3xl font-bold">{me.seatNumber} 號 {me.name}</h1>
@@ -28,12 +34,27 @@ export default function StudentTablet({ code }: { code: string | null }) {
           <PixelFish seat={me.seatNumber} level={me.fish?.size} color={me.fish?.color} role={me.role} pixel={16} />
         </div>
         {growing && <p className="text-4xl font-black text-yellow-500">長大了！</p>}
-        <p className="text-2xl">{FISH_STAGES[stageOf(me.fish?.size)].name}・等級 {me.fish?.size || 1} / {FISH_MAX_SIZE}　目前積分 {me.currentPoints}</p>
+        <p className="text-2xl">{FISH_STAGES[stageOf(me.fish?.size)].name}・等級 {me.fish?.size || 1} / {FISH_MAX_SIZE}　</p>
         <p className="text-xl">{me.fish?.fedDate === getTaipeiDateString() ? '🍚 今天吃飽了' : '😵 今天還沒吃主食（完成作業、訂正、運動）'}</p>
-        <button className="bg-orange-500 px-6 py-3 text-2xl text-white"
+        <button className="bg-orange-500 px-6 py-3 text-2xl text-[#fbf8f1]"
           onClick={() => feedSnack(me.id).then(() => { setGrowing(true); setMsg(''); }, (e) => setMsg(e.message))}>
-          餵點心升級（{SNACK_COST} 分）
+          餵點心升級（剩 {me.fish?.snacks || 0} 份）
         </button>
+        <section className="w-full max-w-xl border border-stone-300 bg-white p-4">
+          <h2 className="mb-3 text-xl font-bold">診斷練習（5 題全對得 1 份點心）</h2>
+          <div className="grid grid-cols-5 gap-2">
+            {SUBJECTS.map((sub) => (
+              <button key={sub} className="bg-indigo-600 py-3 text-xl text-[#fbf8f1]" onClick={() => setQuiz({ subject: sub, grade })}>{sub}</button>
+            ))}
+          </div>
+          {grade > 1 && (
+            <div className="mt-2 grid grid-cols-5 gap-2">
+              {SUBJECTS.map((sub) => (
+                <button key={sub} className="border border-stone-300 py-2 text-sm" onClick={() => setQuiz({ subject: sub, grade: grade - 1 })}>{grade - 1}年級{sub}</button>
+              ))}
+            </div>
+          )}
+        </section>
         {msg && <p className="text-rose-600">{msg}</p>}
         <div className="flex flex-wrap justify-center gap-2">
           {FISH_COLORS.map((c, i) => (
@@ -42,8 +63,12 @@ export default function StudentTablet({ code }: { code: string | null }) {
               style={{ background: c.hex }} />
           ))}
         </div>
-        <p className="text-xl">累計積分 {me.totalPoints}</p>
-        <a className="bg-indigo-600 px-6 py-3 text-2xl text-[#fbf8f1]" href={`?view=student&class=${encodeURIComponent(code!)}&seat=${me.seatNumber}`}>去抽獎</a>
+        <p className="text-xl">目前積分 {me.currentPoints}　累計積分 {me.totalPoints}</p>
+        <a className="bg-indigo-600 px-6 py-3 text-2xl text-[#fbf8f1]" href={`?view=student&class=${encodeURIComponent(code!)}&seat=${me.seatNumber}`}>實體獎品抽獎</a>
+        <button className="bg-amber-500 px-6 py-3 text-2xl text-[#fbf8f1]"
+          onClick={() => drawVirtual(me.id).then((n) => setMsg(`🎁 抽到 ${n} 份點心！`), (e) => setMsg(e.message))}>
+          虛寶抽獎（{VIRTUAL_DRAW_COST} 分）
+        </button>
         <button className="bg-stone-700 px-6 py-3 text-[#fbf8f1]" onClick={() => { setLoggedIn(false); setPicked(null); setPin(''); }}>登出</button>
       </div>
     );

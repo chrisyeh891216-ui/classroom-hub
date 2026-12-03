@@ -251,16 +251,16 @@ export interface BoardState {
 }
 export const EMPTY_BOARD_STATE: BoardState = { correction: [], missing: [], announcement: '', updatedAt: 0 };
 
-/** 魚的養成：主食來自每日三項任務，點心用積分換，只能讓魚長大；不會死，最小為 1 */
+/** 魚的養成：主食來自每日三項任務，點心來自做題全對，只能讓魚長大；不會死，最小為 1 */
 export interface FishState {
   size: number; // 1 ~ FISH_MAX_SIZE
   fedDate?: string; // 最近吃到主食（每日三項任務全完成）的日期 YYYY-MM-DD
   settledDate?: string; // 已結算到哪一天（之前沒吃主食的上課日會縮小）
   grewAt?: number; // 最近一次長大的時間，白板用來顯示發光
   color?: number; // 學生自選的魚色（FISH_COLORS 索引）
+  snacks?: number; // 點心數量（做題全對取得）
 }
 export const FISH_MAX_SIZE = 10;
-export const SNACK_COST = 10; // 餵一次點心花費的目前積分
 export const DEFAULT_FISH: FishState = { size: 1 };
 
 export type DailyTaskKey = 'homework' | 'correction' | 'lap';
@@ -269,3 +269,38 @@ export const DAILY_TASKS: { key: DailyTaskKey; label: string }[] = [
   { key: 'correction', label: '訂正' },
   { key: 'lap', label: '運動' },
 ];
+
+/** 五科 */
+export const SUBJECTS = ['國語', '數學', '英語', '自然', '社會'] as const;
+export type Subject = (typeof SUBJECTS)[number];
+
+/** 題目：選擇題，綁在老師帳號上，跨班共用 */
+export interface Question {
+  id: string;
+  teacherUid: string;
+  subject: Subject;
+  grade: number; // 1~6
+  unit: string;
+  concept: string; // 觀念標籤，用於診斷
+  text: string;
+  options: string[];
+  answer: number; // 正確選項索引
+  createdAt: number;
+}
+
+/** 一次 5 題的作答紀錄 */
+export interface Attempt {
+  id?: string;
+  classId: string;
+  studentId: string;
+  subject: Subject;
+  grade: number;
+  date: string;
+  items: { questionId: string; concept: string; chosen: number; correct: boolean }[];
+  perfect: boolean;
+  rewarded: boolean;
+  createdAt: number;
+}
+
+export const QUIZ_SIZE = 5;
+export const DAILY_QUIZ_REWARD_LIMIT = 3; // 每天最多拿幾次點心

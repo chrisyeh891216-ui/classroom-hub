@@ -56,5 +56,16 @@ service cloud.firestore {
     match /subjects/{subjectId} {
       allow read, write: if true;
     }
+  
+
+    // 題庫（老師個人題庫，綁老師帳號）
+    match /questions/{questionId} {
+      allow read, write: if true;
+    }
+
+    // 學生作答紀錄（診斷分析用）
+    match /attempts/{attemptId} {
+      allow read, write: if true;
+    }
   }
 }
