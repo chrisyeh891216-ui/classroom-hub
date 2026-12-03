@@ -5,6 +5,7 @@ import QuestionBankPanel from './QuestionBankPanel';
 import {
   addClassBonus, addGroupBonus, adjustStudentPoints, payoutWeeklySalary, subscribeGroups, updateStudent,
 } from '../../services/dataService';
+import { teacherFeed } from '../../services/fishService';
 import { DAILY_TASKS, DailyTaskKey, EMPTY_BOARD_STATE, Student, StudentGroup } from '../../types';
 import { useBoardClass } from './useBoardClass';
 import { useTeacherGuard } from './useTeacherGuard';
@@ -92,6 +93,16 @@ export default function TeacherRemote({ code }: { code: string | null }) {
           </button>
         ))}
       </nav>
+
+      <h2 className="mb-1 text-xs tracking-widest text-stone-500">餵魚（點心丟進白板魚缸，魚越大、今天任務做越多越搶得到）</h2>
+      <div className="mb-4 grid grid-cols-3 gap-2">
+        {[1, 3, 5].map((n) => (
+          <button key={n} className="h-11 rounded-md border border-stone-300 bg-white text-sm font-bold"
+            onClick={() => teacherFeed(cls.id, students, n).then((w) => setToast(`搶到：${w.map((x) => x.seatNumber).join('、')} 號`), (e) => setToast(e.message))}>
+            🍙 丟 {n} 個
+          </button>
+        ))}
+      </div>
 
       <h2 className="mb-1 text-xs tracking-widest text-stone-500">全班</h2>
       <div className="mb-4 grid grid-cols-2 gap-2">

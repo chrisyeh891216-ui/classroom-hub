@@ -97,6 +97,7 @@ export interface ClassDoc {
   publicToken: string;
   wonRewards?: StudentWonReward[]; // 全班保留之班級星獎品庫清單 (支援班級使用)
   boardState?: BoardState;
+  feedEvent?: { at: number; seats: number[] }; // 老師最近一次餵魚，白板播放搶食動畫
   checkers?: Partial<Record<DailyTaskKey, string[]>>; // 每日任務檢核員（學生 id） // 白板即時顯示狀態（老師手機控制）
   createdAt: number;
   updatedAt?: number;

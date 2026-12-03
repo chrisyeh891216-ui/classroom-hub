@@ -37,7 +37,7 @@ export default function BoardDisplay({ code }: { code: string | null }) {
       </header>
       {state.announcement && <div className="rounded-3xl bg-yellow-200 p-6 text-5xl font-bold">📢 {state.announcement}</div>}
       <div className="grid flex-1 grid-cols-3 gap-6">
-        <div className="col-span-2 flex"><FishTank students={students} code={code!} /></div>
+        <div className="col-span-2 flex"><FishTank students={students} code={code!} feedEvent={cls.feedEvent} /></div>
         <div className="flex flex-col gap-6">
           <Panel title="要訂正" seats={state.correction} color="text-rose-600" />
           <Panel title="缺交" seats={state.missing} color="text-amber-600" />

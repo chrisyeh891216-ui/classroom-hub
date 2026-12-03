@@ -1,4 +1,4 @@
-import { doc, runTransaction, updateDoc } from 'firebase/firestore';
+import { collection, doc, getDocs, increment, query, runTransaction, updateDoc, where } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { DEFAULT_FISH, FISH_MAX_SIZE, FishState, Rarity, RARITIES, Student } from '../types';
 import { getTaipeiDateString } from '../utils/date';
@@ -75,4 +75,26 @@ export async function drawVirtual(studentId: string): Promise<number> {
 export function unlockedRarities(level = 1): Rarity[] {
   const stage = Math.min(4, Math.floor((Math.max(1, level) - 1) / 2));
   return RARITIES.slice(0, stage + 1).map((r) => r.key);
+}
+
+/**
+ * 老師餵魚：丟 n 份點心進魚缸，魚搶食。
+ * 加權隨機：權重 = 等級×2 + 今天完成的基礎任務數 + 1；蛋不能搶。一條魚可搶到多份。
+ */
+export async function teacherFeed(classId: string, students: Student[], n: number) {
+  const today = getTaipeiDateString();
+  const snap = await getDocs(query(collection(db, 'dailyTasks'), where('classId', '==', classId), where('date', '==', today)));
+  const doneCount: Record<string, number> = {};
+  snap.forEach((d) => { const t = d.data(); doneCount[t.studentId] = (t.homework ? 1 : 0) + (t.correction ? 1 : 0) + (t.lap ? 1 : 0); });
+  const pool = students.filter((s) => (s.fish?.size || 1) >= 3); // 孵化後才會搶
+  if (!pool.length) throw new Error('魚缸裡還沒有孵化的魚');
+  const weight = (s: Student) => (s.fish?.size || 1) * 2 + (doneCount[s.id] || 0) + 1;
+  const winners: Student[] = [];
+  for (let i = 0; i < n; i++) {
+    let r = Math.random() * pool.reduce((a, s) => a + weight(s), 0);
+    winners.push(pool.find((s) => (r -= weight(s)) < 0) || pool[pool.length - 1]);
+  }
+  await Promise.all(winners.map((w) => updateDoc(doc(db, 'students', w.id), { 'fish.snacks': increment(1) })));
+  await updateDoc(doc(db, 'classes', classId), { feedEvent: { at: Date.now(), seats: winners.map((w) => w.seatNumber) } });
+  return winners;
 }

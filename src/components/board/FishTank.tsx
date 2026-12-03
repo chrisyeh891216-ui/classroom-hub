@@ -11,12 +11,12 @@ const seed = (i: number): Swim => ({
 });
 
 /** 像素魚缸：每位學生一條魚在缸內持續游動，剛長大的魚會發光；點魚打開個人卡 */
-export default function FishTank({ students, code }: { students: Student[]; code: string }) {
+export default function FishTank({ students, code, feedEvent }: { students: Student[]; code: string; feedEvent?: { at: number; seats: number[] } }) {
   const [now, setNow] = useState(Date.now());
   const [open, setOpen] = useState<Student | null>(null);
   const swims = useRef<Record<string, Swim>>({});
   const els = useRef<Record<string, HTMLButtonElement | null>>({});
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 2000); return () => clearInterval(t); }, []);
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
 
   // 以 requestAnimationFrame 直接更新位置，不觸發 React 重繪
   useEffect(() => {
@@ -64,6 +64,20 @@ export default function FishTank({ students, code }: { students: Student[]; code
       <div className="absolute bottom-6 left-[45%] h-8 w-16 border-4 border-stone-900 bg-stone-500" />
       <div className="absolute inset-x-0 bottom-0 h-6 border-t-4 border-slate-900"
         style={{ background: 'linear-gradient(#fcd34d 0 50%,#d97706 50%)' }} />
+      {feedEvent && now - feedEvent.at < 12000 && (
+        <>
+          <style>{`@keyframes drop{from{top:-5%}to{top:60%;opacity:0}}`}</style>
+          {feedEvent.seats.map((seat, i) => (
+            <div key={`${feedEvent.at}-${i}`} className="absolute z-20 h-4 w-4 border-2 border-stone-900 bg-amber-200"
+              style={{ left: `${15 + ((i * 37) % 70)}%`, animation: `drop 3s ${i * 0.3}s ease-in forwards`, top: '-5%' }} />
+          ))}
+          <div className="absolute inset-x-0 top-6 z-30 text-center">
+            <span className="bg-stone-900/80 px-6 py-2 text-4xl font-black text-amber-200">
+              {[...new Set(feedEvent.seats)].map((n) => `${n} 號`).join('、')} 搶到了！
+            </span>
+          </div>
+        </>
+      )}
       {open && <FishCard student={students.find((x) => x.id === open.id) || open} code={code} onClose={() => setOpen(null)} />}
     </section>
   );
