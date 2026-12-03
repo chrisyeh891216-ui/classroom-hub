@@ -33,7 +33,6 @@ export default function BoardDisplay({ code }: { code: string | null }) {
     <div className="min-h-screen bg-sky-100 p-6 flex flex-col gap-6">
       <header className="flex items-center justify-between">
         <h1 className="text-4xl font-black">{cls.className}</h1>
-        <a href={`?view=student&class=${encodeURIComponent(code!)}`} className="rounded-2xl bg-indigo-600 px-6 py-3 text-2xl text-[#fbf8f1]">抽獎專區</a>
         <a href={`?view=check&class=${encodeURIComponent(code!)}`} className="rounded-2xl border border-stone-400 px-6 py-3 text-2xl">每日檢核</a>
       </header>
       {state.announcement && <div className="rounded-3xl bg-yellow-200 p-6 text-5xl font-bold">📢 {state.announcement}</div>}
@@ -47,8 +46,7 @@ export default function BoardDisplay({ code }: { code: string | null }) {
       <footer className="flex items-end justify-end gap-3 text-slate-500">
         <span>學生掃描練習</span>
         <QRCodeSVG value={remoteUrl.replace('view=remote', 'view=tablet')} size={140} />
-        <span>教師後台</span>
-        <QRCodeSVG value={remoteUrl} size={72} />
+
       </footer>
     </div>
   );

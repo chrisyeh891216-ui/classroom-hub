@@ -21,7 +21,7 @@ export default function StudentTablet({ code }: { code: string | null }) {
 
   if (me && loggedIn) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-sky-200 p-6" style={{ fontFamily: 'monospace' }}>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-stone-100 p-6" style={{ fontFamily: 'monospace' }}>
         <h1 className="text-3xl font-bold">{me.seatNumber} 號 {me.name}</h1>
         <style>{`@keyframes grow{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-8deg)}70%{transform:scale(.9)}100%{transform:scale(1)}}`}</style>
         <div style={growing ? { animation: 'grow 1.2s ease-out' } : undefined} onAnimationEnd={() => setGrowing(false)}>
@@ -44,7 +44,7 @@ export default function StudentTablet({ code }: { code: string | null }) {
         </div>
         <p className="text-xl">累計積分 {me.totalPoints}</p>
         <a className="bg-indigo-600 px-6 py-3 text-2xl text-[#fbf8f1]" href={`?view=student&class=${encodeURIComponent(code!)}&seat=${me.seatNumber}`}>去抽獎</a>
-        <button className="bg-slate-800 px-6 py-3 text-white" onClick={() => { setLoggedIn(false); setPicked(null); setPin(''); }}>登出</button>
+        <button className="bg-stone-700 px-6 py-3 text-[#fbf8f1]" onClick={() => { setLoggedIn(false); setPicked(null); setPin(''); }}>登出</button>
       </div>
     );
   }
@@ -56,10 +56,10 @@ export default function StudentTablet({ code }: { code: string | null }) {
       if (me.pin === pin) setLoggedIn(true); else setMsg('密碼錯誤');
     };
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-sky-100 p-6">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-stone-100 p-6">
         <h1 className="text-2xl font-bold">{me.seatNumber} 號 {me.name}</h1>
         <p>{me.pin ? '輸入你的四位數密碼' : '第一次登入，請設定四位數密碼'}</p>
-        <input className="w-48 border-4 border-slate-800 p-3 text-center text-3xl tracking-widest" inputMode="numeric"
+        <input className="w-48 border-4 border-stone-500 p-3 text-center text-3xl tracking-widest" inputMode="numeric"
           maxLength={4} type="password" value={pin} onChange={(e) => { setPin(e.target.value); setMsg(''); }} />
         {msg && <p className="text-rose-600">{msg}</p>}
         <div className="flex gap-3">

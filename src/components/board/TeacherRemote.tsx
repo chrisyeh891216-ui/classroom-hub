@@ -6,6 +6,7 @@ import {
 } from '../../services/dataService';
 import { DAILY_TASKS, DailyTaskKey, EMPTY_BOARD_STATE, Student, StudentGroup } from '../../types';
 import { useBoardClass } from './useBoardClass';
+import { useTeacherGuard } from './useTeacherGuard';
 
 type Mode = 'daily' | 'checker' | 'correction' | 'missing' | 'plus' | 'minus' | 'role' | 'pin';
 const MODES: { key: Mode; label: string; color: string }[] = [
@@ -27,12 +28,19 @@ export default function TeacherRemote({ code }: { code: string | null }) {
   const [task, setTask] = useState<DailyTaskKey>('homework');
   const [draft, setDraft] = useState<string | null>(null);
   const [toast, setToast] = useState('');
+  const guard = useTeacherGuard(cls);
 
   useEffect(() => (cls ? subscribeGroups(cls.id, setGroups) : undefined), [cls?.id]);
   useEffect(() => { if (toast) { const t = setTimeout(() => setToast(''), 2500); return () => clearTimeout(t); } }, [toast]);
 
   if (error) return <p className="p-6 text-center text-rose-600">{error}</p>;
-  if (!cls) return <p className="p-6 text-center text-stone-500">載入中…</p>;
+  if (!cls || guard === 'loading') return <p className="p-6 text-center text-stone-500">載入中…</p>;
+  if (guard === 'denied') return (
+    <div className="p-8 text-center">
+      <p className="mb-4">教師後台需要這個班級的老師登入。</p>
+      <a className="underline" href="./" onClick={() => sessionStorage.setItem('entry', 'remote')}>回首頁登入</a>
+    </div>
+  );
 
   const state = { ...EMPTY_BOARD_STATE, ...cls.boardState };
   const save = (patch: Partial<typeof state>) => {

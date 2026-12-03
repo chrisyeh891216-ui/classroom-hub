@@ -186,6 +186,12 @@ export const StudentDrawView: React.FC<StudentDrawViewProps> = React.memo(({
           <button
             type="button"
             onClick={() => {
+              // 從白板魚卡（驗過密碼）進來的，返回直接回白板，不能切換成別人
+              const params = new URLSearchParams(window.location.search);
+              if (params.get('seat')) {
+                window.location.href = `?view=board&class=${params.get('class')}`;
+                return;
+              }
               if (selectedStudentId) {
                 setSelectedStudentId(null);
                 setIsConfirmOpen(false);

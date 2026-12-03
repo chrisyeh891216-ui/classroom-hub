@@ -104,7 +104,7 @@ export const ParentLeaderboard: React.FC<ParentLeaderboardProps> = React.memo(({
 
         {/* Card */}
         <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
-          <div className="p-6 sm:p-8 bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-800 text-white">
+          <div className="p-6 sm:p-8 bg-gradient-to-br from-stone-100 via-stone-50 to-stone-200 text-stone-800">
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2.5 rounded-xl bg-amber-400/20 text-amber-700 border border-amber-400/30">
                 <Trophy className="w-6 h-6" />
@@ -113,12 +113,12 @@ export const ParentLeaderboard: React.FC<ParentLeaderboardProps> = React.memo(({
                 <span className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
                   {teacherName ? `${teacherName} 的班級 · ` : ''}家長專區・唯讀公開榜
                 </span>
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-800">
                   🏆 {className} 累積總積分排行榜
                 </h1>
               </div>
             </div>
-            <p className="text-xs text-slate-300 mt-2">
+            <p className="text-xs text-stone-600 mt-2">
               即時同步全班在各項正向學習與生活常規中獲得的累積總積分。
             </p>
           </div>
