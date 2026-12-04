@@ -7,6 +7,7 @@ interface ClassSettingsModalProps {
   onClose: () => void;
   classDoc: ClassDoc | null;
   onUpdateClass: (updates: { teacherName?: string; className?: string }) => Promise<void>;
+  onDeleteClass: () => Promise<void>;
 }
 
 export const ClassSettingsModal: React.FC<ClassSettingsModalProps> = ({
@@ -14,7 +15,11 @@ export const ClassSettingsModal: React.FC<ClassSettingsModalProps> = ({
   onClose,
   classDoc,
   onUpdateClass,
+  onDeleteClass,
 }) => {
+  const [deleteInput, setDeleteInput] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   const [teacherName, setTeacherName] = useState(classDoc?.teacherName || '');
   const [className, setClassName] = useState(classDoc?.className || '');
   const [saving, setSaving] = useState(false);
@@ -219,6 +224,27 @@ export const ClassSettingsModal: React.FC<ClassSettingsModalProps> = ({
               )}
             </button>
           </div>
+        </div>
+
+        {/* 危險區：刪除整個班級（要輸入班級代碼才能按） */}
+        <div className="space-y-2 rounded-2xl border-2 border-rose-300 p-4">
+          <p className="text-sm font-black text-rose-700">刪除整個班級</p>
+          <p className="text-xs text-stone-500">學生、魚、分組、每日任務、抽獎和積分紀錄會全部刪除，無法復原。請輸入班級代碼「{classDoc.code || classDoc.id}」確認。</p>
+          <div className="flex gap-2">
+            <input value={deleteInput} onChange={(e) => { setDeleteInput(e.target.value); setDeleteError(''); }}
+              placeholder={classDoc.code || classDoc.id}
+              className="min-w-0 flex-1 rounded-xl border border-rose-300 px-3 py-2 font-mono text-sm" />
+            <button type="button" disabled={deleting || deleteInput.trim() !== (classDoc.code || classDoc.id)}
+              className="shrink-0 rounded-xl bg-rose-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-40"
+              onClick={async () => {
+                setDeleting(true);
+                try { await onDeleteClass(); } catch (err: any) { setDeleteError(err?.message || '刪除失敗，請稍後再試'); }
+                setDeleting(false);
+              }}>
+              {deleting ? '刪除中…' : '永久刪除'}
+            </button>
+          </div>
+          {deleteError && <p className="text-xs text-rose-700">{deleteError}</p>}
         </div>
       </div>
     </div>

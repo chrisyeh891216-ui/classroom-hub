@@ -1224,6 +1224,14 @@ export default function App() {
           if (!activeClassId) return;
           await updateClassInfo(activeClassId, updates);
         }}
+        onDeleteClass={async () => {
+          if (!activeClassId) return;
+          await deleteEntireClass(activeClassId);
+          setIsSettingsOpen(false);
+          setTeacherClasses((prev) => prev.filter((c) => c.id !== activeClassId));
+          setCurrentClass(null);
+          navigateTo('teacher_hub');
+        }}
         onAddStudent={async (seat, name) => {
           if (!activeClassId) return;
           await addStudent(activeClassId, seat, name);

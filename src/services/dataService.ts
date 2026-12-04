@@ -797,7 +797,7 @@ export async function addClassBonus(
   amount: number,
   reason: string = '全班加分'
 ) {
-  if (amount <= 0 || !classId) return;
+  if (!amount || !classId) return;
   const q = query(collection(db, STUDENTS_COL), where('classId', '==', classId));
   const studentsSnap = await getDocs(q);
   if (studentsSnap.empty) return;
@@ -807,8 +807,8 @@ export async function addClassBonus(
 
   studentsSnap.forEach((docSnap) => {
     const student = docSnap.data() as Student;
-    const newCurrent = (student.currentPoints || 0) + amount;
-    const newTotal = (student.totalPoints || 0) + amount;
+    const newCurrent = Math.max(0, (student.currentPoints || 0) + amount);
+    const newTotal = Math.max(0, (student.totalPoints || 0) + amount);
 
     batch.update(docSnap.ref, {
       currentPoints: newCurrent,
@@ -1168,7 +1168,7 @@ export async function addGroupBonus(
   groupName: string,
   amount: number = 1
 ): Promise<{ success: boolean; studentCount: number; studentNames: string[] }> {
-  if (!classId || !groupId || amount <= 0) {
+  if (!classId || !groupId || !amount) {
     return { success: false, studentCount: 0, studentNames: [] };
   }
 
@@ -1189,8 +1189,8 @@ export async function addGroupBonus(
 
   snap.forEach((docSnap) => {
     const student = docSnap.data() as Student;
-    const newCurrent = (student.currentPoints || 0) + amount;
-    const newTotal = (student.totalPoints || 0) + amount;
+    const newCurrent = Math.max(0, (student.currentPoints || 0) + amount);
+    const newTotal = Math.max(0, (student.totalPoints || 0) + amount);
 
     batch.update(docSnap.ref, {
       currentPoints: newCurrent,
@@ -1205,7 +1205,7 @@ export async function addGroupBonus(
       source: 'group_bonus',
       currentDelta: amount,
       totalDelta: amount,
-      note: `${groupName} 全體組員 +${amount} 班級積分`,
+      note: `${groupName} 全體組員 ${amount > 0 ? '+' : ''}${amount} 班級積分`,
     });
 
     studentNames.push(`${student.seatNumber}號 ${student.name}`);
@@ -2229,38 +2229,19 @@ export async function clearAllStudentsInClass(classId: string): Promise<{ count:
  * 6. 刪除整個班級及所有相關子集合資料
  */
 export async function deleteEntireClass(classId: string): Promise<void> {
-  const batch = writeBatch(db);
-
-  // 1. 刪除班級主文檔
-  const classRef = doc(db, CLASSES_COL, classId);
-  batch.delete(classRef);
-
-  // 2. 搜尋並刪除所有關聯集合資料
+  // 先刪所有關聯資料，最後才刪班級本身；資料多時分批（每批上限 500 筆）
   const collectionsToClean = [
-    STUDENTS_COL,
-    GROUPS_COL,
-    DAILY_TASKS_COL,
-    REWARDS_COL,
-    DRAW_HISTORY_COL,
-    TRANSACTIONS_COL,
-    SUBJECTS_COL,
-    SUBJECT_EVALS_COL,
-    SALARY_PAYOUTS_COL,
+    STUDENTS_COL, GROUPS_COL, DAILY_TASKS_COL, REWARDS_COL, DRAW_HISTORY_COL, TRANSACTIONS_COL,
+    SUBJECTS_COL, SUBJECT_EVALS_COL, SALARY_PAYOUTS_COL, 'attempts',
   ];
-
-  for (const colName of collectionsToClean) {
-    try {
-      const q = query(collection(db, colName), where('classId', '==', classId));
-      const snap = await getDocs(q);
-      snap.forEach((d) => {
-        batch.delete(d.ref);
-      });
-    } catch (err) {
-      console.warn(`Error deleting documents from ${colName} for class ${classId}:`, err);
-    }
+  const refs = (await Promise.all(collectionsToClean.map((col) =>
+    getDocs(query(collection(db, col), where('classId', '==', classId)))))).flatMap((snap) => snap.docs.map((d) => d.ref));
+  for (let i = 0; i < refs.length; i += 400) {
+    const batch = writeBatch(db);
+    refs.slice(i, i + 400).forEach((r) => batch.delete(r));
+    await batch.commit();
   }
-
-  await batch.commit();
+  await deleteDoc(doc(db, CLASSES_COL, classId));
   invalidateClassesCache();
 }
 

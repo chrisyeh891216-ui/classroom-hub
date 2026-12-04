@@ -10,6 +10,7 @@ import { canGrab, GRAB_MIN_LEVEL, teacherFeed } from '../../services/fishService
 import { BoardListKey, boardSeats, DAILY_TASKS, DailyTaskKey, EMPTY_BOARD_STATE, Student, StudentGroup } from '../../types';
 import { useBoardClass } from './useBoardClass';
 import { useTeacherGuard } from './useTeacherGuard';
+import { useToast } from './useToast';
 
 type Mode = 'bank' | 'daily' | 'checker' | 'correction' | 'missing' | 'plus' | 'minus' | 'role' | 'pin';
 const MODES: { key: Mode; label: string; color: string }[] = [
@@ -32,11 +33,10 @@ export default function TeacherRemote({ code }: { code: string | null }) {
   const [mode, setMode] = useState<Mode>('daily');
   const [task, setTask] = useState<DailyTaskKey>('homework');
   const [draft, setDraft] = useState<string | null>(null);
-  const [toast, setToast] = useState('');
+  const { notify, view: toastView } = useToast();
   const guard = useTeacherGuard(cls);
 
   useEffect(() => (cls ? subscribeGroups(cls.id, setGroups) : undefined), [cls?.id]);
-  useEffect(() => { if (toast) { const t = setTimeout(() => setToast(''), 2500); return () => clearTimeout(t); } }, [toast]);
 
   if (error) return <p className="p-6 text-center text-rose-600">{error}</p>;
   if (!cls || guard === 'loading') return <p className="p-6 text-center text-stone-500">載入中…</p>;
@@ -57,16 +57,22 @@ export default function TeacherRemote({ code }: { code: string | null }) {
   const tapSeat = (s: Student) => {
     const n = s.seatNumber;
     if (mode === 'plus' || mode === 'minus') {
-      adjustStudentPoints(cls.id, s.id, mode === 'plus' ? 1 : -1);
-      setToast(`${n} 號 ${s.name} ${mode === 'plus' ? '+1' : '−1'}`);
+      const d = mode === 'plus' ? 1 : -1;
+      adjustStudentPoints(cls.id, s.id, d);
+      notify(`${n} 號 ${s.name} ${d > 0 ? '+1' : '−1'}`, () => adjustStudentPoints(cls.id, s.id, d > 0 ? -1 : 1));
     } else if (mode === 'checker') {
       const list = cls.checkers?.[task] || [];
       saveCheckers(cls.id, { ...cls.checkers, [task]: list.includes(s.id) ? list.filter((x) => x !== s.id) : [...list, s.id] });
+      notify(`${n} 號 ${list.includes(s.id) ? '取消' : '擔任'}檢核員`);
     } else if (mode === 'role') {
       const role = prompt(`${n} 號 ${s.name} 的幹部職務（留空表示取消）`, s.role || '');
-      if (role !== null) updateStudent(cls.id, s.id, { role: role.trim() });
+      if (role !== null) {
+        updateStudent(cls.id, s.id, { role: role.trim() });
+        notify(role.trim() ? `${n} 號擔任 ${role.trim()}` : `${n} 號取消幹部`, () => updateStudent(cls.id, s.id, { role: s.role || '' }));
+      }
     } else if (s.pin && confirm(`重設 ${n} 號的密碼？學生下次登入可重新設定`)) {
       updateStudent(cls.id, s.id, { pin: '' });
+      notify(`${n} 號密碼已重設`);
     }
   };
 
@@ -98,7 +104,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
       <div className="mb-4 grid grid-cols-3 gap-2">
         {[1, 3, 5].map((n) => (
           <button key={n} disabled={!students.some(canGrab)} className="h-11 rounded-md border border-stone-300 bg-white text-sm font-bold disabled:opacity-40"
-            onClick={() => teacherFeed(cls.id, students, n).then((w) => setToast(`搶到：${w.map((x) => x.seatNumber).join('、')} 號`), (e) => setToast(e.message))}>
+            onClick={() => teacherFeed(cls.id, students, n).then((w) => notify(`搶到：${w.map((x) => x.seatNumber).join('、')} 號`), (e) => notify(e.message))}>
             🍙 丟 {n} 個
           </button>
         ))}
@@ -108,11 +114,11 @@ export default function TeacherRemote({ code }: { code: string | null }) {
       <div className="mb-4 grid grid-cols-2 gap-2">
         <button className="h-11 rounded-md border border-stone-300 bg-white text-sm font-bold" onClick={async () => {
           if (!confirm('發放本週幹部俸祿？')) return;
-          setToast((await payoutWeeklySalary(cls.id)).message);
+          payoutWeeklySalary(cls.id).then((r) => notify(r.message), (e) => notify(e.message));
         }}>發週俸</button>
         <button className="h-11 rounded-md border border-stone-300 bg-white text-sm font-bold" onClick={() => {
           const n = Number(prompt('全班每人加幾分？', '1'));
-          if (n > 0) addClassBonus(cls.id, n).then(() => setToast(`全班 +${n}`));
+          if (n > 0) addClassBonus(cls.id, n).then(() => notify(`全班 +${n}`, () => addClassBonus(cls.id, -n, `復原全班加分 −${n}`)));
         }}>全班加分</button>
       </div>
 
@@ -122,7 +128,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
         <div className="mb-4 grid grid-cols-6 gap-2">
           {groups.map((g) => (
             <button key={g.id} className="h-10 truncate rounded-md border border-stone-300 bg-white text-sm"
-              onClick={() => addGroupBonus(cls.id, g.id, g.name, 1).then(() => setToast(`${g.name} +1`))}>{g.name}</button>
+              onClick={() => addGroupBonus(cls.id, g.id, g.name, 1).then(() => notify(`${g.name} +1`, () => addGroupBonus(cls.id, g.id, g.name, -1)))}>{g.name}</button>
           ))}
         </div>
         </>
@@ -132,7 +138,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
       <div className="mb-4 flex gap-2">
         <input className="h-11 flex-1 rounded-md border border-stone-300 bg-white px-3" placeholder="公告（顯示在白板）"
           value={draft ?? state.announcement} onChange={(e) => setDraft(e.target.value)} />
-        <button className="h-11 rounded-md bg-indigo-600 px-5 text-[#fbf8f1]" onClick={() => { save({ announcement: draft ?? '' }); setDraft(null); }}>發布</button>
+        <button className="h-11 rounded-md bg-indigo-600 px-5 text-[#fbf8f1]" onClick={() => { save({ announcement: draft ?? '' }); setDraft(null); notify(draft ? '公告已發布到白板' : '公告已清除'); }}>發布</button>
       </div>
 
 </details>      {(mode === 'daily' || mode === 'checker') && (
@@ -147,7 +153,8 @@ export default function TeacherRemote({ code }: { code: string | null }) {
       {listKey ? (
         <BoardListEditor label={active.label} items={state[listKey]} students={students} color={active.color}
           onChange={(items) => save({ [listKey]: items })} />
-      ) : mode === 'bank' ? <QuestionBankPanel teacherUid={cls.teacherUid} /> : mode === 'daily' ? <DailyCheckGrid classId={cls.id} students={students} task={task} by="老師" /> : (
+      ) : mode === 'bank' ? <QuestionBankPanel teacherUid={cls.teacherUid} /> : mode === 'daily' ? <DailyCheckGrid classId={cls.id} students={students} task={task} by="老師"
+        onToggled={(s, done) => notify(`${s.seatNumber} 號 ${DAILY_TASKS.find((t) => t.key === task)!.label}${done ? ' ✓' : ' 取消'}`)} /> : (
       <div className="grid grid-cols-5 gap-2">
         {students.map((s) => (
           <button key={s.id} onClick={() => tapSeat(s)}
@@ -159,7 +166,7 @@ export default function TeacherRemote({ code }: { code: string | null }) {
       </div>
       )}
       {mode === 'daily' && <p className="mt-2 text-xs text-stone-500">格子下方顯示是誰勾的；再點一次即可撤銷。</p>}
-      {toast && <div className="fixed inset-x-4 bottom-6 rounded-lg bg-stone-800 p-3 text-center text-[#fbf8f1]">{toast}</div>}
+      {toastView}
     </div>
   );
 }

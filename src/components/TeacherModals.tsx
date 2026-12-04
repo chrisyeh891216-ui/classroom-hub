@@ -87,6 +87,7 @@ interface TeacherModalsProps {
 
   // Service helper callbacks
   onUpdateClass: (updates: Partial<ClassDoc>) => Promise<void>;
+  onDeleteClass: () => Promise<void>;
   onAddStudent: (seat: number, name: string) => Promise<void>;
   onImportStudents: (rows: Record<string, unknown>[]) => Promise<{ added: number; skipped: number }>;
   onUpdateStudent: (studentId: string, updates: Partial<Student>) => Promise<void>;
@@ -174,6 +175,7 @@ export const TeacherModals: React.FC<TeacherModalsProps> = ({
   handleStartPersonalDraw,
   handleStartClassDraw,
   onUpdateClass,
+  onDeleteClass,
   onAddStudent,
   onImportStudents,
   onUpdateStudent,
@@ -221,6 +223,7 @@ export const TeacherModals: React.FC<TeacherModalsProps> = ({
         onClose={() => setIsSettingsOpen(false)}
         classDoc={currentClass}
         onUpdateClass={onUpdateClass}
+        onDeleteClass={onDeleteClass}
       />
 
       <AddStudentModal
