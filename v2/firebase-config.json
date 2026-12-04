@@ -1,9 +1,9 @@
 {
-  "apiKey": "AIzaSyAIoBphKgsHPRie_CPA3ttb4ELfbyDw6OY",
-  "authDomain": "elated-outpost-6tvkm.firebaseapp.com",
-  "projectId": "elated-outpost-6tvkm",
-  "storageBucket": "elated-outpost-6tvkm.firebasestorage.app",
-  "messagingSenderId": "457728250739",
-  "appId": "1:457728250739:web:82e7391411e4a09c1bab06",
-  "databaseId": "classroom-v2"
+  "apiKey": "AIzaSyBGHtOKwRNhykh7qqswN7_9EblaDWb1buk",
+  "authDomain": "classroom-hub-v2-3ab22.firebaseapp.com",
+  "projectId": "classroom-hub-v2-3ab22",
+  "storageBucket": "classroom-hub-v2-3ab22.firebasestorage.app",
+  "messagingSenderId": "952937108860",
+  "appId": "1:952937108860:web:10e35ec74a1bb11ede40f9",
+  "databaseId": "(default)"
 }

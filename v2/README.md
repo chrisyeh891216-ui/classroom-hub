@@ -3,7 +3,7 @@
 React 18 + TypeScript + Vite + Tailwind + Firestore + HashRouter
 
 ## 啟動
-1. Firebase 設定在 `firebase-config.json`，使用獨立資料庫 `classroom-v2`（與舊版分開）
+1. Firebase 設定在 `firebase-config.json`，使用獨立專案 `classroom-hub-v2-3ab22`（與舊版分開）
 2. `npm install`
 3. `npm run dev`（開發）／`npm run build`；推上 main 後由 GitHub Actions 部署到 `…/classroom-hub/v2/`
 4. Firebase 主控台 → Authentication → 登入方式：啟用「Google」與「匿名」；授權網域加入 `你的帳號.github.io`
