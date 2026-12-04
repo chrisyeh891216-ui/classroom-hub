@@ -545,6 +545,8 @@ export function subscribeStudents(classId: string, callback: (students: Student[
         currentPoints: Number(data.currentPoints) || 0,
         totalPoints: Number(data.totalPoints) || 0,
         wonRewards: Array.isArray(data.wonRewards) ? data.wonRewards : [],
+        fish: data.fish,
+        pin: data.pin || '',
         createdAt: data.createdAt || 0,
       });
     });

@@ -476,7 +476,7 @@ export default function App() {
       customClassName
     );
     setCurrentClass(newClass);
-    setTeacherClasses((prev) => [newClass, ...prev]);
+    setTeacherClasses((prev) => [newClass, ...prev.filter((c) => c.id !== newClass.id)]);
     setIsCreateClassOpen(false);
     refreshAllClasses();
     navigateTo('teacher', newClass.code || newClass.id);
@@ -700,7 +700,7 @@ export default function App() {
           }}
           onClassCreated={(newClass) => {
             setCurrentClass(newClass);
-            setTeacherClasses((prev) => [newClass, ...prev]);
+            setTeacherClasses((prev) => [newClass, ...prev.filter((c) => c.id !== newClass.id)]);
             refreshAllClasses();
             navigateTo('teacher', newClass.code || newClass.id);
           }}
@@ -890,7 +890,7 @@ export default function App() {
           }}
           onClassCreated={(newClass) => {
             setCurrentClass(newClass);
-            setTeacherClasses((prev) => [newClass, ...prev]);
+            setTeacherClasses((prev) => [newClass, ...prev.filter((c) => c.id !== newClass.id)]);
             refreshAllClasses();
             navigateTo('teacher', newClass.code || newClass.id);
           }}
