@@ -1,0 +1,24 @@
+# Classroom Hub V2.0｜班級魚缸
+
+React 18 + TypeScript + Vite + Tailwind + Firestore + HashRouter
+
+## 啟動
+1. Firebase 設定在 `firebase-config.json`，使用獨立資料庫 `classroom-v2`（與舊版分開）
+2. `npm install`
+3. `npm run dev`（開發）／`npm run build`；推上 main 後由 GitHub Actions 部署到 `…/classroom-hub/v2/`
+4. Firebase 主控台 → Authentication → 登入方式：啟用「Google」與「匿名」；授權網域加入 `你的帳號.github.io`
+5. Firestore 規則請貼上 `firestore.rules`（教師 Google 登入可改全部；學生與白板為匿名登入，只能改養成相關欄位）
+
+## 路由
+- `/#/` 首頁（建立班級／四大入口）
+- `/#/board/:classId` 大白板
+- `/#/student/:classId` 學生端（預設 PIN 0000）
+- 教師端以 Google 登入，只有建立班級的帳號能進入；題庫存在 `teachers/{uid}/questions`，換班級也帶得走
+- `/#/teacher/mobile/:classId` 手機教師端
+- `/#/teacher/admin/:classId` 電腦後台
+
+## 數值規則
+- 作業／訂正／運動打勾：積分 +1、當日健康 +1（取消扣回），健康每日歸零
+- 自主練習送出：點心 +1（不加健康）
+- 1 份點心 = 成長 +1；100 破殼、200 小魚、300 中魚、500 大魚，滿 500 後轉榮譽值
+- 公式見 `src/services/fishEngine.ts`

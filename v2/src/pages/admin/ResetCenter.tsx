@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import { Button, Card } from '../../components/ui';
+import { clearDrawHistory, resetToday, syncRoster, updateClass, zeroAllPoints } from '../../services/classService';
+import { updateStudent } from '../../services/studentService';
+import type { AdminProps } from './adminTypes';
+
+function confirmTwice(msg: string): boolean {
+  return window.confirm(msg) && window.confirm('再次確認：此操作無法復原，確定執行？');
+}
+
+export default function ResetCenter({ classId, info, students, run }: AdminProps) {
+  const [names, setNames] = useState<Record<number, string>>({});
+  const [pins, setPins] = useState<Record<number, string>>({});
+  const [className, setClassName] = useState(info.name);
+
+  const saveRoster = () =>
+    run(async () => {
+      const entries = Object.entries(names).filter(([, v]) => v.trim());
+      for (const [seat, name] of entries) await updateStudent(classId, Number(seat), { name: name.trim() });
+      for (const [seat, pin] of Object.entries(pins)) {
+        if (!/^\d{4}$/.test(pin)) throw new Error(`${seat} 號 PIN 必須是 4 位數字`);
+        await updateStudent(classId, Number(seat), { pin });
+      }
+      await syncRoster(classId);
+      setNames({});
+      setPins({});
+    }, '名冊已儲存');
+
+  return (
+    <div className="grid lg:grid-cols-[1.4fr_1fr] gap-5">
+      <Card className="p-5">
+        <h2 className="font-bold text-lg mb-3">📇 學生名冊與 PIN 碼</h2>
+        <div className="grid sm:grid-cols-2 gap-2">
+          {students.map((s) => (
+            <div key={s.seat} className="flex items-center gap-2 bg-paper border border-line rounded-lg px-2 py-1">
+              <b className="w-6">{s.seat}</b>
+              <input value={names[s.seat] ?? s.name} onChange={(e) => setNames((o) => ({ ...o, [s.seat]: e.target.value }))}
+                className="flex-1 bg-transparent border-b border-line min-w-0" />
+              <input value={pins[s.seat] ?? s.pin} inputMode="numeric"
+                onChange={(e) => setPins((o) => ({ ...o, [s.seat]: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
+                className="w-14 bg-transparent border-b border-line text-center tracking-widest" />
+            </div>
+          ))}
+        </div>
+        <Button className="mt-3" onClick={saveRoster}>儲存名冊與 PIN</Button>
+      </Card>
+
+      <div className="space-y-5">
+        <Card className="p-5 space-y-3">
+          <h2 className="font-bold text-lg">🏫 班級設定</h2>
+          <input value={className} onChange={(e) => setClassName(e.target.value)} className="w-full border border-line rounded-lg px-3 py-2 bg-paper" />
+          <Button variant="secondary" onClick={() => run(() => updateClass(classId, { name: className.trim() || info.name }), '班級名稱已更新')}>更新名稱</Button>
+        </Card>
+
+        <Card className="p-5 space-y-3">
+          <h2 className="font-bold text-lg text-[#A0584A]">⚠️ 資料重設</h2>
+          <Button variant="danger" className="w-full"
+            onClick={() => confirmTwice('清除今日所有打勾，並扣回今日因打勾獲得的積分與健康值？') && run(() => resetToday(classId), '今日打勾已清除')}>
+            清除今日打勾並扣回點數
+          </Button>
+          <Button variant="danger" className="w-full"
+            onClick={() => confirmTwice('將全班 1–22 號「目前積分」全部歸零？') && run(() => zeroAllPoints(classId), '全班積分已歸零')}>
+            歸零全班目前積分
+          </Button>
+          <Button variant="danger" className="w-full"
+            onClick={() => confirmTwice('清空所有抽獎紀錄與班級大獎庫？') && run(() => clearDrawHistory(classId), '抽獎紀錄已清空')}>
+            清空抽獎歷史紀錄
+          </Button>
+          <Button variant="danger" className="w-full"
+            onClick={() => confirmTwice('把 1–22 號姓名全部改回預設「N 號」？（積分與魚不受影響）') && run(async () => {
+              for (const st of students) await updateStudent(classId, st.seat, { name: `${st.seat} 號` });
+              await syncRoster(classId);
+            }, '名冊已清空')}>
+            清空全班學生名冊
+          </Button>
+        </Card>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,163 @@
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ROLES, roleOf } from '../../constants';
+import ClassStatus from '../../components/ClassStatus';
+import QuestionExcelPanel from '../../components/QuestionExcelPanel';
+import TeacherGate from '../../components/TeacherGate';
+import { Button, Modal, Toast } from '../../components/ui';
+import { useClassInfo, useDailyCheck, useStudents } from '../../hooks/useLive';
+import { useToast } from '../../hooks/useToast';
+import { pendingCount } from '../../services/checkService';
+import { triggerCatch, updateClass } from '../../services/classService';
+import { adjust, updateStudent } from '../../services/studentService';
+import type { ClassInfo, Student } from '../../types';
+import MobileToolsPanel from './MobileToolsPanel';
+import CorrectionMode from './mobile/CorrectionMode';
+import DailyTaskMode from './mobile/DailyTaskMode';
+import SeatGrid from './mobile/SeatGrid';
+
+type Mode = 'task' | 'checker' | 'correction' | 'plus' | 'minus' | 'role' | 'pin' | 'bank';
+
+const GRID: { id: Mode | 'catch'; label: string }[] = [
+  { id: 'task', label: '每日任務' },
+  { id: 'checker', label: '檢核員' },
+  { id: 'correction', label: '訂正' },
+  { id: 'catch', label: '捕魚抽問' },
+  { id: 'plus', label: '個人 +1' },
+  { id: 'minus', label: '個人 −1' },
+  { id: 'role', label: '幹部' },
+  { id: 'pin', label: '重設密碼' },
+  { id: 'bank', label: '題庫' },
+];
+
+/** 各模式選取色（沿用原版配色） */
+const ACTIVE: Record<Mode, string> = {
+  task: 'bg-[#3E8B6B] border-[#3E8B6B]',
+  checker: 'bg-earth border-earth',
+  correction: 'bg-[#A0786A] border-[#A0786A]',
+  plus: 'bg-[#6E7B63] border-[#6E7B63]',
+  minus: 'bg-[#7A7570] border-[#7A7570]',
+  role: 'bg-[#3E8B6B] border-[#3E8B6B]',
+  pin: 'bg-earth border-earth',
+  bank: 'bg-[#6E7B63] border-[#6E7B63]',
+};
+
+export default function MobileTeacher() {
+  const { classId = '' } = useParams();
+  const { info, missing } = useClassInfo(classId);
+  if (!info) return <ClassStatus missing={missing} />;
+  return (
+    <TeacherGate info={info}>
+      <MobileBody classId={classId} info={info} />
+    </TeacherGate>
+  );
+}
+
+function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
+  const students = useStudents(classId);
+  const check = useDailyCheck(classId);
+  const { msg, show, run } = useToast();
+  const [mode, setMode] = useState<Mode>('task');
+  const [undo, setUndo] = useState<{ seat: number; delta: number } | null>(null);
+  const [editing, setEditing] = useState<Student | null>(null);
+  const [newPin, setNewPin] = useState('');
+
+  const tapGrid = (id: Mode | 'catch') => {
+    if (id === 'catch') return run(() => triggerCatch(classId, students), '已在大白板降下漁網 🎣');
+    setMode(id);
+    setUndo(null);
+  };
+
+  const tapSeat = (s: Student) => {
+    if (mode === 'checker') {
+      const has = info.checkers.includes(s.seat);
+      if (!has && info.checkers.length >= 2) return show('檢核員最多 2 位');
+      const checkers = has ? info.checkers.filter((x) => x !== s.seat) : [...info.checkers, s.seat];
+      return run(() => updateClass(classId, { checkers }));
+    }
+    if (mode === 'plus' || mode === 'minus') {
+      const d = mode === 'plus' ? 1 : -1;
+      setUndo({ seat: s.seat, delta: d });
+      return run(() => adjust(classId, s.seat, { points: d }, 'manual', `個人 ${d > 0 ? '+1' : '-1'}`, 'teacher'), `${s.seat} 號 ${d > 0 ? '+1' : '-1'}`);
+    }
+    setEditing(s);
+    setNewPin('');
+  };
+
+  const doUndo = () => {
+    if (!undo) return;
+    const u = undo;
+    setUndo(null);
+    run(() => adjust(classId, u.seat, { points: -u.delta }, 'undo', '復原上一筆', 'teacher'), `已復原 ${u.seat} 號`);
+  };
+
+  const isOn = (s: Student) => (mode === 'checker' ? info.checkers.includes(s.seat) : mode === 'role' ? roleOf(s.roleId).bonus > 0 : false);
+  const label = (s: Student) =>
+    mode === 'role' && roleOf(s.roleId).bonus > 0 ? roleOf(s.roleId).name
+    : mode === 'checker' && info.checkers.includes(s.seat) ? '檢核員'
+    : mode === 'plus' || mode === 'minus' ? `${s.name}・${s.currentPoints}`
+    : s.name;
+
+  return (
+    <div className="min-h-screen p-4 max-w-md mx-auto safe-bottom">
+      <header className="flex items-center justify-between mb-3">
+        <h1 className="font-bold text-2xl text-ink/90">{info.name}・教師後台</h1>
+        <Link to={`/teacher/admin/${encodeURIComponent(classId)}`} className="text-ink/50 underline shrink-0">完整管理</Link>
+      </header>
+
+      <p className="text-ink/50 mb-2">功能</p>
+      <div className="grid grid-cols-3 gap-3">
+        {GRID.map((g) => (
+          <button key={g.id} onClick={() => tapGrid(g.id)}
+            className={`rounded-xl border-2 py-4 text-lg font-bold active:scale-95 transition ${mode === g.id ? `${ACTIVE[g.id as Mode]} text-ivory` : 'bg-ivory border-line text-ink'}`}>
+            {g.label}{g.id === 'correction' && `（${pendingCount(info.corrections)}）`}
+          </button>
+        ))}
+      </div>
+
+      <MobileToolsPanel classId={classId} info={info} students={students} run={run} />
+
+      <div className="mt-4">
+        {mode === 'task' && <DailyTaskMode classId={classId} students={students} check={check} run={run} />}
+        {mode === 'correction' && <CorrectionMode classId={classId} info={info} students={students} run={run} />}
+        {mode === 'bank' && <QuestionExcelPanel ownerUid={info.ownerUid} run={run} show={show} />}
+        {!['task', 'correction', 'bank'].includes(mode) && (
+          <>
+            {undo && (mode === 'plus' || mode === 'minus') && (
+              <div className="flex justify-end mb-3">
+                <Button variant="secondary" onClick={doUndo}>↩ 復原上一筆</Button>
+              </div>
+            )}
+            {mode === 'checker' && <p className="text-sm text-ink/60 mb-2">點座號指派檢核員（{info.checkers.length}/2）</p>}
+            <SeatGrid students={students} isOn={isOn} label={label} onColor={ACTIVE[mode]} onTap={tapSeat} />
+          </>
+        )}
+      </div>
+
+      <Modal open={!!editing} onClose={() => setEditing(null)} title={`${editing?.seat ?? ''} 號 ${editing?.name ?? ''}`}>
+        {editing && mode === 'role' && (
+          <div className="grid grid-cols-3 gap-2">
+            {ROLES.map((r) => (
+              <Button key={r.id} variant={editing.roleId === r.id ? 'primary' : 'secondary'}
+                onClick={() => run(() => updateStudent(classId, editing.seat, { roleId: r.id }), `已設為${r.name}`).then(() => setEditing(null))}>
+                {r.name}{r.bonus ? ` +${r.bonus}` : ''}
+              </Button>
+            ))}
+          </div>
+        )}
+        {editing && mode === 'pin' && (
+          <div className="space-y-3">
+            <input value={newPin} onChange={(e) => setNewPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+              inputMode="numeric" placeholder="新的 4 位數 PIN"
+              className="w-full border border-line rounded-lg px-3 py-2 bg-paper text-center text-xl tracking-widest" />
+            <Button className="w-full" disabled={newPin.length !== 4}
+              onClick={() => run(() => updateStudent(classId, editing.seat, { pin: newPin }), 'PIN 已重設').then(() => setEditing(null))}>
+              確認重設
+            </Button>
+          </div>
+        )}
+      </Modal>
+      <Toast msg={msg} />
+    </div>
+  );
+}

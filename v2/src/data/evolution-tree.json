@@ -1,0 +1,524 @@
+{
+ "stages": [
+  {
+   "id": "egg",
+   "name": "魚卵",
+   "minXp": 0,
+   "sprite": "fish/egg.png",
+   "size": [
+    16,
+    16
+   ]
+  },
+  {
+   "id": "fry",
+   "name": "幼苗",
+   "minXp": 100,
+   "sprite": "fish/fry.png",
+   "size": [
+    16,
+    12
+   ]
+  },
+  {
+   "id": "small",
+   "name": "小魚",
+   "minXp": 200,
+   "sprite": "fish/small.png",
+   "size": [
+    22,
+    14
+   ]
+  },
+  {
+   "id": "medium",
+   "name": "中魚",
+   "minXp": 300,
+   "sprite": "fish/medium.png",
+   "size": [
+    27,
+    17
+   ]
+  },
+  {
+   "id": "adult",
+   "name": "大魚",
+   "minXp": 500,
+   "sprite": "",
+   "size": [
+    32,
+    20
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "food",
+   "name": "投餵",
+   "favoredSpecies": [
+    "goldfish",
+    "koi"
+   ]
+  },
+  {
+   "id": "flow",
+   "name": "水流訓練",
+   "favoredSpecies": [
+    "betta",
+    "guppy"
+   ]
+  },
+  {
+   "id": "hide",
+   "name": "探索躲藏處",
+   "favoredSpecies": [
+    "puffer",
+    "ray"
+   ]
+  },
+  {
+   "id": "light",
+   "name": "日照活動",
+   "favoredSpecies": [
+    "clown",
+    "angelfish"
+   ]
+  },
+  {
+   "id": "night",
+   "name": "夜間觀察",
+   "favoredSpecies": [
+    "discus",
+    "lanternfish"
+   ]
+  }
+ ],
+ "selection": {
+  "baseSpeciesWeight": 10,
+  "weightPerFavoringAction": 1,
+  "countsStartAtXp": 300,
+  "countsStopBeforeXp": 500
+ },
+ "adults": [
+  {
+   "id": "goldfish-coral",
+   "name": "珊瑚橘・金魚",
+   "species": "goldfish",
+   "color": "coral",
+   "sprite": "fish/goldfish-coral.png"
+  },
+  {
+   "id": "goldfish-sage",
+   "name": "鼠尾草綠・金魚",
+   "species": "goldfish",
+   "color": "sage",
+   "sprite": "fish/goldfish-sage.png"
+  },
+  {
+   "id": "goldfish-mist",
+   "name": "霧藍・金魚",
+   "species": "goldfish",
+   "color": "mist",
+   "sprite": "fish/goldfish-mist.png"
+  },
+  {
+   "id": "goldfish-rose",
+   "name": "乾燥玫瑰・金魚",
+   "species": "goldfish",
+   "color": "rose",
+   "sprite": "fish/goldfish-rose.png"
+  },
+  {
+   "id": "goldfish-sand",
+   "name": "沙金・金魚",
+   "species": "goldfish",
+   "color": "sand",
+   "sprite": "fish/goldfish-sand.png"
+  },
+  {
+   "id": "goldfish-lilac",
+   "name": "灰紫・金魚",
+   "species": "goldfish",
+   "color": "lilac",
+   "sprite": "fish/goldfish-lilac.png"
+  },
+  {
+   "id": "betta-coral",
+   "name": "珊瑚橘・鬥魚",
+   "species": "betta",
+   "color": "coral",
+   "sprite": "fish/betta-coral.png"
+  },
+  {
+   "id": "betta-sage",
+   "name": "鼠尾草綠・鬥魚",
+   "species": "betta",
+   "color": "sage",
+   "sprite": "fish/betta-sage.png"
+  },
+  {
+   "id": "betta-mist",
+   "name": "霧藍・鬥魚",
+   "species": "betta",
+   "color": "mist",
+   "sprite": "fish/betta-mist.png"
+  },
+  {
+   "id": "betta-rose",
+   "name": "乾燥玫瑰・鬥魚",
+   "species": "betta",
+   "color": "rose",
+   "sprite": "fish/betta-rose.png"
+  },
+  {
+   "id": "betta-sand",
+   "name": "沙金・鬥魚",
+   "species": "betta",
+   "color": "sand",
+   "sprite": "fish/betta-sand.png"
+  },
+  {
+   "id": "betta-lilac",
+   "name": "灰紫・鬥魚",
+   "species": "betta",
+   "color": "lilac",
+   "sprite": "fish/betta-lilac.png"
+  },
+  {
+   "id": "puffer-coral",
+   "name": "珊瑚橘・河豚",
+   "species": "puffer",
+   "color": "coral",
+   "sprite": "fish/puffer-coral.png"
+  },
+  {
+   "id": "puffer-sage",
+   "name": "鼠尾草綠・河豚",
+   "species": "puffer",
+   "color": "sage",
+   "sprite": "fish/puffer-sage.png"
+  },
+  {
+   "id": "puffer-mist",
+   "name": "霧藍・河豚",
+   "species": "puffer",
+   "color": "mist",
+   "sprite": "fish/puffer-mist.png"
+  },
+  {
+   "id": "puffer-rose",
+   "name": "乾燥玫瑰・河豚",
+   "species": "puffer",
+   "color": "rose",
+   "sprite": "fish/puffer-rose.png"
+  },
+  {
+   "id": "puffer-sand",
+   "name": "沙金・河豚",
+   "species": "puffer",
+   "color": "sand",
+   "sprite": "fish/puffer-sand.png"
+  },
+  {
+   "id": "puffer-lilac",
+   "name": "灰紫・河豚",
+   "species": "puffer",
+   "color": "lilac",
+   "sprite": "fish/puffer-lilac.png"
+  },
+  {
+   "id": "clown-coral",
+   "name": "珊瑚橘・小丑魚",
+   "species": "clown",
+   "color": "coral",
+   "sprite": "fish/clown-coral.png"
+  },
+  {
+   "id": "clown-sage",
+   "name": "鼠尾草綠・小丑魚",
+   "species": "clown",
+   "color": "sage",
+   "sprite": "fish/clown-sage.png"
+  },
+  {
+   "id": "clown-mist",
+   "name": "霧藍・小丑魚",
+   "species": "clown",
+   "color": "mist",
+   "sprite": "fish/clown-mist.png"
+  },
+  {
+   "id": "clown-rose",
+   "name": "乾燥玫瑰・小丑魚",
+   "species": "clown",
+   "color": "rose",
+   "sprite": "fish/clown-rose.png"
+  },
+  {
+   "id": "clown-sand",
+   "name": "沙金・小丑魚",
+   "species": "clown",
+   "color": "sand",
+   "sprite": "fish/clown-sand.png"
+  },
+  {
+   "id": "clown-lilac",
+   "name": "灰紫・小丑魚",
+   "species": "clown",
+   "color": "lilac",
+   "sprite": "fish/clown-lilac.png"
+  },
+  {
+   "id": "koi-coral",
+   "name": "珊瑚橘・錦鯉",
+   "species": "koi",
+   "color": "coral",
+   "sprite": "fish/koi-coral.png"
+  },
+  {
+   "id": "koi-sage",
+   "name": "鼠尾草綠・錦鯉",
+   "species": "koi",
+   "color": "sage",
+   "sprite": "fish/koi-sage.png"
+  },
+  {
+   "id": "koi-mist",
+   "name": "霧藍・錦鯉",
+   "species": "koi",
+   "color": "mist",
+   "sprite": "fish/koi-mist.png"
+  },
+  {
+   "id": "koi-rose",
+   "name": "乾燥玫瑰・錦鯉",
+   "species": "koi",
+   "color": "rose",
+   "sprite": "fish/koi-rose.png"
+  },
+  {
+   "id": "koi-sand",
+   "name": "沙金・錦鯉",
+   "species": "koi",
+   "color": "sand",
+   "sprite": "fish/koi-sand.png"
+  },
+  {
+   "id": "koi-lilac",
+   "name": "灰紫・錦鯉",
+   "species": "koi",
+   "color": "lilac",
+   "sprite": "fish/koi-lilac.png"
+  },
+  {
+   "id": "guppy-coral",
+   "name": "珊瑚橘・孔雀魚",
+   "species": "guppy",
+   "color": "coral",
+   "sprite": "fish/guppy-coral.png"
+  },
+  {
+   "id": "guppy-sage",
+   "name": "鼠尾草綠・孔雀魚",
+   "species": "guppy",
+   "color": "sage",
+   "sprite": "fish/guppy-sage.png"
+  },
+  {
+   "id": "guppy-mist",
+   "name": "霧藍・孔雀魚",
+   "species": "guppy",
+   "color": "mist",
+   "sprite": "fish/guppy-mist.png"
+  },
+  {
+   "id": "guppy-rose",
+   "name": "乾燥玫瑰・孔雀魚",
+   "species": "guppy",
+   "color": "rose",
+   "sprite": "fish/guppy-rose.png"
+  },
+  {
+   "id": "guppy-sand",
+   "name": "沙金・孔雀魚",
+   "species": "guppy",
+   "color": "sand",
+   "sprite": "fish/guppy-sand.png"
+  },
+  {
+   "id": "guppy-lilac",
+   "name": "灰紫・孔雀魚",
+   "species": "guppy",
+   "color": "lilac",
+   "sprite": "fish/guppy-lilac.png"
+  },
+  {
+   "id": "angelfish-coral",
+   "name": "珊瑚橘・神仙魚",
+   "species": "angelfish",
+   "color": "coral",
+   "sprite": "fish/angelfish-coral.png"
+  },
+  {
+   "id": "angelfish-sage",
+   "name": "鼠尾草綠・神仙魚",
+   "species": "angelfish",
+   "color": "sage",
+   "sprite": "fish/angelfish-sage.png"
+  },
+  {
+   "id": "angelfish-mist",
+   "name": "霧藍・神仙魚",
+   "species": "angelfish",
+   "color": "mist",
+   "sprite": "fish/angelfish-mist.png"
+  },
+  {
+   "id": "angelfish-rose",
+   "name": "乾燥玫瑰・神仙魚",
+   "species": "angelfish",
+   "color": "rose",
+   "sprite": "fish/angelfish-rose.png"
+  },
+  {
+   "id": "angelfish-sand",
+   "name": "沙金・神仙魚",
+   "species": "angelfish",
+   "color": "sand",
+   "sprite": "fish/angelfish-sand.png"
+  },
+  {
+   "id": "angelfish-lilac",
+   "name": "灰紫・神仙魚",
+   "species": "angelfish",
+   "color": "lilac",
+   "sprite": "fish/angelfish-lilac.png"
+  },
+  {
+   "id": "discus-coral",
+   "name": "珊瑚橘・七彩神仙",
+   "species": "discus",
+   "color": "coral",
+   "sprite": "fish/discus-coral.png"
+  },
+  {
+   "id": "discus-sage",
+   "name": "鼠尾草綠・七彩神仙",
+   "species": "discus",
+   "color": "sage",
+   "sprite": "fish/discus-sage.png"
+  },
+  {
+   "id": "discus-mist",
+   "name": "霧藍・七彩神仙",
+   "species": "discus",
+   "color": "mist",
+   "sprite": "fish/discus-mist.png"
+  },
+  {
+   "id": "discus-rose",
+   "name": "乾燥玫瑰・七彩神仙",
+   "species": "discus",
+   "color": "rose",
+   "sprite": "fish/discus-rose.png"
+  },
+  {
+   "id": "discus-sand",
+   "name": "沙金・七彩神仙",
+   "species": "discus",
+   "color": "sand",
+   "sprite": "fish/discus-sand.png"
+  },
+  {
+   "id": "discus-lilac",
+   "name": "灰紫・七彩神仙",
+   "species": "discus",
+   "color": "lilac",
+   "sprite": "fish/discus-lilac.png"
+  },
+  {
+   "id": "ray-coral",
+   "name": "珊瑚橘・魟魚",
+   "species": "ray",
+   "color": "coral",
+   "sprite": "fish/ray-coral.png"
+  },
+  {
+   "id": "ray-sage",
+   "name": "鼠尾草綠・魟魚",
+   "species": "ray",
+   "color": "sage",
+   "sprite": "fish/ray-sage.png"
+  },
+  {
+   "id": "ray-mist",
+   "name": "霧藍・魟魚",
+   "species": "ray",
+   "color": "mist",
+   "sprite": "fish/ray-mist.png"
+  },
+  {
+   "id": "ray-rose",
+   "name": "乾燥玫瑰・魟魚",
+   "species": "ray",
+   "color": "rose",
+   "sprite": "fish/ray-rose.png"
+  },
+  {
+   "id": "ray-sand",
+   "name": "沙金・魟魚",
+   "species": "ray",
+   "color": "sand",
+   "sprite": "fish/ray-sand.png"
+  },
+  {
+   "id": "ray-lilac",
+   "name": "灰紫・魟魚",
+   "species": "ray",
+   "color": "lilac",
+   "sprite": "fish/ray-lilac.png"
+  },
+  {
+   "id": "lanternfish-coral",
+   "name": "珊瑚橘・提燈魚",
+   "species": "lanternfish",
+   "color": "coral",
+   "sprite": "fish/lanternfish-coral.png"
+  },
+  {
+   "id": "lanternfish-sage",
+   "name": "鼠尾草綠・提燈魚",
+   "species": "lanternfish",
+   "color": "sage",
+   "sprite": "fish/lanternfish-sage.png"
+  },
+  {
+   "id": "lanternfish-mist",
+   "name": "霧藍・提燈魚",
+   "species": "lanternfish",
+   "color": "mist",
+   "sprite": "fish/lanternfish-mist.png"
+  },
+  {
+   "id": "lanternfish-rose",
+   "name": "乾燥玫瑰・提燈魚",
+   "species": "lanternfish",
+   "color": "rose",
+   "sprite": "fish/lanternfish-rose.png"
+  },
+  {
+   "id": "lanternfish-sand",
+   "name": "沙金・提燈魚",
+   "species": "lanternfish",
+   "color": "sand",
+   "sprite": "fish/lanternfish-sand.png"
+  },
+  {
+   "id": "lanternfish-lilac",
+   "name": "灰紫・提燈魚",
+   "species": "lanternfish",
+   "color": "lilac",
+   "sprite": "fish/lanternfish-lilac.png"
+  }
+ ]
+}

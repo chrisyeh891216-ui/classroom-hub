@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isGoogle() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function classDoc(classId) { return get(/databases/$(database)/documents/classes/$(classId)).data; }
+    function isOwner(classId) { return signedIn() && classDoc(classId).ownerUid == request.auth.uid; }
+    function onlyKeys(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // 題庫：綁在教師帳號，本人可寫；已登入者（學生匿名）可讀
+    match /teachers/{uid}/questions/{qId} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid && isGoogle();
+    }
+
+    match /classes/{classId} {
+      allow read: if signedIn();
+      allow create: if isGoogle() && request.resource.data.ownerUid == request.auth.uid;
+      // 教師可改全部；學生／白板只能動到抽獎、捕魚、跨日重設、訂正名單
+      allow update: if isOwner(classId)
+        || (signedIn() && onlyKeys(['classPrizes', 'liveEvent', 'lastResetDate', 'corrections'])
+            && request.resource.data.ownerUid == resource.data.ownerUid);
+      allow delete: if isOwner(classId);
+
+      // 學生資料：學生只能改養成相關欄位，不能改姓名、PIN、職務、座號
+      match /students/{seat} {
+        allow read: if signedIn();
+        allow create, delete: if isOwner(classId);
+        allow update: if isOwner(classId)
+          || (signedIn() && onlyKeys(['currentPoints', 'snacks', 'growth', 'dailyHealth', 'fishStage',
+              'fishSpecies', 'fishColor', 'careCounts', 'equippedArmor', 'equippedSword',
+              'backpack', 'quizCount', 'honorPoints']));
+      }
+
+      // 每日打勾：教師與檢核員（學生端匿名登入）可寫
+      match /dailyChecks/{date} {
+        allow read, write: if signedIn();
+      }
+
+      // 流水帳：任何已登入者只能新增，不能修改；只有教師能刪除（清空抽獎紀錄）
+      match /transactions/{txId} {
+        allow read, create: if signedIn();
+        allow update: if false;
+        allow delete: if isOwner(classId);
+      }
+    }
+  }
+}

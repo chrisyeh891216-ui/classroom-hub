@@ -1,0 +1,165 @@
+import { doc, increment, runTransaction } from 'firebase/firestore';
+import { db } from '../firebase/config';
+import { CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_ORDER, RARITY_RATE, SEATS } from '../constants';
+import type { BackpackItem, ClassInfo, ClassTicket, PrizeItem, Rarity, Student } from '../types';
+import { classRef, studentRef, txCol, uid } from './refs';
+
+export function rollRarity(rand: () => number = Math.random): Rarity {
+  let r = rand() * 100;
+  for (const rarity of RARITY_ORDER) {
+    r -= RARITY_RATE[rarity];
+    if (r < 0) return rarity;
+  }
+  return 'rare';
+}
+
+/** 先抽稀有度，再於該稀有度內均等抽獎；若該層無獎品則往下層遞補 */
+export function drawFromPool(pool: PrizeItem[]): PrizeItem {
+  if (pool.length === 0) throw new Error('獎池是空的');
+  const rarity = rollRarity();
+  const start = RARITY_ORDER.indexOf(rarity);
+  for (let i = start; i >= 0; i--) {
+    const tier = pool.filter((p) => p.rarity === RARITY_ORDER[i]);
+    if (tier.length) return tier[Math.floor(Math.random() * tier.length)];
+  }
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+const needsSlot = (p: PrizeItem) => p.kind === 'armor' || p.kind === 'sword' || p.kind === 'card';
+
+export async function personalDraw(classId: string, seat: number): Promise<PrizeItem> {
+  return runTransaction(db, async (tx) => {
+    const cRef = classRef(classId);
+    const info = (await tx.get(cRef)).data() as ClassInfo;
+    const sRef = studentRef(classId, seat);
+    const s = (await tx.get(sRef)).data() as Student;
+    if (s.currentPoints < PERSONAL_DRAW_COST) throw new Error(`積分不足 ${PERSONAL_DRAW_COST} 分`);
+    const emptyIdx = s.backpack.findIndex((b) => b === null);
+    if (emptyIdx < 0) throw new Error('背包已滿，請先使用或核銷卡片');
+    const prize = drawFromPool(info.personalPool);
+    const patch: Record<string, unknown> = { currentPoints: increment(-PERSONAL_DRAW_COST) };
+    if (prize.kind === 'snack') patch.snacks = increment(prize.amount);
+    const everyone = prize.kind === 'classPoints' ? prize.amount : prize.kind === 'combo' ? prize.classAmount ?? 0 : 0;
+    const self = (prize.kind === 'points' || prize.kind === 'combo' ? prize.amount : 0) + everyone;
+    if (self) patch.currentPoints = increment(self - PERSONAL_DRAW_COST);
+    if (needsSlot(prize)) {
+      const item: BackpackItem = {
+        uid: uid(),
+        name: prize.name,
+        kind: prize.kind as BackpackItem['kind'],
+        rarity: prize.rarity,
+        at: Date.now(),
+      };
+      const bp = [...s.backpack];
+      bp[emptyIdx] = item;
+      patch.backpack = bp;
+    }
+    tx.update(sRef, patch);
+    if (everyone) {
+      SEATS.filter((x) => x !== seat).forEach((x) =>
+        tx.update(studentRef(classId, x), { currentPoints: increment(everyone) }),
+      );
+    }
+    tx.set(doc(txCol(classId)), {
+      at: Date.now(),
+      seat,
+      type: 'draw',
+      note: `個人獎池抽中【${prize.name}】`,
+      points: -PERSONAL_DRAW_COST,
+      snacks: prize.kind === 'snack' ? prize.amount : 0,
+      health: 0,
+      operator: `seat-${seat}`,
+    });
+    return prize;
+  });
+}
+
+/** 班級活動券：全班 1–22 號皆 ≥ 20 分才可抽，每人扣 20 分 */
+export async function classDraw(classId: string, seat: number): Promise<PrizeItem> {
+  return runTransaction(db, async (tx) => {
+    const cRef = classRef(classId);
+    const info = (await tx.get(cRef)).data() as ClassInfo;
+    const snaps = await Promise.all(SEATS.map((x) => tx.get(studentRef(classId, x))));
+    const short = snaps.filter((sn) => !sn.exists() || (sn.data() as Student).currentPoints < CLASS_DRAW_COST);
+    if (short.length > 0) throw new Error(`還有 ${short.length} 位同學未滿 ${CLASS_DRAW_COST} 分`);
+    const prize = drawFromPool(info.classPool);
+    const bonus = prize.kind === 'classPoints' ? prize.amount : 0;
+    SEATS.forEach((x) => tx.update(studentRef(classId, x), { currentPoints: increment(bonus - CLASS_DRAW_COST) }));
+    if (!bonus) {
+      const ticket: ClassTicket = { uid: uid(), name: prize.name, rarity: prize.rarity, at: Date.now(), drawnBy: seat, redeemed: false };
+      tx.update(cRef, { classPrizes: [...(info.classPrizes ?? []), ticket] });
+    }
+    tx.set(doc(txCol(classId)), {
+      at: Date.now(),
+      seat,
+      type: 'classDraw',
+      note: `班級活動獎池抽中【${prize.name}】（全班各扣 ${CLASS_DRAW_COST} 分）`,
+      points: -CLASS_DRAW_COST,
+      snacks: 0,
+      health: 0,
+      operator: `seat-${seat}`,
+    });
+    return prize;
+  });
+}
+
+/** 核銷學生背包中的實體使用卡；檢核員不得核銷自己的卡 */
+export async function redeemCard(classId: string, ownerSeat: number, cardUid: string, operator: string): Promise<void> {
+  if (operator === `checker-${ownerSeat}`) throw new Error('檢核員不可核銷自己的卡片');
+  await runTransaction(db, async (tx) => {
+    const sRef = studentRef(classId, ownerSeat);
+    const s = (await tx.get(sRef)).data() as Student;
+    const idx = s.backpack.findIndex((b) => b?.uid === cardUid);
+    if (idx < 0) throw new Error('找不到這張卡片');
+    const card = s.backpack[idx] as BackpackItem;
+    if (card.kind !== 'card') throw new Error('只能核銷實體使用卡');
+    const bp = [...s.backpack];
+    bp[idx] = null;
+    tx.update(sRef, { backpack: bp });
+    tx.set(doc(txCol(classId)), {
+      at: Date.now(),
+      seat: ownerSeat,
+      type: 'redeem',
+      note: `核銷使用卡【${card.name}】`,
+      points: 0,
+      snacks: 0,
+      health: 0,
+      operator,
+    });
+  });
+}
+
+export async function redeemTicket(classId: string, ticketUid: string): Promise<void> {
+  await runTransaction(db, async (tx) => {
+    const info = (await tx.get(classRef(classId))).data() as ClassInfo;
+    const prizes = info.classPrizes.map((t) => (t.uid === ticketUid ? { ...t, redeemed: true } : t));
+    tx.update(classRef(classId), { classPrizes: prizes });
+    const t = info.classPrizes.find((x) => x.uid === ticketUid);
+    tx.set(doc(txCol(classId)), {
+      at: Date.now(),
+      seat: 0,
+      type: 'redeem',
+      note: `核銷班級大獎券【${t?.name ?? ''}】`,
+      points: 0,
+      snacks: 0,
+      health: 0,
+      operator: 'teacher',
+    });
+  });
+}
+
+/** 教師手動發放使用卡到學生背包 */
+export async function grantCard(classId: string, seat: number, name: string, rarity: BackpackItem['rarity']): Promise<void> {
+  await runTransaction(db, async (tx) => {
+    const sRef = studentRef(classId, seat);
+    const s = (await tx.get(sRef)).data() as Student;
+    const idx = s.backpack.findIndex((b) => b === null);
+    if (idx < 0) throw new Error('背包已滿');
+    const bp = [...s.backpack];
+    bp[idx] = { uid: uid(), name, kind: 'card', rarity, at: Date.now() };
+    tx.update(sRef, { backpack: bp });
+    tx.set(doc(txCol(classId)), {
+      at: Date.now(), seat, type: 'grant', note: `老師發放【${name}】`, points: 0, snacks: 0, health: 0, operator: 'teacher',
+    });
+  });
+}
