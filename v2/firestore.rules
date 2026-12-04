@@ -6,6 +6,10 @@ service cloud.firestore {
     function isGoogle() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
     function classDoc(classId) { return get(/databases/$(database)/documents/classes/$(classId)).data; }
     function isOwner(classId) { return signedIn() && classDoc(classId).ownerUid == request.auth.uid; }
+    // 建立班級時班級文件與 22 位學生在同一批寫入，需用批次完成後的狀態判斷
+    function isOwnerAfter(classId) {
+      return signedIn() && getAfter(/databases/$(database)/documents/classes/$(classId)).data.ownerUid == request.auth.uid;
+    }
     function onlyKeys(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
 
     // 題庫：綁在教師帳號，本人可寫；已登入者（學生匿名）可讀
@@ -26,7 +30,8 @@ service cloud.firestore {
       // 學生資料：學生只能改養成相關欄位，不能改姓名、PIN、職務、座號
       match /students/{seat} {
         allow read: if signedIn();
-        allow create, delete: if isOwner(classId);
+        allow create: if isOwnerAfter(classId);
+        allow delete: if isOwner(classId);
         allow update: if isOwner(classId)
           || (signedIn() && onlyKeys(['currentPoints', 'snacks', 'growth', 'dailyHealth', 'fishStage',
               'fishSpecies', 'fishColor', 'careCounts', 'equippedArmor', 'equippedSword',
