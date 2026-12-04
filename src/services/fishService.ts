@@ -81,12 +81,15 @@ export function unlockedRarities(level = 1): Rarity[] {
  * 老師餵魚：丟 n 份點心進魚缸，魚搶食。
  * 加權隨機：權重 = 等級×2 + 今天完成的基礎任務數 + 1；蛋不能搶。一條魚可搶到多份。
  */
+export const GRAB_MIN_LEVEL = 3;
+/** 孵化後（等級 3 以上）才會搶食 */
+export const canGrab = (s: Student) => (s.fish?.size || 1) >= GRAB_MIN_LEVEL;
 export async function teacherFeed(classId: string, students: Student[], n: number) {
   const today = getTaipeiDateString();
   const snap = await getDocs(query(collection(db, 'dailyTasks'), where('classId', '==', classId), where('date', '==', today)));
   const doneCount: Record<string, number> = {};
   snap.forEach((d) => { const t = d.data(); doneCount[t.studentId] = (t.homework ? 1 : 0) + (t.correction ? 1 : 0) + (t.lap ? 1 : 0); });
-  const pool = students.filter((s) => (s.fish?.size || 1) >= 3); // 孵化後才會搶
+  const pool = students.filter(canGrab);
   if (!pool.length) throw new Error('魚缸裡還沒有孵化的魚');
   const weight = (s: Student) => (s.fish?.size || 1) * 2 + (doneCount[s.id] || 0) + 1;
   const winners: Student[] = [];

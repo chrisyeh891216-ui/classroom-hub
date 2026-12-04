@@ -6,7 +6,7 @@ import QuestionBankPanel from './QuestionBankPanel';
 import {
   addClassBonus, addGroupBonus, adjustStudentPoints, payoutWeeklySalary, subscribeGroups, updateStudent,
 } from '../../services/dataService';
-import { teacherFeed } from '../../services/fishService';
+import { canGrab, GRAB_MIN_LEVEL, teacherFeed } from '../../services/fishService';
 import { BoardListKey, boardSeats, DAILY_TASKS, DailyTaskKey, EMPTY_BOARD_STATE, Student, StudentGroup } from '../../types';
 import { useBoardClass } from './useBoardClass';
 import { useTeacherGuard } from './useTeacherGuard';
@@ -94,9 +94,10 @@ export default function TeacherRemote({ code }: { code: string | null }) {
       </nav>
 
 <details className="my-3 rounded border border-stone-300 p-3"><summary>班務工具・餵魚、加分、週俸與公告</summary>      <h2 className="mb-1 text-xs tracking-widest text-stone-500">餵魚（點心丟進白板魚缸，魚越大、今天任務做越多越搶得到）</h2>
+      {!students.some(canGrab) && <p className="mb-2 text-sm text-rose-600">魚缸裡的魚都還是蛋，要長到等級 {GRAB_MIN_LEVEL} 孵化後才會搶食。</p>}
       <div className="mb-4 grid grid-cols-3 gap-2">
         {[1, 3, 5].map((n) => (
-          <button key={n} className="h-11 rounded-md border border-stone-300 bg-white text-sm font-bold"
+          <button key={n} disabled={!students.some(canGrab)} className="h-11 rounded-md border border-stone-300 bg-white text-sm font-bold disabled:opacity-40"
             onClick={() => teacherFeed(cls.id, students, n).then((w) => setToast(`搶到：${w.map((x) => x.seatNumber).join('、')} 號`), (e) => setToast(e.message))}>
             🍙 丟 {n} 個
           </button>

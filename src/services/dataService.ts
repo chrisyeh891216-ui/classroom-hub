@@ -574,6 +574,26 @@ export async function addStudent(classId: string, seatNumber: number, name: stri
   return ref.id;
 }
 
+/** 匯入整班名單（Excel 的「座號」「姓名」欄）；已經有的座號會略過 */
+export async function importStudents(classId: string, rows: Record<string, unknown>[]) {
+  const existing = await getDocs(query(collection(db, STUDENTS_COL), where('classId', '==', classId)));
+  const seats = new Set(existing.docs.map((d) => (d.data() as Student).seatNumber));
+  const batch = writeBatch(db);
+  let added = 0, skipped = 0;
+  for (const r of rows) {
+    const seatNumber = Number(r['座號']);
+    const name = String(r['姓名'] ?? '').trim();
+    if (!Number.isInteger(seatNumber) || seatNumber <= 0 || !name || seats.has(seatNumber)) { skipped++; continue; }
+    seats.add(seatNumber);
+    batch.set(doc(collection(db, STUDENTS_COL)), {
+      classId, seatNumber, name, role: '', currentPoints: 0, totalPoints: 0, createdAt: Date.now(),
+    });
+    added++;
+  }
+  await batch.commit();
+  return { added, skipped };
+}
+
 /**
  * Update student info (name, seatNumber, role)
  */

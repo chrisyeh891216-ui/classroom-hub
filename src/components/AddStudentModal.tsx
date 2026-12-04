@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { X, UserPlus } from 'lucide-react';
+import * as XLSX from 'xlsx';
 
 interface AddStudentModalProps {
   isOpen: boolean;
   onClose: () => void;
   onAdd: (seatNumber: number, name: string) => Promise<void>;
+  /** 匯入整班名單，回傳新增與略過的人數 */
+  onImport: (rows: Record<string, unknown>[]) => Promise<{ added: number; skipped: number }>;
   suggestedSeatNumber: number;
 }
 
@@ -12,12 +15,26 @@ export const AddStudentModal: React.FC<AddStudentModalProps> = ({
   isOpen,
   onClose,
   onAdd,
+  onImport,
   suggestedSeatNumber,
 }) => {
   const [seatNumber, setSeatNumber] = useState<number | ''>(suggestedSeatNumber);
   const [name, setName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [importMsg, setImportMsg] = useState('');
+
+  const importFile = async (file: File) => {
+    setImportMsg('匯入中…');
+    try {
+      const wb = XLSX.read(await file.arrayBuffer());
+      const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets[wb.SheetNames[0]]);
+      const { added, skipped } = await onImport(rows);
+      setImportMsg(`已匯入 ${added} 位學生${skipped ? `，${skipped} 列座號重複或格式不對已略過` : ''}`);
+    } catch (err: any) {
+      setImportMsg(err?.message || '匯入失敗');
+    }
+  };
 
   // Update suggested seat number when modal opens
   React.useEffect(() => {
@@ -25,6 +42,7 @@ export const AddStudentModal: React.FC<AddStudentModalProps> = ({
       setSeatNumber(suggestedSeatNumber);
       setName('');
       setError('');
+      setImportMsg('');
     }
   }, [isOpen, suggestedSeatNumber]);
 
@@ -125,6 +143,13 @@ export const AddStudentModal: React.FC<AddStudentModalProps> = ({
             </button>
           </div>
         </form>
+
+        <div className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-600">
+          <p className="font-semibold text-slate-700">或從 Excel 匯入整班名單</p>
+          <p>第一列要有「座號」「姓名」兩欄，已經有的座號會略過。</p>
+          <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
+          {importMsg && <p className="font-bold text-indigo-700">{importMsg}</p>}
+        </div>
       </div>
     </div>
   );

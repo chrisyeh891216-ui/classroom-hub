@@ -28,6 +28,7 @@ import {
   initializeClassDefaultsIfNeeded,
   subscribeStudents,
   addStudent,
+  importStudents,
   updateStudent,
   deleteStudent,
   subscribeGroups,
@@ -1226,6 +1227,10 @@ export default function App() {
         onAddStudent={async (seat, name) => {
           if (!activeClassId) return;
           await addStudent(activeClassId, seat, name);
+        }}
+        onImportStudents={async (rows) => {
+          if (!activeClassId) throw new Error('請先選擇班級');
+          return importStudents(activeClassId, rows);
         }}
         onUpdateStudent={async (studentId, updates) => {
           if (!activeClassId) return;
