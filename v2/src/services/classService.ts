@@ -19,6 +19,7 @@ import {
   WEEKLY_SALARY,
 } from '../constants';
 import type { ClassInfo, DailyCheck, LiveEvent, Student } from '../types';
+import type { RosterRow } from './excelService';
 import { escapeRate, feedOrder, todayStr, weekStr } from './fishEngine';
 import { checkRef, classRef, studentRef, studentsCol, txCol, uid } from './refs';
 import { adjustMany } from './studentService';
@@ -166,4 +167,17 @@ export async function clearDrawHistory(classId: string): Promise<void> {
     await batch.commit();
   }
   await updateDoc(classRef(classId), { classPrizes: [] });
+}
+
+/** 依 Excel 名冊一次寫入姓名、PIN、幹部，並同步座號牆名單 */
+export async function applyRoster(classId: string, rows: RosterRow[]): Promise<void> {
+  const batch = writeBatch(db);
+  rows.forEach((r) => {
+    const patch: Partial<Student> = { name: r.name };
+    if (r.pin) patch.pin = r.pin;
+    if (r.roleId) patch.roleId = r.roleId;
+    batch.update(studentRef(classId, r.seat), patch);
+  });
+  await batch.commit();
+  await syncRoster(classId);
 }

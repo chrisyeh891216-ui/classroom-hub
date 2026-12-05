@@ -1,6 +1,6 @@
 import { readSheet } from 'read-excel-file/browser';
 import writeXlsxFile from 'write-excel-file/browser';
-import { GRADES, QUIZ_SUBJECTS } from '../constants';
+import { GRADES, QUIZ_SUBJECTS, ROLES, SEATS } from '../constants';
 import type { Question } from '../types';
 
 const HEADER = ['科目', '年級', '題目', '選項A', '選項B', '選項C', '選項D', '正解'];
@@ -34,4 +34,42 @@ export async function parseExcel(file: File): Promise<{ items: Omit<Question, 'i
     else if (row.some((c) => c !== null && c !== undefined && String(c).trim())) skipped += 1;
   });
   return { items, skipped };
+}
+
+export interface RosterRow {
+  seat: number;
+  name: string;
+  pin?: string;
+  roleId?: string;
+}
+
+const ROSTER_HEADER = ['座號', '姓名', 'PIN（4 位數字，可留空）', '幹部（可留空）'];
+
+export function downloadRosterTemplate(): Promise<void> {
+  const rows: (string | number)[][] = [ROSTER_HEADER, ...SEATS.map((seat) => [seat, '', '', ''])];
+  rows[1] = [1, '王小明', '1234', '班長'];
+  return writeXlsxFile(rows).toFile('學生名冊範本.xlsx');
+}
+
+/** 讀取名冊：座號 1–22、姓名必填；PIN 不是 4 位數字或幹部名稱不認得時回報錯誤 */
+export async function parseRoster(file: File): Promise<{ rows: RosterRow[]; errors: string[] }> {
+  const data = await readSheet(file);
+  const rows: RosterRow[] = [];
+  const errors: string[] = [];
+  data.slice(1).forEach((row, i) => {
+    const cell = (k: number) => String(row[k] ?? '').trim();
+    if (!cell(0) && !cell(1)) return;
+    const line = i + 2;
+    const seat = Number(cell(0));
+    const name = cell(1);
+    const pin = cell(2).replace(/\.0$/, '');
+    const roleName = cell(3);
+    if (!SEATS.includes(seat)) return errors.push(`第 ${line} 列：座號需為 1–22`);
+    if (!name) return errors.push(`第 ${line} 列：${seat} 號缺少姓名`);
+    if (pin && !/^\d{4}$/.test(pin.padStart(4, '0'))) return errors.push(`第 ${line} 列：${seat} 號 PIN 需為 4 位數字`);
+    const role = roleName ? ROLES.find((r) => r.name === roleName) : undefined;
+    if (roleName && !role) return errors.push(`第 ${line} 列：不認得幹部「${roleName}」`);
+    rows.push({ seat, name, pin: pin ? pin.padStart(4, '0') : undefined, roleId: role?.id });
+  });
+  return { rows, errors };
 }

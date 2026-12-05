@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button, Card } from '../../components/ui';
-import { clearDrawHistory, resetToday, syncRoster, updateClass, zeroAllPoints } from '../../services/classService';
+import { applyRoster, clearDrawHistory, resetToday, syncRoster, updateClass, zeroAllPoints } from '../../services/classService';
+import { downloadRosterTemplate, parseRoster } from '../../services/excelService';
 import { updateStudent } from '../../services/studentService';
 import type { AdminProps } from './adminTypes';
 
@@ -8,7 +9,8 @@ function confirmTwice(msg: string): boolean {
   return window.confirm(msg) && window.confirm('再次確認：此操作無法復原，確定執行？');
 }
 
-export default function ResetCenter({ classId, info, students, run }: AdminProps) {
+export default function ResetCenter({ classId, info, students, run, show }: AdminProps) {
+  const fileRef = useRef<HTMLInputElement>(null);
   const [names, setNames] = useState<Record<number, string>>({});
   const [pins, setPins] = useState<Record<number, string>>({});
   const [className, setClassName] = useState(info.name);
@@ -26,10 +28,32 @@ export default function ResetCenter({ classId, info, students, run }: AdminProps
       setPins({});
     }, '名冊已儲存');
 
+  const importRoster = async (file: File | undefined) => {
+    if (!file) return;
+    if (fileRef.current) fileRef.current.value = '';
+    try {
+      const { rows, errors } = await parseRoster(file);
+      if (errors.length) throw new Error(errors.slice(0, 3).join('；'));
+      if (!rows.length) throw new Error('檔案裡沒有學生資料，請對照範本格式');
+      await applyRoster(classId, rows);
+      setNames({});
+      setPins({});
+      show(`已匯入 ${rows.length} 位學生`);
+    } catch (e) {
+      show(e instanceof Error ? e.message : '匯入失敗');
+    }
+  };
+
   return (
     <div className="grid lg:grid-cols-[1.4fr_1fr] gap-5">
       <Card className="p-5">
         <h2 className="font-bold text-lg mb-3">📇 學生名冊與 PIN 碼</h2>
+        <div className="grid grid-cols-2 gap-3 mb-2">
+          <button className="bg-ivory border border-line rounded-xl py-3" onClick={() => run(downloadRosterTemplate)}>下載名冊範本</button>
+          <button className="bg-[#6E7B63] text-ivory rounded-xl py-3" onClick={() => fileRef.current?.click()}>上傳 Excel 自動建立</button>
+          <input ref={fileRef} type="file" accept=".xlsx" className="hidden" onChange={(e) => importRoster(e.target.files?.[0])} />
+        </div>
+        <p className="text-xs text-ink/60 mb-3">範本欄位：座號、姓名、PIN、幹部（班長、副班長、風紀、學藝、衛生、總務、體育、小老師、午餐長、值日生長）。PIN、幹部可留空，留空就保留原本設定。</p>
         <div className="grid sm:grid-cols-2 gap-2">
           {students.map((s) => (
             <div key={s.seat} className="flex items-center gap-2 bg-paper border border-line rounded-lg px-2 py-1">
