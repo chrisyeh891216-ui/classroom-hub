@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Card } from '../components/ui';
 import PixelFish from '../components/PixelFish';
 import { classExists, createClass } from '../services/classService';
-import { signInTeacher, useAuth } from '../hooks/useAuth';
+import { signInTeacher, signOutUser, useAuth } from '../hooks/useAuth';
 
 const LAST_KEY = 'hub-last-class';
 
@@ -50,6 +50,16 @@ export default function EntryHome() {
 
   return (
     <div className="min-h-screen p-6 flex flex-col items-center">
+      <div className="w-full max-w-xl flex justify-end items-center gap-3 text-sm">
+        {isTeacher ? (
+          <>
+            <span className="text-ink/60 truncate">教師：{user?.email}</span>
+            <button className="underline text-earth shrink-0" onClick={() => signOutUser().then(() => setMsg('已登出教師帳號'))}>登出</button>
+          </>
+        ) : (
+          <button className="underline text-earth" onClick={() => signInTeacher().catch(() => setMsg('登入失敗'))}>教師登入</button>
+        )}
+      </div>
       <header className="text-center mt-6 mb-8">
         <div className="flex justify-center gap-3 mb-3">
           <PixelFish species="goldfish" color="coral" stage={3} />
