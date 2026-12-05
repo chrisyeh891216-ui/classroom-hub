@@ -30,7 +30,8 @@ function HealthDots({ s }: { s: Student }) {
 }
 
 function Tag({ s }: { s: Student }) {
-  return <div className="text-xs font-bold text-ink bg-ivory/80 rounded px-1.5 whitespace-nowrap">{s.seat} {s.name}</div>;
+  const label = s.name === `${s.seat} 號` ? s.name : `${s.seat} ${s.name}`;
+  return <div className="text-xs font-bold text-ink bg-ivory/80 rounded px-1.5 whitespace-nowrap">{label}</div>;
 }
 
 /** 班級魚缸主舞台：魚卵沉在沙地上；孵化後的魚在整個魚缸來回游動，可以互相重疊 */
