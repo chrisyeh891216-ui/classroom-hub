@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GRADES, MIN_QUIZ_QUESTIONS, QUIZ_SUBJECTS } from '../../constants';
+import { GRADES, MIN_QUIZ_QUESTIONS, QUIZ_REWARD, QUIZ_SUBJECTS } from '../../constants';
 import { Button, Toast } from '../../components/ui';
 import { useToast } from '../../hooks/useToast';
 import { loadSubjectQuestions, pickRandom } from '../../services/checkService';
@@ -44,10 +44,13 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
     if (chosen.length < step.qs.length) return setStep({ ...step, chosen });
     const correct = step.qs.filter((q, k) => chosen[k] === q.answer).length;
     setStep({ ...step, at: 'result', chosen });
+    const perfect = correct === step.qs.length;
     run(async () => {
-      await adjust(classId, s.seat, { snacks: 1 }, 'quiz', `自主練習 ${step.grade}年級${step.subject} ${correct}/${step.qs.length}`, `seat-${s.seat}`);
+      if (perfect) {
+        await adjust(classId, s.seat, { snacks: QUIZ_REWARD }, 'quiz', `自主練習 ${step.grade}年級${step.subject} 全對`, `seat-${s.seat}`);
+      }
       await bumpQuizCount(classId, s.seat);
-    }, '完成練習，獲得 1 份點心 🍙');
+    }, perfect ? `全對！獲得 ${QUIZ_REWARD} 份點心 🍙` : undefined);
   };
 
   if (loading) return <p>題目載入中…</p>;
@@ -55,7 +58,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
   if (step.at === 'subject') {
     return (
       <div className="space-y-4">
-        <p className="text-sm text-ink/70">選一個科目，再選年級。每次 5 題，作答完成就有 1 份點心，可以一直重新挑戰。已練習 {s.quizCount} 次。</p>
+        <p className="text-sm text-ink/70">選一個科目，再選年級。每次 5 題，全對可得 {QUIZ_REWARD} 份點心，可以一直重新挑戰。已練習 {s.quizCount} 次。</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {QUIZ_SUBJECTS.map((sub) => (
             <button key={sub} onClick={() => pickSubject(sub)} className="bg-earth text-ivory rounded-xl py-4 text-xl font-bold">{sub}</button>
@@ -96,6 +99,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
     return (
       <div className="space-y-4">
         <h3 className="text-3xl font-bold">{correct === step.qs.length ? '全對！🎉' : `答對 ${correct} / ${step.qs.length}`}</h3>
+        <p className="text-lg">{correct === step.qs.length ? `🍙 拿到 ${QUIZ_REWARD} 份點心，可以去餵魚了！` : `要 5 題全對才有點心，再挑戰一次吧。`}</p>
         <ol className="space-y-2">
           {step.qs.map((q, k) => {
             const ok = step.chosen[k] === q.answer;

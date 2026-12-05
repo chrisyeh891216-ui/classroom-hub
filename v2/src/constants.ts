@@ -179,6 +179,8 @@ export const DEFAULT_SUBJECTS = ['英語', '自然', '社團', '音樂', '美勞
 export const QUIZ_SUBJECTS = ['國語', '數學', '英語', '自然', '社會'];
 export const GRADES = [1, 2, 3, 4, 5, 6];
 export const MIN_QUIZ_QUESTIONS = 5;
+/** 自主練習 5 題全對的點心獎勵 */
+export const QUIZ_REWARD = 2;
 export const CHECK_LABEL = { homework: '作業', correction: '訂正', exercise: '運動' } as const;
 
 export function defaultGroups(): Group[] {
