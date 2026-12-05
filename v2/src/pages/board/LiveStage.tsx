@@ -86,7 +86,7 @@ export default function LiveStage({ event, students, onHighlight, onChase }: Pro
         <div className={`absolute inset-0 ${phase === 'result' && current.escaped ? 'net-break' : 'net-drop'}`}
           style={{ backgroundImage: NET_BG, backgroundSize: '128px 128px', imageRendering: 'pixelated' }} />
         <div className="absolute bottom-4 bg-ivory rounded-xl px-5 py-2 text-center shadow">
-          <div className="text-3xl font-bold">{current.seat} 號 {s?.name ?? ''}</div>
+          <div className="text-3xl font-bold">{current.seat} 號</div>
           <div className="text-sm text-ink/70">掙脫率 {current.rate}%</div>
         </div>
         {phase === 'result' && (

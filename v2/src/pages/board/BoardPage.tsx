@@ -27,7 +27,6 @@ export default function BoardPage() {
 
   const items = info.corrections ?? [];
   const studentUrl = `${window.location.origin}${window.location.pathname}#/student/${encodeURIComponent(classId)}`;
-  const nameOf = (seat: number) => students.find((s) => s.seat === seat)?.name ?? '';
   const live = picked ? students.find((s) => s.seat === picked.seat) ?? picked : null;
 
   return (
@@ -61,7 +60,6 @@ export default function BoardPage() {
                       {x.pending.map((seat) => (
                         <li key={seat} className="bg-paper border border-line rounded-lg text-center py-1">
                           <div className="text-xl font-bold leading-none">{seat}</div>
-                          <div className="text-[10px] text-ink/60 truncate">{nameOf(seat)}</div>
                         </li>
                       ))}
                     </ul>
