@@ -61,8 +61,9 @@ export function pendingCount(items: CorrectionItem[] | undefined): number {
   return (items ?? []).reduce((a, x) => a + x.pending.length, 0);
 }
 
-export async function loadQuestions(ownerUid: string, subject: string, grade: number): Promise<Question[]> {
-  const snap = await getDocs(query(questionsCol(ownerUid), where('subject', '==', subject), where('grade', '==', grade)));
+/** 某科目全部年級的題目（學生端選年級前先載入，可顯示各年級題數） */
+export async function loadSubjectQuestions(ownerUid: string, subject: string): Promise<Question[]> {
+  const snap = await getDocs(query(questionsCol(ownerUid), where('subject', '==', subject)));
   return snap.docs.map((d) => ({ ...(d.data() as Omit<Question, 'id'>), id: d.id }));
 }
 

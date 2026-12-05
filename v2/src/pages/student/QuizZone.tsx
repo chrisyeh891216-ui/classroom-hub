@@ -1,82 +1,134 @@
 import { useState } from 'react';
-import { MIN_QUIZ_QUESTIONS, QUIZ_SUBJECTS } from '../../constants';
+import { GRADES, MIN_QUIZ_QUESTIONS, QUIZ_SUBJECTS } from '../../constants';
 import { Button, Toast } from '../../components/ui';
 import { useToast } from '../../hooks/useToast';
-import { loadQuestions, pickRandom } from '../../services/checkService';
+import { loadSubjectQuestions, pickRandom } from '../../services/checkService';
 import { adjust, bumpQuizCount } from '../../services/studentService';
 import type { Question, Student } from '../../types';
 
-export default function QuizZone({ classId, ownerUid, s, grade }: { classId: string; ownerUid: string; s: Student; grade: number }) {
+interface Props {
+  classId: string;
+  ownerUid: string;
+  s: Student;
+  grade: number;
+}
+
+type Step =
+  | { at: 'subject' }
+  | { at: 'grade'; subject: string; bank: Question[] }
+  | { at: 'quiz'; subject: string; grade: number; bank: Question[]; qs: Question[]; chosen: number[] }
+  | { at: 'result'; subject: string; grade: number; bank: Question[]; qs: Question[]; chosen: number[] };
+
+/** 自主練習：選科目 → 選年級 → 一題一題作答（點選即送出、不能改）→ 看結果、可再挑戰新題目 */
+export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Props) {
   const { msg, show, run } = useToast();
-  const [subject, setSubject] = useState('');
-  const [qs, setQs] = useState<Question[]>([]);
-  const [ans, setAns] = useState<Record<string, number>>({});
-  const [score, setScore] = useState<number | null>(null);
+  const [step, setStep] = useState<Step>({ at: 'subject' });
   const [loading, setLoading] = useState(false);
 
-  const start = async (sub: string) => {
-    setSubject(sub);
+  const pickSubject = async (subject: string) => {
     setLoading(true);
-    setScore(null);
-    setAns({});
-    const all = await loadQuestions(ownerUid, sub, grade);
+    const bank = await loadSubjectQuestions(ownerUid, subject);
     setLoading(false);
-    if (all.length < MIN_QUIZ_QUESTIONS) {
-      setQs([]);
-      show(`${grade} 年級${sub}題目不足 ${MIN_QUIZ_QUESTIONS} 題，請老師補題`);
-      return;
-    }
-    setQs(pickRandom(all, 5));
+    setStep({ at: 'grade', subject, bank });
   };
 
-  const submit = () =>
-    run(async () => {
-      const correct = qs.filter((q) => ans[q.id] === q.answer).length;
-      setScore(correct);
-      await adjust(classId, s.seat, { snacks: 1 }, 'quiz', `自主練習 ${subject} ${correct}/${qs.length}`, `seat-${s.seat}`);
-      await bumpQuizCount(classId, s.seat);
-    }, '完成練習，獲得 1 份點心 🍤');
+  const start = (subject: string, grade: number, bank: Question[]) => {
+    const pool = bank.filter((q) => q.grade === grade);
+    if (pool.length < MIN_QUIZ_QUESTIONS) return show(`${grade} 年級${subject}題目不足 ${MIN_QUIZ_QUESTIONS} 題，請老師補題`);
+    setStep({ at: 'quiz', subject, grade, bank, qs: pickRandom(pool, MIN_QUIZ_QUESTIONS), chosen: [] });
+  };
 
+  const answer = (i: number) => {
+    if (step.at !== 'quiz') return;
+    const chosen = [...step.chosen, i];
+    if (chosen.length < step.qs.length) return setStep({ ...step, chosen });
+    const correct = step.qs.filter((q, k) => chosen[k] === q.answer).length;
+    setStep({ ...step, at: 'result', chosen });
+    run(async () => {
+      await adjust(classId, s.seat, { snacks: 1 }, 'quiz', `自主練習 ${step.grade}年級${step.subject} ${correct}/${step.qs.length}`, `seat-${s.seat}`);
+      await bumpQuizCount(classId, s.seat);
+    }, '完成練習，獲得 1 份點心 🍙');
+  };
+
+  if (loading) return <p>題目載入中…</p>;
+
+  if (step.at === 'subject') {
+    return (
+      <div className="space-y-4">
+        <p className="text-sm text-ink/70">選一個科目，再選年級。每次 5 題，作答完成就有 1 份點心，可以一直重新挑戰。已練習 {s.quizCount} 次。</p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {QUIZ_SUBJECTS.map((sub) => (
+            <button key={sub} onClick={() => pickSubject(sub)} className="bg-earth text-ivory rounded-xl py-4 text-xl font-bold">{sub}</button>
+          ))}
+        </div>
+        <Toast msg={msg} />
+      </div>
+    );
+  }
+
+  if (step.at === 'grade') {
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xl font-bold">{step.subject}・選年級</h3>
+          <button className="underline text-earth" onClick={() => setStep({ at: 'subject' })}>換科目</button>
+        </div>
+        <div className="grid grid-cols-3 gap-3">
+          {GRADES.map((g) => {
+            const n = step.bank.filter((q) => q.grade === g).length;
+            return (
+              <button key={g} disabled={n < MIN_QUIZ_QUESTIONS} onClick={() => start(step.subject, g, step.bank)}
+                className={`rounded-xl border-2 py-4 disabled:opacity-40 ${g === classGrade ? 'bg-earth text-ivory border-earth' : 'bg-ivory border-line'}`}>
+                <div className="text-xl font-bold">{g} 年級</div>
+                <div className="text-xs opacity-80">{n} 題</div>
+              </button>
+            );
+          })}
+        </div>
+        <p className="text-xs text-ink/50">題目不到 {MIN_QUIZ_QUESTIONS} 題的年級暫時不能選。</p>
+        <Toast msg={msg} />
+      </div>
+    );
+  }
+
+  if (step.at === 'result') {
+    const correct = step.qs.filter((q, k) => step.chosen[k] === q.answer).length;
+    return (
+      <div className="space-y-4">
+        <h3 className="text-3xl font-bold">{correct === step.qs.length ? '全對！🎉' : `答對 ${correct} / ${step.qs.length}`}</h3>
+        <ol className="space-y-2">
+          {step.qs.map((q, k) => {
+            const ok = step.chosen[k] === q.answer;
+            return (
+              <li key={q.id} className={`rounded-lg border p-3 ${ok ? 'border-[#3E8B6B] bg-[#3E8B6B]/10' : 'border-[#A0584A] bg-[#A0584A]/10'}`}>
+                <div className="font-semibold">{k + 1}. {q.text}</div>
+                <div className="text-sm mt-1">你選：{q.options[step.chosen[k]]}{!ok && `　正解：${q.options[q.answer]}`}</div>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="flex gap-3">
+          <Button onClick={() => start(step.subject, step.grade, step.bank)}>再挑戰（新題目）</Button>
+          <Button variant="secondary" onClick={() => setStep({ at: 'subject' })}>返回</Button>
+        </div>
+        <Toast msg={msg} />
+      </div>
+    );
+  }
+
+  const k = step.chosen.length;
+  const q = step.qs[k];
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
-        {QUIZ_SUBJECTS.map((sub) => (
-          <Button key={sub} variant={subject === sub ? 'primary' : 'secondary'} onClick={() => start(sub)}>
-            {sub}
-          </Button>
+    <div className="space-y-5">
+      <p className="text-ink/60">{step.subject}・{step.grade} 年級・第 {k + 1} / {step.qs.length} 題（選了就不能改）</p>
+      <h3 className="text-2xl font-bold leading-relaxed">{q.text}</h3>
+      <div className="grid gap-3">
+        {q.options.map((o, i) => (
+          <button key={i} onClick={() => answer(i)} className="text-left bg-ivory border-2 border-line rounded-xl p-4 text-xl active:bg-soft">
+            {'ABCD'[i]}. {o}
+          </button>
         ))}
       </div>
-      <p className="text-sm text-ink/70">每次隨機 5 題，可重複練習；送出後獲得 1 份點心（不加健康值）。已練習 {s.quizCount} 次。</p>
-      {loading && <p>題目載入中…</p>}
-      {!loading && qs.map((q, i) => (
-        <div key={q.id} className="bg-paper border border-line rounded-xl p-3">
-          <div className="font-semibold mb-2">{i + 1}. {q.text}</div>
-          <div className="grid gap-2">
-            {q.options.map((op, k) => {
-              const picked = ans[q.id] === k;
-              const reveal = score !== null;
-              const tone = reveal && k === q.answer ? 'border-[#6F9592] bg-[#6F9592]/15'
-                : reveal && picked ? 'border-[#A0584A] bg-[#A0584A]/10'
-                : picked ? 'border-earth bg-soft' : 'border-line bg-ivory';
-              return (
-                <button key={k} disabled={reveal} onClick={() => setAns((a) => ({ ...a, [q.id]: k }))}
-                  className={`text-left border-2 rounded-lg px-3 py-2 ${tone}`}>
-                  {'ABCDEF'[k]}. {op}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-      {qs.length > 0 && score === null && (
-        <Button className="w-full" disabled={Object.keys(ans).length < qs.length} onClick={submit}>送出批改</Button>
-      )}
-      {score !== null && (
-        <div className="text-center space-y-2">
-          <div className="text-2xl font-bold">答對 {score} / {qs.length}</div>
-          <Button variant="secondary" onClick={() => start(subject)}>再練一次</Button>
-        </div>
-      )}
       <Toast msg={msg} />
     </div>
   );
