@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { LiveEvent, Student } from '../../types';
 import PixelFish from '../../components/PixelFish';
 import Sprite from '../../components/Sprite';
+import { pelletLeftPct } from '../../services/swimEngine';
 
 const NET_BG = `url(${import.meta.env.BASE_URL}pixel/stage/net.png)`;
 
@@ -9,12 +10,13 @@ interface Props {
   event: LiveEvent | null;
   students: Student[];
   onHighlight: (seats: number[]) => void;
+  onChase: (seats: number[]) => void;
 }
 
 type Phase = 'idle' | 'feed' | 'net' | 'result';
 
 /** 餵魚搶食與捕魚抽問的大螢幕動畫層（只播放載入後的新事件） */
-export default function LiveStage({ event, students, onHighlight }: Props) {
+export default function LiveStage({ event, students, onHighlight, onChase }: Props) {
   const firstId = useRef<string | null | undefined>(undefined);
   const [phase, setPhase] = useState<Phase>('idle');
   const [current, setCurrent] = useState<LiveEvent | null>(null);
@@ -30,8 +32,9 @@ export default function LiveStage({ event, students, onHighlight }: Props) {
     const timers: number[] = [];
     if (event.type === 'feed') {
       setPhase('feed');
-      timers.push(window.setTimeout(() => onHighlight(event.winners), 1800));
-      timers.push(window.setTimeout(() => { setPhase('idle'); onHighlight([]); }, 9000));
+      timers.push(window.setTimeout(() => onChase(event.winners), 600));
+      timers.push(window.setTimeout(() => onHighlight(event.winners), 2600));
+      timers.push(window.setTimeout(() => { setPhase('idle'); onHighlight([]); onChase([]); }, 9000));
     } else {
       setPhase('net');
       onHighlight([event.seat]);
@@ -50,7 +53,7 @@ export default function LiveStage({ event, students, onHighlight }: Props) {
       <div className="absolute inset-0 z-20 pointer-events-none">
         {Array.from({ length: 24 }, (_, i) => (
           <span key={i} className="pellet absolute top-0"
-            style={{ left: `${8 + ((i * 37) % 84)}%`, animationDelay: `${(i % 8) * 0.15}s` }}>
+            style={{ left: `${pelletLeftPct(i)}%`, animationDelay: `${(i % 8) * 0.15}s` }}>
             <Sprite src="items/pellet.png" w={8} h={8} scale={2} />
           </span>
         ))}

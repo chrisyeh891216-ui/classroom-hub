@@ -1,12 +1,15 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef } from 'react';
 import PixelFish from '../../components/PixelFish';
 import Sprite from '../../components/Sprite';
 import { totalHealth } from '../../services/fishEngine';
+import { pelletLeftPct, spawn, step, type Bounds, type Swimmer } from '../../services/swimEngine';
 import type { Student } from '../../types';
 
 interface Props {
   students: Student[];
   highlight: number[];
+  /** 搶食中的座號（依搶到順序），會游向對應的飼料 */
+  chase: number[];
   onPick: (s: Student) => void;
 }
 
@@ -34,13 +37,56 @@ function Tag({ s }: { s: Student }) {
   return <div className="text-xs font-bold text-ink bg-ivory/80 rounded px-1.5 whitespace-nowrap">{label}</div>;
 }
 
-/** 班級魚缸主舞台：魚卵沉在沙地上；孵化後的魚在整個魚缸來回游動，可以互相重疊 */
-export default function FishTank({ students, highlight, onPick }: Props) {
+/** 班級魚缸主舞台：魚卵沉在沙地上；孵化後的魚自由漫游、可互相重疊，搶食時衝向飼料 */
+export default function FishTank({ students, highlight, chase, onPick }: Props) {
   const eggs = students.filter((s) => s.fishStage === 0);
   const fish = students.filter((s) => s.fishStage > 0);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const nodes = useRef(new Map<number, { body: HTMLElement; face: HTMLElement }>());
+  const state = useRef(new Map<number, Swimmer>());
+  const chaseRef = useRef(chase);
+  chaseRef.current = chase;
+  const stageKey = fish.map((s) => `${s.seat}:${s.fishStage}`).join(',');
+
+  useEffect(() => {
+    let raf = 0;
+    let last = performance.now();
+    const stages = new Map(fish.map((s) => [s.seat, s.fishStage]));
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const box = boxRef.current;
+      if (box) {
+        const b: Bounds = { width: box.clientWidth, top: box.clientHeight * 0.06, bottom: box.clientHeight - 150 };
+        stages.forEach((stage, seat) => {
+          const prev = state.current.get(seat) ?? spawn(seat, stage, b);
+          const k = chaseRef.current.indexOf(seat);
+          const target = k >= 0 ? { x: (pelletLeftPct(k) / 100) * b.width, y: b.top + 40 } : undefined;
+          const next = step(prev, dt, b, target);
+          state.current.set(seat, next);
+          const n = nodes.current.get(seat);
+          if (n) {
+            n.body.style.transform = `translate(${next.x}px, ${next.y}px)`;
+            n.face.style.transform = `scaleX(${next.face})`;
+          }
+        });
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+    // 只在魚的組成或階段改變時重建迴圈
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stageKey]);
+
+  const bind = (seat: number) => (el: HTMLButtonElement | null) => {
+    const face = el?.querySelector<HTMLElement>('[data-face]');
+    if (el && face) nodes.current.set(seat, { body: el, face });
+    else nodes.current.delete(seat);
+  };
 
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-line h-full min-h-[520px]"
+    <div ref={boxRef} className="relative rounded-2xl overflow-hidden border border-line h-full min-h-[520px]"
       style={{ background: 'linear-gradient(180deg,#C7D8D4 0%,#A9C4C2 45%,#8FAFAC 100%)' }}>
       {BUBBLES.map((x, i) => (
         <span key={x} className="bubble absolute bottom-0" style={{ left: `${x}%`, animationDelay: `${i * 1.3}s` }}>
@@ -54,35 +100,20 @@ export default function FishTank({ students, highlight, onPick }: Props) {
       ))}
       <div className="absolute bottom-0 inset-x-0 h-8" style={{ background: 'repeating-linear-gradient(90deg,#D8CBB0 0 12px,#CDBE9F 12px 24px)' }} />
 
-      {fish.map((s) => {
-        const goRight = rand(s.seat, 1) > 0.5;
-        const a = 2 + rand(s.seat, 2) * 30;
-        const b = 55 + rand(s.seat, 3) * 30;
-        const duration = 14 + rand(s.seat, 4) * 16;
-        const style = {
-          '--x0': `${goRight ? a : b}%`,
-          '--x1': `${goRight ? b : a}%`,
-          '--f0': goRight ? 1 : -1,
-          '--f1': goRight ? -1 : 1,
-          top: `${6 + rand(s.seat, 5) * 62}%`,
-          animationDuration: `${duration}s`,
-          animationDelay: `-${rand(s.seat, 6) * duration}s`,
-          zIndex: highlight.includes(s.seat) ? 15 : 5 + s.fishStage,
-        } as CSSProperties;
-        return (
-          <button key={s.seat} onClick={() => onPick(s)} className="swim-x absolute flex flex-col items-center" style={style}>
-            <div className={`face-x ${highlight.includes(s.seat) ? 'drop-shadow-[0_0_6px_#FDFBF7]' : ''}`}
-              style={{ animationDuration: `${duration}s`, animationDelay: style.animationDelay }}>
-              <div className="bob" style={{ animationDelay: `-${rand(s.seat, 7) * 3}s` }}>
-                <PixelFish species={s.fishSpecies} color={s.fishColor} stage={s.fishStage}
-                  armor={s.equippedArmor} sword={s.equippedSword} roleId={s.roleId} />
-              </div>
+      {fish.map((s) => (
+        <button key={s.seat} ref={bind(s.seat)} onClick={() => onPick(s)}
+          className="absolute left-0 top-0 flex flex-col items-center will-change-transform"
+          style={{ zIndex: highlight.includes(s.seat) || chase.includes(s.seat) ? 15 : 5 + s.fishStage }}>
+          <div data-face className={highlight.includes(s.seat) ? 'drop-shadow-[0_0_6px_#FDFBF7]' : ''}>
+            <div className="bob" style={{ animationDelay: `-${rand(s.seat, 7) * 3}s` }}>
+              <PixelFish species={s.fishSpecies} color={s.fishColor} stage={s.fishStage}
+                armor={s.equippedArmor} sword={s.equippedSword} roleId={s.roleId} />
             </div>
-            <Tag s={s} />
-            <HealthDots s={s} />
-          </button>
-        );
-      })}
+          </div>
+          <Tag s={s} />
+          <HealthDots s={s} />
+        </button>
+      ))}
 
       {eggs.map((s, i) => (
         <button key={s.seat} onClick={() => onPick(s)}

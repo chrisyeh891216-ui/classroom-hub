@@ -20,6 +20,8 @@ export default function BoardPage() {
   const [picked, setPicked] = useState<Student | null>(null);
   const [highlight, setHighlight] = useState<number[]>([]);
   const onHighlight = useCallback((s: number[]) => setHighlight(s), []);
+  const [chase, setChase] = useState<number[]>([]);
+  const onChase = useCallback((s: number[]) => setChase(s), []);
 
   if (!info) return <ClassStatus missing={missing} />;
 
@@ -37,8 +39,8 @@ export default function BoardPage() {
 
       <div className="flex-1 grid grid-cols-[1fr_300px] gap-4">
         <div className="relative no-print">
-          <FishTank students={students} highlight={highlight} onPick={setPicked} />
-          <LiveStage event={info.liveEvent} students={students} onHighlight={onHighlight} />
+          <FishTank students={students} highlight={highlight} chase={chase} onPick={setPicked} />
+          <LiveStage event={info.liveEvent} students={students} onHighlight={onHighlight} onChase={onChase} />
         </div>
 
         <aside className="flex flex-col gap-4">
