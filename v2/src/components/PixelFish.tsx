@@ -13,11 +13,14 @@ interface Props {
   flip?: boolean;
 }
 
-/** 依成長階段顯示共用素材；大魚才揭曉魚種與配色。裝備與法具以小徽章顯示 */
+/** 依成長階段顯示素材：魚卵起就帶學生選的顏色，大魚才揭曉魚種。裝備與法具以小徽章顯示 */
 export default function PixelFish({ species, color, stage, armor, sword, roleId, scale = 3, flip }: Props) {
   const info = evolution.stages[stage] ?? evolution.stages[0];
   const [w, h] = info.size;
-  const src = stage >= ADULT_STAGE && species && color ? `fish/${species}-${color}.png` : info.sprite || 'fish/medium.png';
+  const src =
+    stage >= ADULT_STAGE && species && color ? `fish/${species}-${color}.png`
+    : stage < ADULT_STAGE && color ? `fish/${info.id}-${color}.png`
+    : info.sprite || 'fish/medium.png';
   const role = roleOf(roleId ?? '');
   const badge = Math.max(1, Math.round(scale / 2));
   return (

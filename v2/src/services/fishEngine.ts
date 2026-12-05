@@ -89,8 +89,8 @@ export function applyCare(growth: number, n: number): { growth: number; honor: n
   return { growth: g, honor, counted };
 }
 
-/** 首次進入大魚：依中魚照顧紀錄加權抽魚種，配色獨立等機率 */
-export function revealAdult(careCounts: Record<string, number>, rand: () => number = Math.random) {
+/** 首次進入大魚：依中魚照顧紀錄加權抽魚種；顏色沿用魚卵時選的，沒選過才隨機 */
+export function revealAdult(careCounts: Record<string, number>, chosenColor: string, rand: () => number = Math.random) {
   const weights = SPECIES.map((sp) => {
     const bonus = CARE_ACTIONS.filter((a) => a.favoredSpecies.includes(sp.id))
       .reduce((sum, a) => sum + (careCounts[a.id] ?? 0) * SELECTION.weightPerFavoringAction, 0);
@@ -106,7 +106,7 @@ export function revealAdult(careCounts: Record<string, number>, rand: () => numb
       break;
     }
   }
-  const color = FISH_COLORS[Math.floor(rand() * FISH_COLORS.length)].id;
+  const color = chosenColor || FISH_COLORS[Math.floor(rand() * FISH_COLORS.length)].id;
   return { species, color };
 }
 

@@ -12,6 +12,7 @@ import LotteryMachine from './LotteryMachine';
 import Backpack from './Backpack';
 import QuizZone from './QuizZone';
 import CheckerDesk from './CheckerDesk';
+import EggPicker from './EggPicker';
 
 const sessKey = (c: string) => `hub-student-${c}`;
 
@@ -78,6 +79,18 @@ export default function StudentPage() {
             <Button type="submit" className="w-full" disabled={pin.length !== 4}>進入我的魚缸</Button>
           </form>
         </Modal>
+      </div>
+    );
+  }
+
+  if (!student.fishColor) {
+    return (
+      <div className="min-h-screen p-4 max-w-3xl mx-auto">
+        <header className="flex items-center justify-between mb-3">
+          <div className="font-bold text-lg">{student.seat} 號 {student.name}</div>
+          <Button variant="secondary" onClick={logout}>登出</Button>
+        </header>
+        <Card className="p-4"><EggPicker classId={classId} s={student} /></Card>
       </div>
     );
   }
