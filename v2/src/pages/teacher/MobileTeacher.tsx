@@ -106,7 +106,7 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
       <div className="grid grid-cols-3 gap-3">
         {GRID.map((g) => (
           <button key={g.id} onClick={() => tapGrid(g.id)}
-            className={`rounded-xl border-2 py-4 text-lg font-bold active:scale-95 transition ${mode === g.id ? `${ACTIVE[g.id as Mode]} text-ivory` : 'bg-ivory border-line text-ink'}`}>
+            className={`rounded-xl border-2 py-4 text-lg font-bold press ${mode === g.id ? `${ACTIVE[g.id as Mode]} text-ivory` : 'bg-ivory border-line text-ink'}`}>
             {g.label}{g.id === 'correction' && `（${pendingCount(info.corrections)}）`}
           </button>
         ))}

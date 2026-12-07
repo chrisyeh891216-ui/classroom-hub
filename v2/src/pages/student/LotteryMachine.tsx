@@ -16,6 +16,7 @@ export default function LotteryMachine({ classId, s, info }: { classId: string; 
   const { msg, run } = useToast();
   const [result, setResult] = useState<PrizeItem | null>(null);
   const [spinning, setSpinning] = useState(false);
+  const [drawId, setDrawId] = useState(0);
 
   const total = info.seats.length;
   const shortCount = students.length === total ? students.filter((x) => x.currentPoints < CLASS_DRAW_COST).length : total;
@@ -27,6 +28,7 @@ export default function LotteryMachine({ classId, s, info }: { classId: string; 
     await run(async () => {
       const [prize] = await Promise.all([fn(), new Promise((r) => setTimeout(r, 1200))]);
       setResult(prize);
+      setDrawId((n) => n + 1);
     });
     setSpinning(false);
   };
@@ -41,10 +43,10 @@ export default function LotteryMachine({ classId, s, info }: { classId: string; 
         ))}
       </div>
 
-      <div className={`h-32 rounded-2xl border border-line flex items-center justify-center text-center ${spinning ? 'animate-pulse bg-soft' : 'bg-paper'}`}>
+      <div className={`h-32 rounded-2xl border border-line flex items-center justify-center text-center ${spinning ? 'animate-pulse bg-soft' : 'bg-paper'} ${!spinning && result && (result.rarity === 'mythic' || result.rarity === 'legendary') ? 'reveal-glow' : ''}`}>
         {spinning && <span className="text-xl">🎰 轉動中…</span>}
         {!spinning && result && (
-          <div className="flex flex-col items-center">
+          <div key={drawId} className="reveal-in flex flex-col items-center">
             {PRIZE_ICON[result.kind] && <Sprite src={PRIZE_ICON[result.kind] as string} scale={3} alt={result.name} />}
             <div className="text-sm font-bold" style={{ color: RARITY_COLOR[result.rarity] }}>【{RARITY_LABEL[result.rarity]}】</div>
             <div className="text-2xl font-bold">{result.name}</div>

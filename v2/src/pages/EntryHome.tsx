@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Card } from '../components/ui';
 import PixelFish from '../components/PixelFish';
+import HelpGuide from '../components/HelpGuide';
 import { createClass, ensureWorkspace, listMyClasses, type MyClass } from '../services/classService';
 import { downloadRosterTemplate, parseRoster, type RosterRow } from '../services/excelService';
 import { signInTeacher, signOutUser, useAuth } from '../hooks/useAuth';
@@ -59,7 +60,12 @@ function LoginPage() {
         {err && <p className="text-sm text-[#A0584A]">{err}</p>}
         {failed && !IN_APP && <OpenInBrowserHint />}
         <p className="text-xs text-ink/40 pt-2">學生不用登入這裡：請掃大白板上的「診斷練習」QR code。</p>
+        <HelpGuide className="text-sm" />
       </Card>
+      <p className="w-full max-w-sm text-[11px] text-ink/40 leading-relaxed mt-4">
+        資料說明：班級、名冊與學生紀錄存放在本網站使用的 Google Firebase 資料庫。每位老師只能讀寫自己建立的班級，學生只看得到自己的魚；
+        名冊僅需座號與姓名（可用暱稱），請勿填入身分證字號等敏感資料。學期結束可在後台將整班資料刪除。
+      </p>
     </div>
   );
 }
@@ -137,6 +143,7 @@ function Workspace({ uid, email }: { uid: string; email: string }) {
   return (
     <div className="min-h-screen p-6 flex flex-col items-center">
       <div className="w-full max-w-xl flex justify-end items-center gap-3 text-sm">
+        <HelpGuide className="shrink-0 mr-auto" />
         <span className="text-ink/60 truncate">目前帳號：{email}</span>
         <button className="underline text-earth shrink-0" onClick={() => signOutUser()}>登出</button>
       </div>

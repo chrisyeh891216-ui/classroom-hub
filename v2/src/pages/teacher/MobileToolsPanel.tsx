@@ -10,7 +10,7 @@ interface Props {
   run: (fn: () => Promise<unknown>, ok?: string) => Promise<void>;
 }
 
-const tile = 'bg-ivory border border-line rounded-xl py-3 font-bold text-ink active:scale-95 transition';
+const tile = 'bg-ivory border border-line rounded-xl py-3 font-bold text-ink press';
 
 /** ▶ 班務工具・餵魚、加分、週俸與公告 */
 export default function MobileToolsPanel({ classId, info, students, run }: Props) {
@@ -53,7 +53,7 @@ export default function MobileToolsPanel({ classId, info, students, run }: Props
             <div className="grid grid-cols-6 gap-2">
               {info.groups.map((g, i) => (
                 <button key={i} disabled={!g.seats.length} title={g.name}
-                  className="bg-ivory border border-line rounded-lg py-3 text-lg active:scale-95 transition disabled:opacity-40"
+                  className="bg-ivory border border-line rounded-lg py-3 text-lg press disabled:opacity-40"
                   onClick={() => run(() => adjustMany(classId, g.seats.map((seat) => ({ seat, points: 1 })), 'group', `${g.name} 小組 +1`, 'teacher'), `${g.name} +1`)}>
                   {i + 1}
                 </button>

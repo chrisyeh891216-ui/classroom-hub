@@ -23,7 +23,7 @@ export default function HoldButton({ onStep, children, className = '', title }: 
   return (
     <button type="button" title={title} onPointerDown={(e) => { e.stopPropagation(); start(); }} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
       onContextMenu={(e) => e.preventDefault()}
-      className={`select-none touch-none w-9 h-9 rounded-lg border border-line bg-soft text-lg font-bold active:scale-95 ${className}`}>
+      className={`select-none touch-none w-9 h-9 rounded-lg border border-line bg-soft text-lg font-bold press ${className}`}>
       {children}
     </button>
   );

@@ -17,7 +17,7 @@ export default function SeatGrid({ students, isOn, label, onColor, disabled, onT
         const on = isOn(s);
         return (
           <button key={s.seat} onClick={() => onTap(s)}
-            className={`aspect-square rounded-xl border-2 flex flex-col items-center justify-center active:scale-95 transition ${on ? `${onColor} text-ivory` : 'bg-ivory border-line text-ink'}`}>
+            className={`aspect-square rounded-xl border-2 flex flex-col items-center justify-center press ${on ? `${onColor} text-ivory` : 'bg-ivory border-line text-ink'}`}>
             <span className="text-3xl font-bold leading-none">{s.seat}</span>
             <span className="text-xs truncate w-full text-center px-0.5 mt-1 opacity-80">{label(s)}</span>
           </button>

@@ -21,7 +21,7 @@ export function Button({
   return (
     <button
       {...rest}
-      className={`px-3 py-2 rounded-lg font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed ${VARIANT[variant]} ${className}`}
+      className={`press px-3 py-2 rounded-lg font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${VARIANT[variant]} ${className}`}
     />
   );
 }
@@ -29,8 +29,8 @@ export function Button({
 export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-ivory border border-line rounded-2xl w-full max-w-md max-h-[90vh] overflow-auto shadow-xl"
+    <div className="backdrop-in fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="panel-in bg-ivory border border-line rounded-2xl w-full max-w-md max-h-[90vh] overflow-auto shadow-xl"
         onClick={(e) => e.stopPropagation()}>
         <div className="flex justify-between items-center px-5 py-3 border-b border-line">
           <h3 className="font-bold text-lg text-ink">{title}</h3>
@@ -47,7 +47,8 @@ export function Bar({ pct, color = '#8C7355', label }: { pct: number; color?: st
     <div>
       {label && <div className="text-xs text-ink/70 mb-1">{label}</div>}
       <div className="h-2.5 bg-soft rounded-full overflow-hidden">
-        <div className="h-full rounded-full transition-all" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: color }} />
+        <div className="h-full w-full rounded-full origin-left"
+          style={{ transform: `scaleX(${Math.max(0, Math.min(100, pct)) / 100})`, background: color, transition: 'transform 300ms var(--ease-out)' }} />
       </div>
     </div>
   );
@@ -65,7 +66,8 @@ export function Stat({ label, value }: { label: string; value: ReactNode }) {
 export function Toast({ msg }: { msg: string }) {
   if (!msg) return null;
   return (
-    <div className="fixed left-1/2 -translate-x-1/2 bottom-6 z-50 bg-ink text-ivory px-4 py-2 rounded-full shadow-lg text-sm">
+    <div key={msg} className="toast-in fixed left-1/2 -translate-x-1/2 bottom-6 z-50 bg-ink text-ivory px-4 py-2 rounded-full shadow-lg text-sm"
+      role="status">
       {msg}
     </div>
   );

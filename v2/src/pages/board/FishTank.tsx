@@ -56,6 +56,8 @@ export default function FishTank({ students, check, highlight, chase, onPick }: 
     let raf = 0;
     let last = performance.now();
     const stages = new Map(fish.map((s) => [s.seat, s.fishStage]));
+    // 系統設定「減少動態」時，魚停在各自位置，不游動
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
@@ -66,7 +68,7 @@ export default function FishTank({ students, check, highlight, chase, onPick }: 
           const prev = state.current.get(seat) ?? spawn(seat, stage, b);
           const k = chaseRef.current.indexOf(seat);
           const target = k >= 0 ? { x: (pelletLeftPct(k) / 100) * b.width, y: b.top + 40 } : undefined;
-          const next = step(prev, dt, b, target);
+          const next = still ? prev : step(prev, dt, b, target);
           state.current.set(seat, next);
           const n = nodes.current.get(seat);
           if (n) {

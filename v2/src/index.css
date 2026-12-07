@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* 動態 token（Emil Kowalski 的曲線）：進出場用 ease-out、畫面上移動用 ease-in-out */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 html,
 body,
 #root {
@@ -80,7 +86,37 @@ textarea {
 
 /* 狀態卡翻面 */
 .flip-card { perspective: 1200px; }
-.flip-inner { display: grid; transition: transform 0.5s; transform-style: preserve-3d; }
+.flip-inner { display: grid; transition: transform 450ms var(--ease-in-out); transform-style: preserve-3d; }
 .flip-inner.flipped { transform: rotateY(180deg); }
 .flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flip-back { transform: rotateY(180deg); }
+
+/* 按下回饋：輕微縮小，放開立刻回彈 */
+.press { transition: transform 160ms var(--ease-out); }
+.press:active { transform: scale(0.97); }
+
+/* 對話框：背景淡入、面板從 96% 放大淡入 */
+@keyframes backdropIn { from { opacity: 0; } }
+@keyframes panelIn { from { opacity: 0; transform: scale(0.96); } }
+.backdrop-in { animation: backdropIn 200ms var(--ease-out); }
+.panel-in { animation: panelIn 220ms var(--ease-out); }
+
+/* 提示訊息：從下方滑入 */
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } }
+.toast-in { animation: toastIn 400ms ease; }
+
+/* 抽獎揭曉：獎品從 90% 放大出現；神話、傳奇再加一圈光暈 */
+@keyframes revealIn { from { opacity: 0; transform: scale(0.9); } }
+.reveal-in { animation: revealIn 300ms var(--ease-out); }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(194, 154, 107, 0); } 50% { box-shadow: 0 0 0 10px rgba(194, 154, 107, 0.35); } }
+.reveal-glow { animation: glow 1.6s ease-in-out 2; }
+
+/* 減少動態：保留淡入淡出幫助理解，拿掉位移與持續晃動 */
+@keyframes fadeOnly { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bob, .egg-rock, .bubble, .wiggle, .blink, .reveal-glow, .animate-pulse { animation: none; }
+  .panel-in, .toast-in, .reveal-in { animation: fadeOnly 200ms ease; }
+  .net-drop, .net-break, .pellet { animation-duration: 1ms; }
+  .flip-inner { transition: none; }
+  .press:active { transform: none; }
+}

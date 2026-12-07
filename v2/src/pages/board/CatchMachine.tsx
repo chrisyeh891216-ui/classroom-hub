@@ -17,7 +17,7 @@ export default function CatchMachine({ classId, students }: { classId: string; s
   };
   return (
     <button onClick={fire} disabled={busy}
-      className="w-full h-full flex flex-col items-center justify-center gap-2 rounded-xl bg-water/40 border border-line py-3 disabled:opacity-50 active:scale-95 transition">
+      className="w-full h-full flex flex-col items-center justify-center gap-2 rounded-xl bg-water/40 border border-line py-3 disabled:opacity-50 press">
       <Sprite src="stage/net.png" w={64} h={64} scale={1} alt="漁網" />
       <span className="font-bold">{busy ? '捕撈中…' : '捕魚抽問'}</span>
     </button>
