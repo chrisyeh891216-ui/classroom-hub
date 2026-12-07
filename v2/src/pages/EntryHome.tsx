@@ -27,16 +27,36 @@ function Logo() {
   );
 }
 
+/** LINE、FB、IG 等 App 內建瀏覽器會擋 Google 登入視窗，要改用 Safari / Chrome 開啟 */
+const IN_APP = /Line\/|FBAN|FBAV|Instagram|; wv\)|GSA\/|MicroMessenger/i.test(navigator.userAgent);
+
+function OpenInBrowserHint() {
+  const [copied, setCopied] = useState(false);
+  const url = window.location.href;
+  return (
+    <div className="bg-[#FBEFE3] border border-[#E8C9A8] rounded-lg p-3 text-sm text-left space-y-2">
+      <p className="font-semibold">請用 Safari 或 Chrome 開啟這個網址再登入</p>
+      <p className="text-ink/70">在 LINE、Facebook 或其他 App 裡面直接點開的網頁，Google 不允許登入。請點右上角「⋯」選「用瀏覽器開啟」，或複製網址貼到 Safari。</p>
+      <button className="underline text-earth" onClick={() => navigator.clipboard.writeText(url).then(() => setCopied(true))}>
+        {copied ? '已複製網址' : '複製網址'}
+      </button>
+    </div>
+  );
+}
+
 function LoginPage() {
   const [err, setErr] = useState('');
+  const [failed, setFailed] = useState(false);
   return (
     <div className="min-h-screen p-6 flex flex-col items-center">
       <Logo />
       <Card className="w-full max-w-sm p-6 space-y-3 text-center">
         <p className="font-bold text-lg">教師登入</p>
         <p className="text-sm text-ink/60">每個 Google 帳號都有自己的私人工作區，只看得到自己建立的班級。</p>
-        <Button className="w-full" onClick={() => signInTeacher().catch(() => setErr('登入失敗，請再試一次'))}>使用 Google 登入</Button>
+        {IN_APP && <OpenInBrowserHint />}
+        <Button className="w-full" onClick={() => signInTeacher().catch(() => { setErr('登入失敗，請再試一次'); setFailed(true); })}>使用 Google 登入</Button>
         {err && <p className="text-sm text-[#A0584A]">{err}</p>}
+        {failed && !IN_APP && <OpenInBrowserHint />}
         <p className="text-xs text-ink/40 pt-2">學生不用登入這裡：請掃大白板上的「診斷練習」QR code。</p>
       </Card>
     </div>
