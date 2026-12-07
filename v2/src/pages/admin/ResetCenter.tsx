@@ -49,7 +49,7 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
       const { rows, errors } = await parseRoster(file);
       if (errors.length) throw new Error(errors.slice(0, 3).join('；'));
       if (!rows.length) throw new Error('檔案裡沒有學生資料，請對照範本格式');
-      await applyRoster(classId, rows);
+      await applyRoster(classId, info.seats, rows);
       setNames({});
       setPins({});
       show(`已匯入 ${rows.length} 位學生`);
@@ -97,7 +97,7 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
             清除今日打勾並扣回點數
           </Button>
           <Button variant="danger" className="w-full"
-            onClick={() => confirmTwice('將全班 1–22 號「目前積分」全部歸零？') && run(() => zeroAllPoints(classId), '全班積分已歸零')}>
+            onClick={() => confirmTwice('將全班「目前積分」全部歸零？') && run(() => zeroAllPoints(classId, info.seats), '全班積分已歸零')}>
             歸零全班目前積分
           </Button>
           <Button variant="danger" className="w-full"
@@ -105,7 +105,7 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
             清空抽獎歷史紀錄
           </Button>
           <Button variant="danger" className="w-full"
-            onClick={() => confirmTwice('把 1–22 號姓名全部改回預設「N 號」？（積分與魚不受影響）') && run(() =>
+            onClick={() => confirmTwice('把全班姓名全部改回預設「N 號」？（積分與魚不受影響）') && run(() =>
               saveRoster(classId, Object.fromEntries(students.map((st) => [st.seat, `${st.seat} 號`])), {}), '名冊已清空')}>
             清空全班學生名冊
           </Button>

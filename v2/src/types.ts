@@ -108,6 +108,8 @@ export interface ClassInfo {
   lastSalaryWeek: string;
   personalPool: PrizeItem[];
   classPool: PrizeItem[];
+  /** 這個班有哪些座號（由老師匯入的名冊決定） */
+  seats: number[];
   checkers: number[];
   groups: Group[];
   subjects: string[];

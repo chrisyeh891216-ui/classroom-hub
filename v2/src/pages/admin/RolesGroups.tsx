@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ROLES, SEATS, defaultGroups } from '../../constants';
+import { ROLES, defaultGroups } from '../../constants';
 import { Button, Card } from '../../components/ui';
 import { updateClass } from '../../services/classService';
 import { adjustAll, adjustMany, setRole } from '../../services/studentService';
@@ -65,7 +65,7 @@ export default function RolesGroups({ classId, info, students, run }: AdminProps
       <Card className="p-5 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-bold text-lg">👥 小組分組</h2>
-          <Button variant="secondary" onClick={() => run(() => updateClass(classId, { groups: defaultGroups() }), '已還原預設 6 組')}>還原預設 6 組</Button>
+          <Button variant="secondary" onClick={() => run(() => updateClass(classId, { groups: defaultGroups(info.seats) }), '已還原預設分組')}>還原預設分組</Button>
         </div>
         <div className="flex items-center gap-2 text-sm">
           小組一鍵加分：
@@ -94,12 +94,12 @@ export default function RolesGroups({ classId, info, students, run }: AdminProps
             <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="事由，例如：運動會得名"
               className="flex-1 border border-line rounded-lg px-3 py-1 bg-paper" />
             <Button disabled={!classBonus}
-              onClick={() => run(() => adjustAll(classId, { points: classBonus }, 'classBonus', `全班 ${classBonus > 0 ? '+' : ''}${classBonus}${reason.trim() ? `：${reason.trim()}` : ''}`, 'teacher').then(() => setReason('')), `全班 ${classBonus > 0 ? '+' : ''}${classBonus}`)}>
+              onClick={() => run(() => adjustAll(classId, info.seats, { points: classBonus }, 'classBonus', `全班 ${classBonus > 0 ? '+' : ''}${classBonus}${reason.trim() ? `：${reason.trim()}` : ''}`, 'teacher').then(() => setReason('')), `全班 ${classBonus > 0 ? '+' : ''}${classBonus}`)}>
               送出
             </Button>
           </div>
         </div>
-        <p className="text-xs text-ink/50">未分組：{SEATS.filter((s) => groupOf(s) < 0).join('、') || '無'}</p>
+        <p className="text-xs text-ink/50">未分組：{info.seats.filter((s) => groupOf(s) < 0).join('、') || '無'}</p>
       </Card>
     </div>
   );

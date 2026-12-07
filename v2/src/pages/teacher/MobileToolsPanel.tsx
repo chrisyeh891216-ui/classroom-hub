@@ -42,7 +42,7 @@ export default function MobileToolsPanel({ classId, info, students, run }: Props
               <button className={tile} onClick={() => run(() => payWeeklySalary(classId, students), '本週俸祿已發放')}>
                 發週俸
               </button>
-              <button className={tile} onClick={() => run(() => adjustAll(classId, { points: 1 }, 'classBonus', '全班 +1', 'teacher'), '全班 +1')}>
+              <button className={tile} onClick={() => run(() => adjustAll(classId, info.seats, { points: 1 }, 'classBonus', '全班 +1', 'teacher'), '全班 +1')}>
                 全班加分
               </button>
             </div>

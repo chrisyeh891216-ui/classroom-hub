@@ -3,10 +3,9 @@ import { useParams } from 'react-router-dom';
 import { deleteDoc, getDoc, setDoc } from 'firebase/firestore';
 import { useClassInfo, useStudent } from '../../hooks/useLive';
 import { ensureStudentAuth, signOutUser, useAuth } from '../../hooks/useAuth';
-import { SEATS } from '../../constants';
 import ClassStatus from '../../components/ClassStatus';
 import Sprite from '../../components/Sprite';
-import { Button, Card, Modal } from '../../components/ui';
+import { Button, Card } from '../../components/ui';
 import { sessionRef } from '../../services/refs';
 import type { StudentSession } from '../../types';
 import FishCenter from './FishCenter';
@@ -56,7 +55,7 @@ export default function StudentPage() {
       setChoosing(null);
       setPin('');
     } catch {
-      setErr('密碼錯誤');
+      setErr('座號或密碼錯誤');
       setPin('');
     }
   };
@@ -72,26 +71,21 @@ export default function StudentPage() {
 
   if (seat === null) {
     return (
-      <div className="min-h-screen p-4">
-        <h1 className="text-2xl font-bold text-center mt-4">選擇你的座號</h1>
-        <div className="grid grid-cols-4 sm:grid-cols-6 gap-3 max-w-3xl mx-auto mt-6">
-          {SEATS.map((n) => (
-            <button key={n} onClick={() => { setChoosing(n); setErr(''); }}
-              className="bg-ivory border border-line rounded-xl p-2 flex flex-col items-center hover:border-earth">
-              <Sprite src="fish/fry.png" w={16} h={12} scale={3} />
-              <span className="text-xl font-bold mt-1">{n}</span>
-            </button>
-          ))}
-        </div>
-        <Modal open={choosing !== null} onClose={() => setChoosing(null)} title={`${choosing ?? ''} 號・輸入 PIN 碼`}>
+      <div className="min-h-screen p-4 flex items-start justify-center">
+        <Card className="w-full max-w-sm p-6 mt-10 space-y-4 text-center">
+          <Sprite src="fish/fry.png" w={16} h={12} scale={5} />
+          <h1 className="text-2xl font-bold">進入我的魚缸</h1>
           <form onSubmit={login} className="space-y-3">
+            <input value={choosing ?? ''} onChange={(e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 2); setChoosing(v ? Number(v) : null); setErr(''); }}
+              inputMode="numeric" placeholder="座號" autoFocus
+              className="w-full border border-line rounded-lg px-3 py-3 text-center text-2xl bg-paper" />
             <input value={pin} onChange={(e) => { setPin(e.target.value.replace(/\D/g, '').slice(0, 4)); setErr(''); }}
-              inputMode="numeric" type="password" autoFocus placeholder="4 位數 PIN"
+              inputMode="numeric" type="password" placeholder="4 位數 PIN"
               className="w-full border border-line rounded-lg px-3 py-3 text-center text-2xl tracking-[0.5em] bg-paper" />
             {err && <p className="text-sm text-[#A0584A] font-semibold">{err}</p>}
-            <Button type="submit" className="w-full" disabled={pin.length !== 4}>進入我的魚缸</Button>
+            <Button type="submit" className="w-full" disabled={!choosing || pin.length !== 4}>進入</Button>
           </form>
-        </Modal>
+        </Card>
       </div>
     );
   }

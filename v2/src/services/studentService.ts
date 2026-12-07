@@ -1,6 +1,6 @@
 import { doc, increment, runTransaction, updateDoc, writeBatch } from 'firebase/firestore';
 import { db } from '../firebase/config';
-import { ADULT_STAGE, BACKPACK_SIZE, roleOf, SEATS } from '../constants';
+import { ADULT_STAGE, BACKPACK_SIZE, roleOf } from '../constants';
 import type { BackpackSlot, Student } from '../types';
 import { applyCare, canEvolve, revealAdult } from './fishEngine';
 import { studentRef, txCol } from './refs';
@@ -57,8 +57,8 @@ export function adjust(
   return adjustMany(classId, [{ seat, ...delta }], type, note, operator);
 }
 
-export function adjustAll(classId: string, delta: Delta, type: string, note: string, operator: string) {
-  return adjustMany(classId, SEATS.map((seat) => ({ seat, ...delta })), type, note, operator);
+export function adjustAll(classId: string, seats: number[], delta: Delta, type: string, note: string, operator: string) {
+  return adjustMany(classId, seats.map((seat) => ({ seat, ...delta })), type, note, operator);
 }
 
 /** 照顧行為：消耗 1 份點心 → 成長值；中魚期間累計分支次數；滿級後轉榮譽值 */

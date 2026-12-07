@@ -17,7 +17,8 @@ export default function LotteryMachine({ classId, s, info }: { classId: string; 
   const [result, setResult] = useState<PrizeItem | null>(null);
   const [spinning, setSpinning] = useState(false);
 
-  const shortCount = students.length === 22 ? students.filter((x) => x.currentPoints < CLASS_DRAW_COST).length : 22;
+  const total = info.seats.length;
+  const shortCount = students.length === total ? students.filter((x) => x.currentPoints < CLASS_DRAW_COST).length : total;
   const classLocked = shortCount > 0;
 
   const spin = async (fn: () => Promise<PrizeItem>) => {

@@ -1,6 +1,6 @@
 import { doc, increment, runTransaction } from 'firebase/firestore';
 import { db } from '../firebase/config';
-import { cardMinutes, CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_ORDER, RARITY_RATE, SEATS } from '../constants';
+import { cardMinutes, CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_ORDER, RARITY_RATE } from '../constants';
 import type { ActiveCard, BackpackItem, ClassInfo, ClassTicket, PrizeItem, Rarity, Student } from '../types';
 import { classRef, studentRef, txCol, uid } from './refs';
 
@@ -57,7 +57,7 @@ export async function personalDraw(classId: string, seat: number): Promise<Prize
     }
     tx.update(sRef, patch);
     if (everyone) {
-      SEATS.filter((x) => x !== seat).forEach((x) =>
+      info.seats.filter((x) => x !== seat).forEach((x) =>
         tx.update(studentRef(classId, x), { currentPoints: increment(everyone) }),
       );
     }
@@ -75,17 +75,17 @@ export async function personalDraw(classId: string, seat: number): Promise<Prize
   });
 }
 
-/** 班級活動券：全班 1–22 號皆 ≥ 20 分才可抽，每人扣 20 分 */
+/** 班級活動券：全班每位同學皆 ≥ 20 分才可抽，每人扣 20 分 */
 export async function classDraw(classId: string, seat: number): Promise<PrizeItem> {
   return runTransaction(db, async (tx) => {
     const cRef = classRef(classId);
     const info = (await tx.get(cRef)).data() as ClassInfo;
-    const snaps = await Promise.all(SEATS.map((x) => tx.get(studentRef(classId, x))));
+    const snaps = await Promise.all(info.seats.map((x) => tx.get(studentRef(classId, x))));
     const short = snaps.filter((sn) => !sn.exists() || (sn.data() as Student).currentPoints < CLASS_DRAW_COST);
     if (short.length > 0) throw new Error(`還有 ${short.length} 位同學未滿 ${CLASS_DRAW_COST} 分`);
     const prize = drawFromPool(info.classPool);
     const bonus = prize.kind === 'classPoints' ? prize.amount : 0;
-    SEATS.forEach((x) => tx.update(studentRef(classId, x), { currentPoints: increment(bonus - CLASS_DRAW_COST) }));
+    info.seats.forEach((x) => tx.update(studentRef(classId, x), { currentPoints: increment(bonus - CLASS_DRAW_COST) }));
     if (!bonus) {
       const ticket: ClassTicket = { uid: uid(), name: prize.name, rarity: prize.rarity, at: Date.now(), drawnBy: seat, redeemed: false };
       tx.update(cRef, { classPrizes: [...(info.classPrizes ?? []), ticket] });

@@ -1,7 +1,6 @@
 import type { Group, PrizeItem, Rarity } from './types';
 import evolution from './data/evolution-tree.json';
 
-export const SEATS = Array.from({ length: 22 }, (_, i) => i + 1);
 
 export const STAGES = evolution.stages.map((s) => s.name);
 export const STAGE_THRESHOLDS = evolution.stages.map((s) => s.minXp);
@@ -203,9 +202,11 @@ export const MIN_QUIZ_QUESTIONS = 5;
 export const QUIZ_REWARD = 2;
 export const CHECK_LABEL = { homework: '作業', correction: '訂正', exercise: '運動' } as const;
 
-export function defaultGroups(): Group[] {
-  return Array.from({ length: 11 }, (_, g) => ({
+/** 預設分組：依座號兩人一組 */
+export function defaultGroups(seats: number[]): Group[] {
+  const sorted = [...seats].sort((a, b) => a - b);
+  return Array.from({ length: Math.ceil(sorted.length / 2) }, (_, g) => ({
     name: `第 ${g + 1} 組`,
-    seats: [g * 2 + 1, g * 2 + 2],
+    seats: sorted.slice(g * 2, g * 2 + 2),
   }));
 }

@@ -17,7 +17,6 @@ import {
   DEFAULT_CLASS_POOL,
   DEFAULT_PERSONAL_POOL,
   DEFAULT_SUBJECTS,
-  SEATS,
   defaultGroups,
   roleOf,
   WEEKLY_SALARY,
@@ -69,11 +68,16 @@ export async function listMyClasses(ownerUid: string): Promise<MyClass[]> {
     .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
 }
 
-/** 建立班級：系統自動產生唯一的 classId，同名班級也互不影響；預設 PIN 0000 */
-export async function createClass(name: string, ownerUid: string): Promise<string> {
+/**
+ * 建立班級：依老師上傳的名冊（座號＋姓名）建立對應數量的魚卵。
+ * 系統自動產生唯一的 classId，同名班級也互不影響；PIN 留空的預設 0000。
+ */
+export async function createClass(name: string, ownerUid: string, rows: RosterRow[]): Promise<string> {
   if (!name.trim()) throw new Error('請輸入班級名稱');
+  if (!rows.length) throw new Error('請先上傳學生名冊 Excel');
   const classId = doc(collection(db, 'classes')).id;
-  const students = SEATS.map(newStudent);
+  const seats = rows.map((r) => r.seat).sort((a, b) => a - b);
+  const students = seats.map(newStudent);
   const info: ClassInfo = {
     name: name.trim(),
     ownerUid,
@@ -82,8 +86,9 @@ export async function createClass(name: string, ownerUid: string): Promise<strin
     lastSalaryWeek: '',
     personalPool: DEFAULT_PERSONAL_POOL,
     classPool: DEFAULT_CLASS_POOL,
+    seats,
     checkers: [],
-    groups: defaultGroups(),
+    groups: defaultGroups(seats),
     subjects: DEFAULT_SUBJECTS,
     classPrizes: [],
     corrections: [],
@@ -93,13 +98,14 @@ export async function createClass(name: string, ownerUid: string): Promise<strin
   };
   const batch = writeBatch(db);
   const roster: PrivateRoster = {
-    names: Object.fromEntries(SEATS.map((n) => [n, `${n} 號`])),
-    pins: Object.fromEntries(SEATS.map((n) => [n, '0000'])),
+    names: Object.fromEntries(rows.map((r) => [r.seat, r.name])),
+    pins: Object.fromEntries(rows.map((r) => [r.seat, r.pin ?? '0000'])),
   };
   batch.set(classRef(classId), info);
   batch.set(privateRosterRef(classId), roster);
   students.forEach((s) => batch.set(studentRef(classId, s.seat), s));
   await batch.commit();
+  for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
   return classId;
 }
 
@@ -132,15 +138,16 @@ export async function deleteClass(classId: string, onProgress: (msg: string) => 
 /** 跨日自動將全班當日健康血條歸零（裝備與法具加成由公式另計，不受影響） */
 export async function ensureDailyReset(classId: string): Promise<void> {
   const today = todayStr();
-  const won = await runTransaction(db, async (tx) => {
+  const seats = await runTransaction(db, async (tx) => {
     const snap = await tx.get(classRef(classId));
-    if (!snap.exists() || (snap.data() as ClassInfo).lastResetDate === today) return false;
+    const info = snap.data() as ClassInfo | undefined;
+    if (!info || info.lastResetDate === today) return null;
     tx.update(classRef(classId), { lastResetDate: today });
-    return true;
+    return info.seats;
   });
-  if (!won) return;
+  if (!seats?.length) return;
   const batch = writeBatch(db);
-  SEATS.forEach((seat) => batch.update(studentRef(classId, seat), { dailyHealth: 0 }));
+  seats.forEach((seat) => batch.update(studentRef(classId, seat), { dailyHealth: 0 }));
   await batch.commit();
 }
 
@@ -197,9 +204,9 @@ export async function resetToday(classId: string): Promise<void> {
   await deleteDoc(ref);
 }
 
-export async function zeroAllPoints(classId: string): Promise<void> {
+export async function zeroAllPoints(classId: string, seats: number[]): Promise<void> {
   const batch = writeBatch(db);
-  SEATS.forEach((seat) => batch.update(studentRef(classId, seat), { currentPoints: 0 }));
+  seats.forEach((seat) => batch.update(studentRef(classId, seat), { currentPoints: 0 }));
   await batch.commit();
 }
 
@@ -218,10 +225,19 @@ export function saveRoster(classId: string, names: Record<string, string>, pins:
   return setDoc(privateRosterRef(classId), { names, pins }, { merge: true });
 }
 
-/** 依 Excel 名冊一次寫入姓名、PIN、幹部 */
-export async function applyRoster(classId: string, rows: RosterRow[]): Promise<void> {
+/** 依 Excel 名冊一次寫入姓名、PIN、幹部；名冊裡新出現的座號會新增魚卵 */
+export async function applyRoster(classId: string, seats: number[], rows: RosterRow[]): Promise<void> {
+  const added = rows.map((r) => r.seat).filter((n) => !seats.includes(n));
+  if (added.length) {
+    const batch = writeBatch(db);
+    added.forEach((n) => batch.set(studentRef(classId, n), newStudent(n)));
+    batch.update(classRef(classId), { seats: [...seats, ...added].sort((a, b) => a - b) });
+    await batch.commit();
+  }
   const names = Object.fromEntries(rows.map((r) => [r.seat, r.name]));
-  const pins = Object.fromEntries(rows.filter((r) => r.pin).map((r) => [r.seat, r.pin as string]));
+  const pins = Object.fromEntries(
+    rows.filter((r) => r.pin || added.includes(r.seat)).map((r) => [r.seat, r.pin ?? '0000']),
+  );
   await saveRoster(classId, names, pins);
   for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
 }

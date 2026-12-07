@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Card } from '../components/ui';
 import PixelFish from '../components/PixelFish';
 import { createClass, ensureWorkspace, listMyClasses, type MyClass } from '../services/classService';
+import { downloadRosterTemplate, parseRoster, type RosterRow } from '../services/excelService';
 import { signInTeacher, signOutUser, useAuth } from '../hooks/useAuth';
 
 const lastKey = (uid: string) => `hub-last-class-${uid}`;
@@ -78,7 +79,24 @@ function Workspace({ uid, email }: { uid: string; email: string }) {
   const [current, setCurrent] = useState<string>('');
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState('');
+  const [rows, setRows] = useState<RosterRow[]>([]);
   const [msg, setMsg] = useState('');
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const readRoster = async (file: File | undefined) => {
+    if (!file) return;
+    if (fileRef.current) fileRef.current.value = '';
+    try {
+      const { rows: parsed, errors } = await parseRoster(file);
+      if (errors.length) throw new Error(errors.slice(0, 3).join('；'));
+      if (!parsed.length) throw new Error('檔案裡沒有學生，請對照範本填寫座號與姓名');
+      setRows(parsed.sort((a, b) => a.seat - b.seat));
+      setMsg(`已讀取 ${parsed.length} 位學生`);
+    } catch (e) {
+      setRows([]);
+      setMsg(e instanceof Error ? e.message : '讀取失敗');
+    }
+  };
 
   useEffect(() => {
     ensureWorkspace(uid, email)
@@ -101,12 +119,13 @@ function Workspace({ uid, email }: { uid: string; email: string }) {
   const create = async () => {
     setMsg('建立中…');
     try {
-      const id = await createClass(name, uid);
+      const id = await createClass(name, uid, rows);
       setClasses((list) => [...(list ?? []), { id, name: name.trim() }]);
       choose(id);
       setCreating(false);
       setName('');
-      setMsg('班級建立完成，已產生 1–22 號魚卵（預設 PIN 0000，請到後台修改）');
+      setRows([]);
+      setMsg(`班級建立完成，已產生 ${rows.length} 顆魚卵（名冊沒填 PIN 的預設 0000）`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : '建立失敗');
     }
@@ -142,10 +161,27 @@ function Workspace({ uid, email }: { uid: string; email: string }) {
           </button>
         </div>
         {creating && (
-          <div className="flex gap-2 pt-3 border-t border-line">
+          <div className="space-y-3 pt-3 border-t border-line">
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="班級名稱（例：115學年度 503班）"
-              className="flex-1 min-w-0 border border-line rounded-lg px-3 py-2 bg-paper" />
-            <Button onClick={create} disabled={!name.trim()}>建立</Button>
+              className="w-full border border-line rounded-lg px-3 py-2 bg-paper" />
+            <div className="grid grid-cols-2 gap-2">
+              <button className="bg-ivory border border-line rounded-lg py-2" onClick={() => downloadRosterTemplate().catch(() => setMsg('下載失敗'))}>
+                下載名冊範本
+              </button>
+              <button className="bg-[#6E7B63] text-ivory rounded-lg py-2" onClick={() => fileRef.current?.click()}>
+                上傳名冊 Excel
+              </button>
+              <input ref={fileRef} type="file" accept=".xlsx" className="hidden" onChange={(e) => readRoster(e.target.files?.[0])} />
+            </div>
+            <p className="text-xs text-ink/50">名冊欄位：座號、姓名（必填），PIN、幹部（可留空）。有幾位學生就會產生幾顆魚卵。</p>
+            {rows.length > 0 && (
+              <div className="flex flex-wrap gap-1 text-xs">
+                {rows.map((r) => <span key={r.seat} className="bg-paper border border-line rounded px-1.5 py-0.5">{r.seat} {r.name}</span>)}
+              </div>
+            )}
+            <Button className="w-full" onClick={create} disabled={!name.trim() || rows.length === 0}>
+              {rows.length ? `建立班級（${rows.length} 位學生）` : '先上傳名冊才能建立'}
+            </Button>
           </div>
         )}
         {msg && <p className="text-sm text-earth">{msg}</p>}
