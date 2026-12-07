@@ -27,7 +27,7 @@ export default function DailyTaskMode({ classId, students, check, run }: Props) 
     const key = `${field}-${s.seat}`;
     const next = !by(s.seat);
     setOptimistic((o) => ({ ...o, [key]: next ? '老師' : null }));
-    run(() => toggleCheck(classId, field, s.seat, next, '老師', 'teacher')).finally(() =>
+    run(() => toggleCheck(classId, field, s.seat, next, '老師')).finally(() =>
       setOptimistic((o) => {
         const c = { ...o };
         delete c[key];

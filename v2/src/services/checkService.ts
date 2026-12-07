@@ -1,27 +1,21 @@
-import { addDoc, deleteDoc, deleteField, doc, getDocs, query, runTransaction, setDoc, where, writeBatch } from 'firebase/firestore';
+import { addDoc, deleteDoc, deleteField, doc, getDocs, increment, query, runTransaction, where, writeBatch } from 'firebase/firestore';
 import { db } from '../firebase/config';
-import { CHECK_LABEL } from '../constants';
 import type { CheckField, ClassInfo, CorrectionItem, Question } from '../types';
 import { todayStr } from './fishEngine';
-import { checkRef, classRef, questionsCol, uid } from './refs';
-import { adjust } from './studentService';
+import { checkRef, classRef, questionsCol, studentRef, uid } from './refs';
 
 /**
  * 每日健康打勾（作業／訂正／運動）：打勾 = 積分 +1、當日健康 +1，取消則扣回。
- * by 為顯示用的打勾者（「老師」或「8號」）。
+ * by 為顯示用的打勾者（「老師」或「8號」），存在當天的打勾紀錄裡。
+ * 為了節省資料庫用量，打勾不另寫流水帳；打勾紀錄與學生分數用同一批寫入。
  * 訂正打勾時，同時把該生所有待訂正項目標記完成。
  */
-export async function toggleCheck(
-  classId: string,
-  field: CheckField,
-  seat: number,
-  on: boolean,
-  by: string,
-  operator: string,
-): Promise<void> {
-  await setDoc(checkRef(classId, todayStr()), { [field]: { [seat]: on ? by : deleteField() } }, { merge: true });
+export async function toggleCheck(classId: string, field: CheckField, seat: number, on: boolean, by: string): Promise<void> {
   const d = on ? 1 : -1;
-  await adjust(classId, seat, { points: d, health: d }, field, `${CHECK_LABEL[field]}${on ? '完成' : '取消'}`, operator);
+  const batch = writeBatch(db);
+  batch.set(checkRef(classId, todayStr()), { [field]: { [seat]: on ? by : deleteField() } }, { merge: true });
+  batch.update(studentRef(classId, seat), { currentPoints: increment(d), dailyHealth: increment(d) });
+  await batch.commit();
   if (field === 'correction' && on) await resolveCorrections(classId, seat);
 }
 

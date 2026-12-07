@@ -26,7 +26,7 @@ export default function CheckerDesk({ classId, seat }: { classId: string; seat: 
     const next = !isOn(s);
     const key = `${mode}-${s}`;
     setOptimistic((o) => ({ ...o, [key]: next }));
-    run(() => toggleCheck(classId, mode, s, next, me, operator)).finally(() =>
+    run(() => toggleCheck(classId, mode, s, next, me)).finally(() =>
       setOptimistic((o) => {
         const c = { ...o };
         delete c[key];
