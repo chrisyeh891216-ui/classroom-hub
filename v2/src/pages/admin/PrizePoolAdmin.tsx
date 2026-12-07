@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DEFAULT_CARD_MINUTES, DEFAULT_CLASS_POOL, DEFAULT_PERSONAL_POOL, RARITY_COLOR, RARITY_LABEL, RARITY_ORDER } from '../../constants';
+import { CARD_DURATIONS, cardMinutes, defaultCardMinutes, DEFAULT_CLASS_POOL, durationLabel, DEFAULT_PERSONAL_POOL, RARITY_COLOR, RARITY_LABEL, RARITY_ORDER } from '../../constants';
 import { Button, Card } from '../../components/ui';
 import { updateClass } from '../../services/classService';
 import { grantCard, redeemCard, redeemTicket } from '../../services/lotteryService';
@@ -19,6 +19,7 @@ function PoolEditor({ title, pool, kinds, onSave, onReset }: {
   const [kind, setKind] = useState<PrizeKind>(kinds[0]);
   const [amount, setAmount] = useState(1);
   const [classAmount, setClassAmount] = useState(1);
+  const [duration, setDuration] = useState(1440);
   return (
     <Card className="p-5 space-y-3">
       <div className="flex justify-between items-center">
@@ -31,7 +32,7 @@ function PoolEditor({ title, pool, kinds, onSave, onReset }: {
           <div className="flex flex-wrap gap-2 mt-1">
             {pool.filter((p) => p.rarity === r).map((p) => (
               <span key={p.id} className="bg-paper border border-line rounded-full pl-3 pr-1 py-0.5 text-sm flex items-center gap-1">
-                {p.name}<span className="text-ink/50 text-xs">({KIND_LABEL[p.kind]})</span>
+                {p.name}<span className="text-ink/50 text-xs">({KIND_LABEL[p.kind]}{p.kind === 'card' ? `・${durationLabel(cardMinutes(p))}` : ''})</span>
                 <button className="px-1.5 text-ink/60" onClick={() => onSave(pool.filter((x) => x.id !== p.id))}>×</button>
               </span>
             ))}
@@ -47,11 +48,16 @@ function PoolEditor({ title, pool, kinds, onSave, onReset }: {
           {kinds.map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
         </select>
         <input type="number" value={amount} onChange={(e) => setAmount(Number(e.target.value) || 1)} title="數量／分數" className="w-16 border border-line rounded-lg px-2 bg-paper" />
+        {kind === 'card' && (
+          <select value={duration} onChange={(e) => setDuration(Number(e.target.value))} title="核銷後有效時間" className="border border-line rounded-lg px-2 bg-paper">
+            {CARD_DURATIONS.map((d) => <option key={d.minutes} value={d.minutes}>{d.label}</option>)}
+          </select>
+        )}
         {kind === 'combo' && (
           <input type="number" value={classAmount} onChange={(e) => setClassAmount(Number(e.target.value) || 1)} title="全班每人" className="w-16 border border-line rounded-lg px-2 bg-paper" />
         )}
         <Button disabled={!name.trim()} onClick={() => {
-          onSave([...pool, { id: uid(), name: name.trim(), rarity, kind, amount, ...(kind === 'combo' ? { classAmount } : {}) }]);
+          onSave([...pool, { id: uid(), name: name.trim(), rarity, kind, amount, ...(kind === 'combo' ? { classAmount } : {}), ...(kind === 'card' ? { duration } : {}) }]);
           setName('');
         }}>新增</Button>
       </div>
@@ -66,6 +72,8 @@ function GrantCard({ classId, info, students, run }: AdminProps) {
   const [custom, setCustom] = useState('');
   const picked = cards.find((c) => c.id === prizeId);
   const name = custom.trim() || picked?.name || '';
+  const [duration, setDuration] = useState<number | null>(null);
+  const minutes = duration ?? (picked && !custom.trim() ? cardMinutes(picked) : defaultCardMinutes(name));
   return (
     <div className="flex flex-wrap gap-2 pt-3 border-t border-line">
       <select value={seat} onChange={(e) => setSeat(Number(e.target.value))} className="border border-line rounded-lg px-2 bg-paper">
@@ -75,7 +83,10 @@ function GrantCard({ classId, info, students, run }: AdminProps) {
         {cards.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
       </select>
       <input value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="或自訂獎勵文字" className="border border-line rounded-lg px-2 py-1 bg-paper flex-1 min-w-[140px]" />
-      <Button disabled={!name} onClick={() => run(() => grantCard(classId, seat, name, picked && !custom.trim() ? picked.rarity : 'rare'), `已發放給 ${seat} 號`)}>
+      <select value={minutes} onChange={(e) => setDuration(Number(e.target.value))} title="核銷後有效時間" className="border border-line rounded-lg px-2 bg-paper">
+        {CARD_DURATIONS.map((d) => <option key={d.minutes} value={d.minutes}>{d.label}</option>)}
+      </select>
+      <Button disabled={!name} onClick={() => run(() => grantCard(classId, seat, name, picked && !custom.trim() ? picked.rarity : 'rare', minutes), `已發放給 ${seat} 號`)}>
         手動發放
       </Button>
     </div>
@@ -105,7 +116,7 @@ export default function PrizePoolAdmin(props: AdminProps) {
           {cards.map(({ seat, name, card }) => (
             <div key={card.uid} className="flex items-center justify-between bg-paper border border-line rounded-lg px-3 py-2">
               <span><b>{seat}</b> {name}・{card.name}</span>
-              <Button className="text-sm" onClick={() => run(() => redeemCard(classId, seat, card.uid, 'teacher', DEFAULT_CARD_MINUTES), '已核銷')}>核銷</Button>
+              <Button className="text-sm" onClick={() => run(() => redeemCard(classId, seat, card.uid, 'teacher'), '已核銷')}>核銷</Button>
             </div>
           ))}
         </div>

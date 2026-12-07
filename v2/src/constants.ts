@@ -93,8 +93,26 @@ export const PERSONAL_DRAW_COST = 10;
 export const CLASS_DRAW_COST = 20;
 export const BACKPACK_SIZE = 25;
 export const WEEKLY_SALARY = 3;
-/** 實體卡核銷後在大白板倒數的預設分鐘數 */
-export const DEFAULT_CARD_MINUTES = 10;
+/** 實體卡可選的有效時間（分鐘） */
+export const CARD_DURATIONS: { minutes: number; label: string }[] = [
+  { minutes: 60, label: '1 小時' },
+  { minutes: 1440, label: '1 天' },
+  { minutes: 4320, label: '3 天' },
+  { minutes: 10080, label: '1 週' },
+];
+
+/** 依卡名推估有效時間：含「週」＝1 週，其餘＝1 天 */
+export function defaultCardMinutes(name: string): number {
+  return /週/.test(name) ? 10080 : 1440;
+}
+
+export function cardMinutes(item: { name: string; duration?: number }): number {
+  return item.duration ?? defaultCardMinutes(item.name);
+}
+
+export function durationLabel(minutes: number): string {
+  return CARD_DURATIONS.find((d) => d.minutes === minutes)?.label ?? (minutes >= 1440 ? `${Math.round(minutes / 1440)} 天` : `${minutes} 分鐘`);
+}
 
 /** 個人星獎池（每次 10 分）：你的清單 38 項＋稀有點心 3 項＋規格要求的傳奇虛寶 2 項 */
 export const DEFAULT_PERSONAL_POOL: PrizeItem[] = [
@@ -110,35 +128,35 @@ export const DEFAULT_PERSONAL_POOL: PrizeItem[] = [
   { id: 'p7', name: '個人 +7', rarity: 'superRare', kind: 'points', amount: 7 },
   { id: 'p8', name: '個人 +8', rarity: 'superRare', kind: 'points', amount: 8 },
   { id: 'p9', name: '個人 +9', rarity: 'superRare', kind: 'points', amount: 9 },
-  { id: 'p10', name: '進階選擇座位一次', rarity: 'superRare', kind: 'card', amount: 1 },
-  { id: 'p11', name: '優先選擇工作地點一次', rarity: 'superRare', kind: 'card', amount: 1 },
-  { id: 'p12', name: '午餐點歌一次', rarity: 'superRare', kind: 'card', amount: 1 },
-  { id: 'p13', name: '老師忙跑腿一次', rarity: 'superRare', kind: 'card', amount: 1 },
-  { id: 'p14', name: '優先排隊／領取物品一次', rarity: 'superRare', kind: 'card', amount: 1 },
+  { id: 'p10', name: '進階選擇座位一次', rarity: 'superRare', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p11', name: '優先選擇工作地點一次', rarity: 'superRare', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p12', name: '午餐點歌一次', rarity: 'superRare', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p13', name: '老師忙跑腿一次', rarity: 'superRare', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p14', name: '優先排隊／領取物品一次', rarity: 'superRare', kind: 'card', amount: 1, duration: 1440 },
   { id: 'p15', name: '個人 +10', rarity: 'epic', kind: 'points', amount: 10 },
   { id: 'p16', name: '個人 +11', rarity: 'epic', kind: 'points', amount: 11 },
   { id: 'p17', name: '個人 +12', rarity: 'epic', kind: 'points', amount: 12 },
   { id: 'p18', name: '個人 +13', rarity: 'epic', kind: 'points', amount: 13 },
-  { id: 'p19', name: '自由選擇一天', rarity: 'epic', kind: 'card', amount: 1 },
-  { id: 'p20', name: '影片提名權一次', rarity: 'epic', kind: 'card', amount: 1 },
-  { id: 'p21', name: '老師挑戰一次', rarity: 'epic', kind: 'card', amount: 1 },
-  { id: 'p22', name: '老師使用特殊語言上課 3 分鐘', rarity: 'epic', kind: 'card', amount: 1 },
-  { id: 'p23', name: '老師代做一次簡單的非學習性班級工作', rarity: 'epic', kind: 'card', amount: 1 },
+  { id: 'p19', name: '自由選擇一天', rarity: 'epic', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p20', name: '影片提名權一次', rarity: 'epic', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p21', name: '老師挑戰一次', rarity: 'epic', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p22', name: '老師使用特殊語言上課 3 分鐘', rarity: 'epic', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p23', name: '老師代做一次簡單的非學習性班級工作', rarity: 'epic', kind: 'card', amount: 1, duration: 1440 },
   { id: 'p24', name: '個人 +14', rarity: 'mythic', kind: 'points', amount: 14 },
   { id: 'p25', name: '個人 +15', rarity: 'mythic', kind: 'points', amount: 15 },
   { id: 'p26', name: '個人 +16', rarity: 'mythic', kind: 'points', amount: 16 },
   { id: 'p27', name: '個人 +17', rarity: 'mythic', kind: 'points', amount: 17 },
-  { id: 'p28', name: '老師幫忙抄聯絡簿一次', rarity: 'mythic', kind: 'card', amount: 1 },
-  { id: 'p29', name: '自由選擇座位一週', rarity: 'mythic', kind: 'card', amount: 1 },
-  { id: 'p30', name: '跟老師進行一次小遊戲 PK', rarity: 'mythic', kind: 'card', amount: 1 },
-  { id: 'p31', name: '老師服務券一次', rarity: 'mythic', kind: 'card', amount: 1 },
+  { id: 'p28', name: '老師幫忙抄聯絡簿一次', rarity: 'mythic', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p29', name: '自由選擇座位一週', rarity: 'mythic', kind: 'card', amount: 1, duration: 10080 },
+  { id: 'p30', name: '跟老師進行一次小遊戲 PK', rarity: 'mythic', kind: 'card', amount: 1, duration: 1440 },
+  { id: 'p31', name: '老師服務券一次', rarity: 'mythic', kind: 'card', amount: 1, duration: 1440 },
   { id: 'p32', name: '個人 +18', rarity: 'legendary', kind: 'points', amount: 18 },
   { id: 'p33', name: '個人 +19', rarity: 'legendary', kind: 'points', amount: 19 },
   { id: 'p34', name: '個人 +20', rarity: 'legendary', kind: 'points', amount: 20 },
   { id: 'p35', name: '個人 +18＋全班每人 +1', rarity: 'legendary', kind: 'combo', amount: 18, classAmount: 1 },
   { id: 'p36', name: '個人 +19＋全班每人 +2', rarity: 'legendary', kind: 'combo', amount: 19, classAmount: 2 },
   { id: 'p37', name: '個人 +20＋全班每人 +3', rarity: 'legendary', kind: 'combo', amount: 20, classAmount: 3 },
-  { id: 'p38', name: '老師懇求券一次', rarity: 'legendary', kind: 'card', amount: 1 },
+  { id: 'p38', name: '老師懇求券一次', rarity: 'legendary', kind: 'card', amount: 1, duration: 1440 },
   { id: 'p39', name: '勇者盔甲', rarity: 'legendary', kind: 'armor', amount: 1 },
   { id: 'p40', name: '聖光寶劍', rarity: 'legendary', kind: 'sword', amount: 1 },
 ];

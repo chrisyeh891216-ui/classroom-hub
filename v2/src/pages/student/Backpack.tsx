@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BACKPACK_SIZE, RARITY_COLOR, RARITY_LABEL, roleOf } from '../../constants';
+import { BACKPACK_SIZE, cardMinutes, durationLabel, RARITY_COLOR, RARITY_LABEL, roleOf } from '../../constants';
 import { Button, Modal, Toast } from '../../components/ui';
 import Sprite from '../../components/Sprite';
 import { useToast } from '../../hooks/useToast';
@@ -51,7 +51,7 @@ export default function Backpack({ classId, s }: { classId: string; s: Student }
               <div className="text-sm" style={{ color: RARITY_COLOR[sel.rarity] }}>【{RARITY_LABEL[sel.rarity]}】</div>
             </div>
             {sel.kind === 'card' ? (
-              <p className="text-sm">實體特權使用卡。要使用時請找檢核員或老師核銷，核銷後會在大白板上倒數。</p>
+              <p className="text-sm">實體特權使用卡，有效時間 {durationLabel(cardMinutes(sel))}。要使用時請找檢核員或老師核銷，核銷後大白板會標上你的座號並開始倒數。</p>
             ) : (
               <>
                 <p className="text-sm">

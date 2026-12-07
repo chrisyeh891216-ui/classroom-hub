@@ -1,6 +1,6 @@
 import { doc, increment, runTransaction } from 'firebase/firestore';
 import { db } from '../firebase/config';
-import { CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_ORDER, RARITY_RATE, SEATS } from '../constants';
+import { cardMinutes, CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_ORDER, RARITY_RATE, SEATS } from '../constants';
 import type { ActiveCard, BackpackItem, ClassInfo, ClassTicket, PrizeItem, Rarity, Student } from '../types';
 import { classRef, studentRef, txCol, uid } from './refs';
 
@@ -49,6 +49,7 @@ export async function personalDraw(classId: string, seat: number): Promise<Prize
         kind: prize.kind as BackpackItem['kind'],
         rarity: prize.rarity,
         at: Date.now(),
+        ...(prize.kind === 'card' ? { duration: cardMinutes(prize) } : {}),
       };
       const bp = [...s.backpack];
       bp[emptyIdx] = item;
@@ -103,8 +104,8 @@ export async function classDraw(classId: string, seat: number): Promise<PrizeIte
   });
 }
 
-/** 核銷學生背包中的實體使用卡；檢核員不得核銷自己的卡。核銷後在大白板狀態列倒數 minutes 分鐘 */
-export async function redeemCard(classId: string, ownerSeat: number, cardUid: string, operator: string, minutes: number): Promise<void> {
+/** 核銷學生背包中的實體使用卡；檢核員不得核銷自己的卡。核銷後依卡片的有效時間在大白板倒數 */
+export async function redeemCard(classId: string, ownerSeat: number, cardUid: string, operator: string): Promise<void> {
   if (operator === `checker-${ownerSeat}`) throw new Error('檢核員不可核銷自己的卡片');
   await runTransaction(db, async (tx) => {
     const cRef = classRef(classId);
@@ -119,7 +120,7 @@ export async function redeemCard(classId: string, ownerSeat: number, cardUid: st
     bp[idx] = null;
     tx.update(sRef, { backpack: bp });
     const now = Date.now();
-    const active: ActiveCard = { uid: card.uid, seat: ownerSeat, name: card.name, endsAt: now + minutes * 60000 };
+    const active: ActiveCard = { uid: card.uid, seat: ownerSeat, name: card.name, endsAt: now + cardMinutes(card) * 60000 };
     tx.update(cRef, { activeCards: [...(info.activeCards ?? []).filter((a) => a.endsAt > now), active] });
     tx.set(doc(txCol(classId)), {
       at: Date.now(),
@@ -154,14 +155,14 @@ export async function redeemTicket(classId: string, ticketUid: string): Promise<
 }
 
 /** 教師手動發放使用卡到學生背包 */
-export async function grantCard(classId: string, seat: number, name: string, rarity: BackpackItem['rarity']): Promise<void> {
+export async function grantCard(classId: string, seat: number, name: string, rarity: BackpackItem['rarity'], duration: number): Promise<void> {
   await runTransaction(db, async (tx) => {
     const sRef = studentRef(classId, seat);
     const s = (await tx.get(sRef)).data() as Student;
     const idx = s.backpack.findIndex((b) => b === null);
     if (idx < 0) throw new Error('背包已滿');
     const bp = [...s.backpack];
-    bp[idx] = { uid: uid(), name, kind: 'card', rarity, at: Date.now() };
+    bp[idx] = { uid: uid(), name, kind: 'card', rarity, at: Date.now(), duration };
     tx.update(sRef, { backpack: bp });
     tx.set(doc(txCol(classId)), {
       at: Date.now(), seat, type: 'grant', note: `老師發放【${name}】`, points: 0, snacks: 0, health: 0, operator: 'teacher',

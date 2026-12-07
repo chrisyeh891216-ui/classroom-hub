@@ -10,6 +10,8 @@ export interface PrizeItem {
   amount: number;
   /** combo：個人 amount 之外，全班每人同步 classAmount */
   classAmount?: number;
+  /** card：核銷後在大白板倒數的分鐘數 */
+  duration?: number;
 }
 
 export interface BackpackItem {
@@ -19,6 +21,8 @@ export interface BackpackItem {
   kind: 'armor' | 'sword' | 'card' | 'tool';
   rarity: Rarity;
   at: number;
+  /** card：核銷後在大白板倒數的分鐘數 */
+  duration?: number;
 }
 
 export type BackpackSlot = BackpackItem | null;
