@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DEFAULT_CLASS_POOL, DEFAULT_PERSONAL_POOL, RARITY_COLOR, RARITY_LABEL, RARITY_ORDER } from '../../constants';
+import { DEFAULT_CARD_MINUTES, DEFAULT_CLASS_POOL, DEFAULT_PERSONAL_POOL, RARITY_COLOR, RARITY_LABEL, RARITY_ORDER } from '../../constants';
 import { Button, Card } from '../../components/ui';
 import { updateClass } from '../../services/classService';
 import { grantCard, redeemCard, redeemTicket } from '../../services/lotteryService';
@@ -105,7 +105,7 @@ export default function PrizePoolAdmin(props: AdminProps) {
           {cards.map(({ seat, name, card }) => (
             <div key={card.uid} className="flex items-center justify-between bg-paper border border-line rounded-lg px-3 py-2">
               <span><b>{seat}</b> {name}・{card.name}</span>
-              <Button className="text-sm" onClick={() => run(() => redeemCard(classId, seat, card.uid, 'teacher'), '已核銷')}>核銷</Button>
+              <Button className="text-sm" onClick={() => run(() => redeemCard(classId, seat, card.uid, 'teacher', DEFAULT_CARD_MINUTES), '已核銷')}>核銷</Button>
             </div>
           ))}
         </div>

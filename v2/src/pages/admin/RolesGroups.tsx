@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ROLES, SEATS, defaultGroups } from '../../constants';
 import { Button, Card } from '../../components/ui';
 import { updateClass } from '../../services/classService';
-import { adjustAll, adjustMany, updateStudent } from '../../services/studentService';
+import { adjustAll, adjustMany, setRole } from '../../services/studentService';
 import type { Group } from '../../types';
 import type { AdminProps } from './adminTypes';
 
@@ -41,7 +41,7 @@ export default function RolesGroups({ classId, info, students, run }: AdminProps
                 <td className="py-1 font-bold">{s.seat}</td>
                 <td>{s.name}</td>
                 <td>
-                  <select value={s.roleId} onChange={(e) => run(() => updateStudent(classId, s.seat, { roleId: e.target.value }))}
+                  <select value={s.roleId} onChange={(e) => run(() => setRole(classId, s.seat, e.target.value))}
                     className="border border-line rounded px-1 py-0.5 bg-paper">
                     {ROLES.map((r) => <option key={r.id} value={r.id}>{r.name}{r.bonus ? `（${r.tool} +${r.bonus}）` : ''}</option>)}
                   </select>

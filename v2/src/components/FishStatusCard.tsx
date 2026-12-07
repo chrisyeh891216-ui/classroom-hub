@@ -1,5 +1,5 @@
 import { adultName, roleOf, STAGES } from '../constants';
-import { equipBonus, escapeRate, growthProgress, totalHealth } from '../services/fishEngine';
+import { equipBonus, shownTool, escapeRate, growthProgress, totalHealth } from '../services/fishEngine';
 import type { Student } from '../types';
 import PixelFish from './PixelFish';
 import { Bar, Stat } from './ui';
@@ -13,7 +13,7 @@ export default function FishStatusCard({ s }: { s: Student }) {
       <div className="flex items-center gap-4">
         <div className="bg-water/50 rounded-xl p-3 flex items-center justify-center min-w-[110px] min-h-[80px]">
           <PixelFish species={s.fishSpecies} color={s.fishColor} stage={s.fishStage}
-            armor={s.equippedArmor} sword={s.equippedSword} roleId={s.roleId} />
+            armor={s.equippedArmor} sword={s.equippedSword} roleId={shownTool(s)} />
         </div>
         <div>
           <div className="text-lg font-bold">{s.seat} 號 {s.name}</div>

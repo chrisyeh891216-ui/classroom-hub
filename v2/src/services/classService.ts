@@ -22,7 +22,7 @@ import type { ClassInfo, DailyCheck, LiveEvent, Student } from '../types';
 import type { RosterRow } from './excelService';
 import { escapeRate, feedOrder, todayStr, weekStr } from './fishEngine';
 import { checkRef, classRef, studentRef, studentsCol, txCol, uid } from './refs';
-import { adjustMany } from './studentService';
+import { adjustMany, setRole } from './studentService';
 
 export function newStudent(seat: number): Student {
   return {
@@ -40,6 +40,7 @@ export function newStudent(seat: number): Student {
     roleId: '',
     equippedArmor: false,
     equippedSword: false,
+    equippedTool: false,
     backpack: Array(25).fill(null),
     quizCount: 0,
     honorPoints: 0,
@@ -67,6 +68,7 @@ export async function createClass(classId: string, name: string, ownerUid: strin
     roster: students.map((s) => ({ seat: s.seat, name: s.name })),
     classPrizes: [],
     corrections: [],
+    activeCards: [],
     grade: 5,
     liveEvent: null,
   };
@@ -175,9 +177,9 @@ export async function applyRoster(classId: string, rows: RosterRow[]): Promise<v
   rows.forEach((r) => {
     const patch: Partial<Student> = { name: r.name };
     if (r.pin) patch.pin = r.pin;
-    if (r.roleId) patch.roleId = r.roleId;
     batch.update(studentRef(classId, r.seat), patch);
   });
   await batch.commit();
+  for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
   await syncRoster(classId);
 }

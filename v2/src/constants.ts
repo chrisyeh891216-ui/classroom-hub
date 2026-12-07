@@ -93,6 +93,8 @@ export const PERSONAL_DRAW_COST = 10;
 export const CLASS_DRAW_COST = 20;
 export const BACKPACK_SIZE = 25;
 export const WEEKLY_SALARY = 3;
+/** 實體卡核銷後在大白板倒數的預設分鐘數 */
+export const DEFAULT_CARD_MINUTES = 10;
 
 /** 個人星獎池（每次 10 分）：你的清單 38 項＋稀有點心 3 項＋規格要求的傳奇虛寶 2 項 */
 export const DEFAULT_PERSONAL_POOL: PrizeItem[] = [

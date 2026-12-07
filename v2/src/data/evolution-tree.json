@@ -13,7 +13,7 @@
   {
    "id": "fry",
    "name": "幼苗",
-   "minXp": 100,
+   "minXp": 10,
    "sprite": "fish/fry.png",
    "size": [
     16,
@@ -23,7 +23,7 @@
   {
    "id": "small",
    "name": "小魚",
-   "minXp": 200,
+   "minXp": 20,
    "sprite": "fish/small.png",
    "size": [
     22,
@@ -33,7 +33,7 @@
   {
    "id": "medium",
    "name": "中魚",
-   "minXp": 300,
+   "minXp": 30,
    "sprite": "fish/medium.png",
    "size": [
     27,
@@ -43,7 +43,7 @@
   {
    "id": "adult",
    "name": "大魚",
-   "minXp": 500,
+   "minXp": 50,
    "sprite": "",
    "size": [
     32,
@@ -96,8 +96,8 @@
  "selection": {
   "baseSpeciesWeight": 10,
   "weightPerFavoringAction": 1,
-  "countsStartAtXp": 300,
-  "countsStopBeforeXp": 500
+  "countsStartAtXp": 30,
+  "countsStopBeforeXp": 50
  },
  "adults": [
   {

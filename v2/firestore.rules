@@ -21,9 +21,9 @@ service cloud.firestore {
     match /classes/{classId} {
       allow read: if signedIn();
       allow create: if isGoogle() && request.resource.data.ownerUid == request.auth.uid;
-      // 教師可改全部；學生／白板只能動到抽獎、捕魚、跨日重設、訂正名單
+      // 教師可改全部；學生／白板只能動到抽獎、捕魚、跨日重設、訂正名單、使用中的卡片
       allow update: if isOwner(classId)
-        || (signedIn() && onlyKeys(['classPrizes', 'liveEvent', 'lastResetDate', 'corrections'])
+        || (signedIn() && onlyKeys(['classPrizes', 'liveEvent', 'lastResetDate', 'corrections', 'activeCards'])
             && request.resource.data.ownerUid == resource.data.ownerUid);
       allow delete: if isOwner(classId);
 
@@ -34,7 +34,7 @@ service cloud.firestore {
         allow delete: if isOwner(classId);
         allow update: if isOwner(classId)
           || (signedIn() && onlyKeys(['currentPoints', 'snacks', 'growth', 'dailyHealth', 'fishStage',
-              'fishSpecies', 'fishColor', 'careCounts', 'equippedArmor', 'equippedSword',
+              'fishSpecies', 'fishColor', 'careCounts', 'equippedArmor', 'equippedSword', 'equippedTool',
               'backpack', 'quizCount', 'honorPoints']));
       }
 

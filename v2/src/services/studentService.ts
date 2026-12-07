@@ -1,7 +1,7 @@
 import { doc, increment, runTransaction, updateDoc, writeBatch } from 'firebase/firestore';
 import { db } from '../firebase/config';
-import { ADULT_STAGE, SEATS } from '../constants';
-import type { Student } from '../types';
+import { ADULT_STAGE, BACKPACK_SIZE, roleOf, SEATS } from '../constants';
+import type { BackpackSlot, Student } from '../types';
 import { applyCare, canEvolve, revealAdult } from './fishEngine';
 import { studentRef, txCol } from './refs';
 
@@ -93,7 +93,7 @@ export async function evolve(classId: string, seat: number): Promise<Student> {
   });
 }
 
-export function setEquip(classId: string, seat: number, field: 'equippedArmor' | 'equippedSword', on: boolean) {
+export function setEquip(classId: string, seat: number, field: 'equippedArmor' | 'equippedSword' | 'equippedTool', on: boolean) {
   return updateDoc(studentRef(classId, seat), { [field]: on });
 }
 
@@ -103,4 +103,22 @@ export function updateStudent(classId: string, seat: number, patch: Partial<Stud
 
 export function bumpQuizCount(classId: string, seat: number) {
   return updateDoc(studentRef(classId, seat), { quizCount: increment(1) });
+}
+
+/** 指派幹部：移除舊的幹部法具、把新職務的法具放進背包（由學生自己決定要不要裝備） */
+export async function setRole(classId: string, seat: number, roleId: string): Promise<void> {
+  const ref = studentRef(classId, seat);
+  await runTransaction(db, async (tx) => {
+    const s = (await tx.get(ref)).data() as Student;
+    const bp: BackpackSlot[] = Array.from({ length: BACKPACK_SIZE }, (_, i) => s.backpack[i] ?? null).map((b) =>
+      b?.kind === 'tool' ? null : b,
+    );
+    const role = roleOf(roleId);
+    if (role.bonus > 0) {
+      const idx = bp.findIndex((b) => b === null);
+      if (idx < 0) throw new Error(`${seat} 號背包已滿，放不下幹部法具`);
+      bp[idx] = { uid: `tool-${role.id}-${Date.now()}`, name: `${role.name}・${role.tool}`, kind: 'tool', rarity: 'epic', at: Date.now() };
+    }
+    tx.update(ref, { roleId, backpack: bp, equippedTool: false });
+  });
 }

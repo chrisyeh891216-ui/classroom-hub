@@ -1,20 +1,33 @@
 import { useState } from 'react';
-import { BACKPACK_SIZE, RARITY_COLOR, RARITY_LABEL } from '../../constants';
+import { BACKPACK_SIZE, RARITY_COLOR, RARITY_LABEL, roleOf } from '../../constants';
 import { Button, Modal, Toast } from '../../components/ui';
 import Sprite from '../../components/Sprite';
 import { useToast } from '../../hooks/useToast';
 import { setEquip } from '../../services/studentService';
 import type { BackpackItem, Student } from '../../types';
 
-const ICON: Record<BackpackItem['kind'], string> = { armor: 'gear/armor.png', sword: 'gear/sword.png', card: 'items/card.png' };
+type Equipable = Exclude<BackpackItem['kind'], 'card'>;
 
+const FIELD: Record<Equipable, 'equippedArmor' | 'equippedSword' | 'equippedTool'> = {
+  armor: 'equippedArmor',
+  sword: 'equippedSword',
+  tool: 'equippedTool',
+};
+
+function icon(it: BackpackItem, s: Student): string {
+  if (it.kind === 'tool') return roleOf(s.roleId).sprite || 'tools/leader.png';
+  return { armor: 'gear/armor.png', sword: 'gear/sword.png', card: 'items/card.png' }[it.kind];
+}
+
+function isOn(it: BackpackItem, s: Student): boolean {
+  return it.kind !== 'card' && s[FIELD[it.kind]];
+}
+
+/** 5×5 背包：盔甲、寶劍、幹部法具可穿戴（穿上後會出現在大白板的魚身上）；使用卡由檢核員或老師核銷 */
 export default function Backpack({ classId, s }: { classId: string; s: Student }) {
   const { msg, run } = useToast();
   const [sel, setSel] = useState<BackpackItem | null>(null);
   const slots = Array.from({ length: BACKPACK_SIZE }, (_, i) => s.backpack[i] ?? null);
-
-  const field = sel?.kind === 'armor' ? 'equippedArmor' : 'equippedSword';
-  const equipped = sel?.kind === 'armor' ? s.equippedArmor : s.equippedSword;
 
   return (
     <div>
@@ -22,12 +35,10 @@ export default function Backpack({ classId, s }: { classId: string; s: Student }
       <div className="grid grid-cols-5 gap-2 max-w-sm mx-auto">
         {slots.map((it, i) => (
           <button key={i} disabled={!it} onClick={() => it && setSel(it)}
-            className="aspect-square rounded-lg border-2 bg-paper flex flex-col items-center justify-center text-2xl relative"
+            className="aspect-square rounded-lg border-2 bg-paper flex flex-col items-center justify-center relative"
             style={{ borderColor: it ? RARITY_COLOR[it.rarity] : '#E5DFD3' }}>
-            {it && <Sprite src={ICON[it.kind]} scale={3} alt={it.name} />}
-            {it && ((it.kind === 'armor' && s.equippedArmor) || (it.kind === 'sword' && s.equippedSword)) && (
-              <span className="absolute top-0.5 right-1 text-[10px] text-earth font-bold">裝備</span>
-            )}
+            {it && <Sprite src={icon(it, s)} scale={3} alt={it.name} />}
+            {it && isOn(it, s) && <span className="absolute top-0.5 right-1 text-[10px] text-earth font-bold">裝備中</span>}
           </button>
         ))}
       </div>
@@ -36,16 +47,19 @@ export default function Backpack({ classId, s }: { classId: string; s: Student }
         {sel && (
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <Sprite src={ICON[sel.kind]} scale={4} alt={sel.name} />
+              <Sprite src={icon(sel, s)} scale={4} alt={sel.name} />
               <div className="text-sm" style={{ color: RARITY_COLOR[sel.rarity] }}>【{RARITY_LABEL[sel.rarity]}】</div>
             </div>
             {sel.kind === 'card' ? (
-              <p className="text-sm">實體特權使用卡。要使用時請找老師或檢核員（不能是自己）核銷。</p>
+              <p className="text-sm">實體特權使用卡。要使用時請找檢核員或老師核銷，核銷後會在大白板上倒數。</p>
             ) : (
               <>
-                <p className="text-sm">裝備後總健康值 +1，搶食權重與掙脫率同步提升。</p>
-                <Button onClick={() => run(() => setEquip(classId, s.seat, field, !equipped), equipped ? '已卸下' : '已穿戴').then(() => setSel(null))}>
-                  {equipped ? '卸下' : '穿戴'}
+                <p className="text-sm">
+                  {sel.kind === 'tool' ? `幹部法具：裝備後總健康值 +${roleOf(s.roleId).bonus}` : '裝備後總健康值 +1'}，
+                  搶食和掙脫率一起提升，大白板上的魚也會帶著它。
+                </p>
+                <Button onClick={() => run(() => setEquip(classId, s.seat, FIELD[sel.kind as Equipable], !isOn(sel, s)), isOn(sel, s) ? '已卸下' : '已裝備').then(() => setSel(null))}>
+                  {isOn(sel, s) ? '卸下' : '裝備'}
                 </Button>
               </>
             )}

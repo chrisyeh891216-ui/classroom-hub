@@ -1,7 +1,7 @@
 import { doc, increment, runTransaction } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_ORDER, RARITY_RATE, SEATS } from '../constants';
-import type { BackpackItem, ClassInfo, ClassTicket, PrizeItem, Rarity, Student } from '../types';
+import type { ActiveCard, BackpackItem, ClassInfo, ClassTicket, PrizeItem, Rarity, Student } from '../types';
 import { classRef, studentRef, txCol, uid } from './refs';
 
 export function rollRarity(rand: () => number = Math.random): Rarity {
@@ -103,10 +103,12 @@ export async function classDraw(classId: string, seat: number): Promise<PrizeIte
   });
 }
 
-/** 核銷學生背包中的實體使用卡；檢核員不得核銷自己的卡 */
-export async function redeemCard(classId: string, ownerSeat: number, cardUid: string, operator: string): Promise<void> {
+/** 核銷學生背包中的實體使用卡；檢核員不得核銷自己的卡。核銷後在大白板狀態列倒數 minutes 分鐘 */
+export async function redeemCard(classId: string, ownerSeat: number, cardUid: string, operator: string, minutes: number): Promise<void> {
   if (operator === `checker-${ownerSeat}`) throw new Error('檢核員不可核銷自己的卡片');
   await runTransaction(db, async (tx) => {
+    const cRef = classRef(classId);
+    const info = (await tx.get(cRef)).data() as ClassInfo;
     const sRef = studentRef(classId, ownerSeat);
     const s = (await tx.get(sRef)).data() as Student;
     const idx = s.backpack.findIndex((b) => b?.uid === cardUid);
@@ -116,6 +118,9 @@ export async function redeemCard(classId: string, ownerSeat: number, cardUid: st
     const bp = [...s.backpack];
     bp[idx] = null;
     tx.update(sRef, { backpack: bp });
+    const now = Date.now();
+    const active: ActiveCard = { uid: card.uid, seat: ownerSeat, name: card.name, endsAt: now + minutes * 60000 };
+    tx.update(cRef, { activeCards: [...(info.activeCards ?? []).filter((a) => a.endsAt > now), active] });
     tx.set(doc(txCol(classId)), {
       at: Date.now(),
       seat: ownerSeat,
@@ -161,5 +166,17 @@ export async function grantCard(classId: string, seat: number, name: string, rar
     tx.set(doc(txCol(classId)), {
       at: Date.now(), seat, type: 'grant', note: `老師發放【${name}】`, points: 0, snacks: 0, health: 0, operator: 'teacher',
     });
+  });
+}
+
+/** 調整使用中卡片的剩餘時間（大白板長按 ＋／－），時間到或扣到 0 就移除 */
+export async function adjustActiveCard(classId: string, uid: string, deltaMs: number): Promise<void> {
+  await runTransaction(db, async (tx) => {
+    const info = (await tx.get(classRef(classId))).data() as ClassInfo;
+    const now = Date.now();
+    const list = (info.activeCards ?? [])
+      .map((a) => (a.uid === uid ? { ...a, endsAt: Math.max(now, a.endsAt) + deltaMs } : a))
+      .filter((a) => a.endsAt > now);
+    tx.update(classRef(classId), { activeCards: list });
   });
 }

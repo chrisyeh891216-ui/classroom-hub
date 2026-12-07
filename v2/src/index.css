@@ -70,3 +70,17 @@ textarea {
   .print-only { display: block; }
   .no-print { display: none !important; }
 }
+
+/* 大白板模組編輯模式的晃動（像 iPhone 主畫面） */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50% { transform: rotate(0.8deg); }
+}
+.wiggle { animation: wiggle 0.3s ease-in-out infinite; }
+
+/* 狀態卡翻面 */
+.flip-card { perspective: 1200px; }
+.flip-inner { display: grid; transition: transform 0.5s; transform-style: preserve-3d; }
+.flip-inner.flipped { transform: rotateY(180deg); }
+.flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }

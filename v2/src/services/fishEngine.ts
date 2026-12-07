@@ -24,9 +24,14 @@ export function needsDailyReset(lastResetDate: string): boolean {
   return lastResetDate !== todayStr();
 }
 
-/** 裝備加成：幹部法具(1~3) + 盔甲(+1) + 寶劍(+1) */
+/** 有裝備幹部法具時才回傳職務 id（用於加成與魚身上的徽章） */
+export function shownTool(s: Student): string {
+  return s.equippedTool ? s.roleId : '';
+}
+
+/** 裝備加成：已裝備的幹部法具(1~3) + 盔甲(+1) + 寶劍(+1) */
 export function equipBonus(s: Student): number {
-  return roleOf(s.roleId).bonus + (s.equippedArmor ? 1 : 0) + (s.equippedSword ? 1 : 0);
+  return roleOf(shownTool(s)).bonus + (s.equippedArmor ? 1 : 0) + (s.equippedSword ? 1 : 0);
 }
 
 /** 總健康值 = 當日健康血條 + 幹部法具 + 盔甲 + 寶劍 */

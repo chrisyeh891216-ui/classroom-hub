@@ -9,7 +9,7 @@ import { useClassInfo, useDailyCheck, useStudents } from '../../hooks/useLive';
 import { useToast } from '../../hooks/useToast';
 import { pendingCount } from '../../services/checkService';
 import { triggerCatch, updateClass } from '../../services/classService';
-import { adjust, updateStudent } from '../../services/studentService';
+import { adjust, setRole, updateStudent } from '../../services/studentService';
 import type { ClassInfo, Student } from '../../types';
 import MobileToolsPanel from './MobileToolsPanel';
 import CorrectionMode from './mobile/CorrectionMode';
@@ -139,7 +139,7 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
           <div className="grid grid-cols-3 gap-2">
             {ROLES.map((r) => (
               <Button key={r.id} variant={editing.roleId === r.id ? 'primary' : 'secondary'}
-                onClick={() => run(() => updateStudent(classId, editing.seat, { roleId: r.id }), `已設為${r.name}`).then(() => setEditing(null))}>
+                onClick={() => run(() => setRole(classId, editing.seat, r.id), `已設為${r.name}，法具已放進背包`).then(() => setEditing(null))}>
                 {r.name}{r.bonus ? ` +${r.bonus}` : ''}
               </Button>
             ))}

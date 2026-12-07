@@ -15,7 +15,8 @@ export interface PrizeItem {
 export interface BackpackItem {
   uid: string;
   name: string;
-  kind: 'armor' | 'sword' | 'card';
+  /** tool：擔任幹部時自動放入背包的幹部法具 */
+  kind: 'armor' | 'sword' | 'card' | 'tool';
   rarity: Rarity;
   at: number;
 }
@@ -37,6 +38,7 @@ export interface Student {
   roleId: string;
   equippedArmor: boolean;
   equippedSword: boolean;
+  equippedTool: boolean;
   backpack: BackpackSlot[];
   quizCount: number;
   honorPoints: number;
@@ -49,6 +51,14 @@ export interface ClassTicket {
   at: number;
   drawnBy: number;
   redeemed: boolean;
+}
+
+/** 已核銷、正在使用中的實體卡，顯示在大白板狀態列並倒數 */
+export interface ActiveCard {
+  uid: string;
+  seat: number;
+  name: string;
+  endsAt: number;
 }
 
 export interface Group {
@@ -92,6 +102,7 @@ export interface ClassInfo {
   roster: RosterEntry[];
   classPrizes: ClassTicket[];
   corrections: CorrectionItem[];
+  activeCards: ActiveCard[];
   grade: number;
   liveEvent: LiveEvent | null;
 }

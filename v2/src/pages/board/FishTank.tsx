@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react';
 import PixelFish from '../../components/PixelFish';
 import Sprite from '../../components/Sprite';
-import { totalHealth } from '../../services/fishEngine';
+import { shownTool } from '../../services/fishEngine';
 import { pelletLeftPct, spawn, step, type Bounds, type Swimmer } from '../../services/swimEngine';
-import type { Student } from '../../types';
+import type { CheckField, DailyCheck, Student } from '../../types';
 
 interface Props {
   students: Student[];
+  check: DailyCheck;
   highlight: number[];
   /** 搶食中的座號（依搶到順序），會游向對應的飼料 */
   chase: number[];
@@ -21,12 +22,16 @@ function rand(seat: number, salt: number): number {
   return x - Math.floor(x);
 }
 
-function HealthDots({ s }: { s: Student }) {
-  const hp = totalHealth(s);
+const FIELDS: CheckField[] = ['homework', 'correction', 'exercise'];
+
+/** 今日三格健康（作業／訂正／運動）：三格全滿是綠色，沒滿的已完成格是橘色，未完成是灰色 */
+function HealthCells({ s, check }: { s: Student; check: DailyCheck }) {
+  const done = FIELDS.filter((f) => check[f][s.seat]).length;
+  const on = done === FIELDS.length ? '#3E8B6B' : '#D98A3D';
   return (
-    <div className="flex gap-[2px] mt-0.5">
-      {Array.from({ length: Math.max(5, hp) }, (_, k) => (
-        <span key={k} className="w-1.5 h-1.5" style={{ background: k < hp ? '#B5735F' : '#ffffff66' }} />
+    <div className="flex gap-[3px] mt-0.5">
+      {FIELDS.map((f, k) => (
+        <span key={f} className="w-3 h-1.5 rounded-[1px]" style={{ background: k < done ? on : '#9AA0A6' }} />
       ))}
     </div>
   );
@@ -37,7 +42,7 @@ function Tag({ s }: { s: Student }) {
 }
 
 /** 班級魚缸主舞台：魚卵沉在沙地上；孵化後的魚自由漫游、可互相重疊，搶食時衝向飼料 */
-export default function FishTank({ students, highlight, chase, onPick }: Props) {
+export default function FishTank({ students, check, highlight, chase, onPick }: Props) {
   const eggs = students.filter((s) => s.fishStage === 0);
   const fish = students.filter((s) => s.fishStage > 0);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -106,11 +111,11 @@ export default function FishTank({ students, highlight, chase, onPick }: Props) 
           <div data-face className={highlight.includes(s.seat) ? 'drop-shadow-[0_0_6px_#FDFBF7]' : ''}>
             <div className="bob" style={{ animationDelay: `-${rand(s.seat, 7) * 3}s` }}>
               <PixelFish species={s.fishSpecies} color={s.fishColor} stage={s.fishStage}
-                armor={s.equippedArmor} sword={s.equippedSword} roleId={s.roleId} />
+                armor={s.equippedArmor} sword={s.equippedSword} roleId={shownTool(s)} />
             </div>
           </div>
           <Tag s={s} />
-          <HealthDots s={s} />
+          <HealthCells s={s} check={check} />
         </button>
       ))}
 
@@ -122,6 +127,7 @@ export default function FishTank({ students, highlight, chase, onPick }: Props) 
             <PixelFish species="" color={s.fishColor} stage={0} />
           </div>
           <Tag s={s} />
+          <HealthCells s={s} check={check} />
         </button>
       ))}
     </div>

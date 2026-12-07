@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CHECK_LABEL, RARITY_COLOR } from '../../constants';
+import { CHECK_LABEL, DEFAULT_CARD_MINUTES, RARITY_COLOR } from '../../constants';
+import HoldButton from '../../components/HoldButton';
 import { Button, Toast } from '../../components/ui';
 import Sprite from '../../components/Sprite';
 import { useDailyCheck, useStudents } from '../../hooks/useLive';
@@ -17,6 +18,7 @@ export default function CheckerDesk({ classId, seat }: { classId: string; seat: 
   const [optimistic, setOptimistic] = useState<Record<string, boolean>>({});
   const me = `${seat}號`;
   const [target, setTarget] = useState<number | null>(null);
+  const [minutes, setMinutes] = useState(DEFAULT_CARD_MINUTES);
   const operator = `checker-${seat}`;
 
   const isOn = (s: number) => optimistic[`${mode}-${s}`] ?? !!check[mode][s];
@@ -66,12 +68,18 @@ export default function CheckerDesk({ classId, seat }: { classId: string; seat: 
             <option key={s.seat} value={s.seat}>{s.seat} 號 {s.name}</option>
           ))}
         </select>
+        <div className="flex items-center gap-2 text-sm">
+          使用時間
+          <HoldButton onStep={() => setMinutes((m) => Math.max(1, m - 1))}>−</HoldButton>
+          <span className="w-14 text-center text-lg font-bold">{minutes} 分</span>
+          <HoldButton onStep={() => setMinutes((m) => Math.min(240, m + 1))}>＋</HoldButton>
+        </div>
         {target !== null && cards.length === 0 && <p className="text-sm text-ink/60">這位同學沒有可核銷的卡片</p>}
         {cards.map((c) => (
           <div key={c.uid} className="flex items-center justify-between bg-ivory border rounded-lg px-3 py-2"
             style={{ borderColor: RARITY_COLOR[c.rarity] }}>
             <span className="flex items-center gap-2"><Sprite src="items/card.png" scale={2} />{c.name}</span>
-            <Button className="text-sm" onClick={() => target !== null && run(() => redeemCard(classId, target, c.uid, operator), '核銷完成')}>
+            <Button className="text-sm" onClick={() => target !== null && run(() => redeemCard(classId, target, c.uid, operator, minutes), `核銷完成，大白板開始倒數 ${minutes} 分鐘`)}>
               核銷
             </Button>
           </div>
