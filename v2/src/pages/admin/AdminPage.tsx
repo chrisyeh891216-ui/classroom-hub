@@ -1,8 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import ClassStatus from '../../components/ClassStatus';
-import TeacherGate from '../../components/TeacherGate';
 import { Toast } from '../../components/ui';
-import { useClassInfo, useStudents } from '../../hooks/useLive';
+import { useClassInfo, useNamedStudents } from '../../hooks/useLive';
 import { useToast } from '../../hooks/useToast';
 import type { ClassInfo } from '../../types';
 import WeeklyLedger from './WeeklyLedger';
@@ -21,19 +20,17 @@ const TABS = [
 
 export default function AdminPage() {
   const { classId = '' } = useParams();
-  const { info, missing } = useClassInfo(classId);
+  const { info, missing } = useClassInfo(classId, true);
   if (!info) return <ClassStatus missing={missing} />;
   return (
-    <TeacherGate info={info}>
-      <AdminBody classId={classId} info={info} />
-    </TeacherGate>
+    <AdminBody classId={classId} info={info} />
   );
 }
 
 function AdminBody({ classId, info }: { classId: string; info: ClassInfo }) {
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') ?? 'weekly';
-  const students = useStudents(classId);
+  const students = useNamedStudents(classId);
   const { msg, show, run } = useToast();
   const props = { classId, info, students, run, show };
 

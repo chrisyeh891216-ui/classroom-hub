@@ -1,12 +1,14 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useParams } from 'react-router-dom';
-import { getDoc } from 'firebase/firestore';
+import { deleteDoc, getDoc, setDoc } from 'firebase/firestore';
 import { useClassInfo, useStudent } from '../../hooks/useLive';
+import { ensureStudentAuth, signOutUser, useAuth } from '../../hooks/useAuth';
+import { SEATS } from '../../constants';
 import ClassStatus from '../../components/ClassStatus';
 import Sprite from '../../components/Sprite';
 import { Button, Card, Modal } from '../../components/ui';
-import { studentRef } from '../../services/refs';
-import type { Student } from '../../types';
+import { sessionRef } from '../../services/refs';
+import type { StudentSession } from '../../types';
 import FishCenter from './FishCenter';
 import LotteryMachine from './LotteryMachine';
 import Backpack from './Backpack';
@@ -14,59 +16,70 @@ import QuizZone from './QuizZone';
 import CheckerDesk from './CheckerDesk';
 import EggPicker from './EggPicker';
 
-const sessKey = (c: string) => `hub-student-${c}`;
-
 type Tab = 'fish' | 'lottery' | 'backpack' | 'quiz' | 'checker';
 
+/**
+ * 學生掃 QR 進來：不需 Google 帳號。選座號＋輸入 PIN 後建立登入紀錄，
+ * 由資料庫規則比對老師私有名冊裡的 PIN；通過才讀得到班級與自己的魚。
+ */
 export default function StudentPage() {
   const { classId = '' } = useParams();
-  const { info, missing } = useClassInfo(classId);
-  const [seat, setSeat] = useState<number | null>(() => {
-    const v = sessionStorage.getItem(sessKey(classId));
-    return v ? Number(v) : null;
-  });
-  const student = useStudent(classId, seat);
+  const { user, ready } = useAuth();
+  const [seat, setSeat] = useState<number | null>(null);
+  const [restoring, setRestoring] = useState(true);
   const [choosing, setChoosing] = useState<number | null>(null);
   const [pin, setPin] = useState('');
   const [err, setErr] = useState('');
   const [tab, setTab] = useState<Tab>('fish');
 
-  if (!info) return <ClassStatus missing={missing} />;
+  // 重新整理時：同一台平板若已通過驗證，沿用原本的座號
+  useEffect(() => {
+    if (!ready) return;
+    if (!user) return setRestoring(false);
+    getDoc(sessionRef(user.uid))
+      .then((snap) => {
+        const sess = snap.data() as StudentSession | undefined;
+        if (sess?.classId === classId) setSeat(Number(sess.seat));
+      })
+      .catch(() => undefined)
+      .finally(() => setRestoring(false));
+  }, [ready, user, classId]);
 
   const login = async (e: FormEvent) => {
     e.preventDefault();
     if (choosing === null) return;
-    const input = pin.trim();
-    const snap = await getDoc(studentRef(classId, choosing));
-    const s = snap.data() as Student | undefined;
-    if (!input || !s || s.pin !== input) {
+    try {
+      const u = await ensureStudentAuth();
+      const sess: StudentSession = { classId, seat: String(choosing), pin: pin.trim() };
+      await setDoc(sessionRef(u.uid), sess);
+      setSeat(choosing);
+      setChoosing(null);
+      setPin('');
+    } catch {
       setErr('密碼錯誤');
       setPin('');
-      return;
     }
-    sessionStorage.setItem(sessKey(classId), String(choosing));
-    setSeat(choosing);
-    setChoosing(null);
-    setPin('');
   };
 
-  const logout = () => {
-    sessionStorage.removeItem(sessKey(classId));
+  const logout = async () => {
+    if (user) await deleteDoc(sessionRef(user.uid)).catch(() => undefined);
+    if (user?.isAnonymous) await signOutUser();
     setSeat(null);
     setTab('fish');
   };
 
-  if (seat === null || !student) {
+  if (!ready || restoring) return <div className="min-h-screen flex items-center justify-center text-ink/60">連線中…</div>;
+
+  if (seat === null) {
     return (
       <div className="min-h-screen p-4">
-        <h1 className="text-2xl font-bold text-center mt-4">{info.name}・選擇你的座號</h1>
+        <h1 className="text-2xl font-bold text-center mt-4">選擇你的座號</h1>
         <div className="grid grid-cols-4 sm:grid-cols-6 gap-3 max-w-3xl mx-auto mt-6">
-          {info.roster.map((r) => (
-            <button key={r.seat} onClick={() => { setChoosing(r.seat); setErr(''); }}
+          {SEATS.map((n) => (
+            <button key={n} onClick={() => { setChoosing(n); setErr(''); }}
               className="bg-ivory border border-line rounded-xl p-2 flex flex-col items-center hover:border-earth">
               <Sprite src="fish/fry.png" w={16} h={12} scale={3} />
-              <span className="font-bold mt-1">{r.seat}</span>
-              <span className="text-xs text-ink/60 truncate w-full text-center">{r.name}</span>
+              <span className="text-xl font-bold mt-1">{n}</span>
             </button>
           ))}
         </div>
@@ -83,11 +96,21 @@ export default function StudentPage() {
     );
   }
 
+  return <StudentHome classId={classId} seat={seat} tab={tab} setTab={setTab} logout={logout} />;
+}
+
+function StudentHome({ classId, seat, tab, setTab, logout }: {
+  classId: string; seat: number; tab: Tab; setTab: (t: Tab) => void; logout: () => void;
+}) {
+  const { info, missing } = useClassInfo(classId);
+  const student = useStudent(classId, seat);
+  if (!info || !student) return <ClassStatus missing={missing} />;
+
   if (!student.fishColor) {
     return (
       <div className="min-h-screen p-4 max-w-3xl mx-auto">
         <header className="flex items-center justify-between mb-3">
-          <div className="font-bold text-lg">{student.seat} 號 {student.name}</div>
+          <div className="font-bold text-lg">{student.seat} 號</div>
           <Button variant="secondary" onClick={logout}>登出</Button>
         </header>
         <Card className="p-4"><EggPicker classId={classId} s={student} /></Card>
@@ -107,7 +130,7 @@ export default function StudentPage() {
   return (
     <div className="min-h-screen p-4 max-w-3xl mx-auto safe-bottom">
       <header className="flex items-center justify-between mb-3">
-        <div className="font-bold text-lg">{student.seat} 號 {student.name}</div>
+        <div className="font-bold text-lg">{student.seat} 號</div>
         <Button variant="secondary" onClick={logout}>登出</Button>
       </header>
       <nav className="flex gap-2 mb-4 overflow-x-auto">

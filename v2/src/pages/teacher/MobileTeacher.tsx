@@ -3,13 +3,12 @@ import { Link, useParams } from 'react-router-dom';
 import { ROLES, roleOf } from '../../constants';
 import ClassStatus from '../../components/ClassStatus';
 import QuestionExcelPanel from '../../components/QuestionExcelPanel';
-import TeacherGate from '../../components/TeacherGate';
 import { Button, Modal, Toast } from '../../components/ui';
-import { useClassInfo, useDailyCheck, useStudents } from '../../hooks/useLive';
+import { useClassInfo, useDailyCheck, useNamedStudents } from '../../hooks/useLive';
 import { useToast } from '../../hooks/useToast';
 import { pendingCount } from '../../services/checkService';
-import { triggerCatch, updateClass } from '../../services/classService';
-import { adjust, setRole, updateStudent } from '../../services/studentService';
+import { saveRoster, triggerCatch, updateClass } from '../../services/classService';
+import { adjust, setRole } from '../../services/studentService';
 import type { ClassInfo, Student } from '../../types';
 import MobileToolsPanel from './MobileToolsPanel';
 import CorrectionMode from './mobile/CorrectionMode';
@@ -44,17 +43,15 @@ const ACTIVE: Record<Mode, string> = {
 
 export default function MobileTeacher() {
   const { classId = '' } = useParams();
-  const { info, missing } = useClassInfo(classId);
+  const { info, missing } = useClassInfo(classId, true);
   if (!info) return <ClassStatus missing={missing} />;
   return (
-    <TeacherGate info={info}>
-      <MobileBody classId={classId} info={info} />
-    </TeacherGate>
+    <MobileBody classId={classId} info={info} />
   );
 }
 
 function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
-  const students = useStudents(classId);
+  const students = useNamedStudents(classId);
   const check = useDailyCheck(classId);
   const { msg, show, run } = useToast();
   const [mode, setMode] = useState<Mode>('task');
@@ -151,7 +148,7 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
               inputMode="numeric" placeholder="新的 4 位數 PIN"
               className="w-full border border-line rounded-lg px-3 py-2 bg-paper text-center text-xl tracking-widest" />
             <Button className="w-full" disabled={newPin.length !== 4}
-              onClick={() => run(() => updateStudent(classId, editing.seat, { pin: newPin }), 'PIN 已重設').then(() => setEditing(null))}>
+              onClick={() => run(() => saveRoster(classId, {}, { [editing.seat]: newPin }), 'PIN 已重設').then(() => setEditing(null))}>
               確認重設
             </Button>
           </div>

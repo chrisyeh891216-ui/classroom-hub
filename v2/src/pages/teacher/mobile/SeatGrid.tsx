@@ -3,7 +3,7 @@ import type { Student } from '../../../types';
 interface Props {
   students: Student[];
   isOn: (s: Student) => boolean;
-  label: (s: Student) => string;
+  label: (s: Student) => string | undefined;
   onColor: string;
   disabled?: boolean;
   onTap: (s: Student) => void;

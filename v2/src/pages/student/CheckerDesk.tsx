@@ -63,7 +63,7 @@ export default function CheckerDesk({ classId, seat }: { classId: string; seat: 
           className="border border-line rounded-lg px-3 py-2 bg-ivory w-full">
           <option value="">選擇同學座號</option>
           {students.filter((s) => s.seat !== seat).map((s) => (
-            <option key={s.seat} value={s.seat}>{s.seat} 號 {s.name}</option>
+            <option key={s.seat} value={s.seat}>{s.seat} 號</option>
           ))}
         </select>
         {target !== null && cards.length === 0 && <p className="text-sm text-ink/60">這位同學沒有可核銷的卡片</p>}

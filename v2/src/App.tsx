@@ -1,5 +1,5 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import AuthGate from './components/AuthGate';
+import RequireTeacher from './components/RequireTeacher';
 import EntryHome from './pages/EntryHome';
 import BoardPage from './pages/board/BoardPage';
 import StudentPage from './pages/student/StudentPage';
@@ -8,17 +8,16 @@ import AdminPage from './pages/admin/AdminPage';
 
 export default function App() {
   return (
-    <AuthGate>
     <HashRouter>
       <Routes>
         <Route path="/" element={<EntryHome />} />
-        <Route path="/board/:classId" element={<BoardPage />} />
+        <Route path="/board/:classId" element={<RequireTeacher><BoardPage /></RequireTeacher>} />
+        <Route path="/teacher/mobile/:classId" element={<RequireTeacher><MobileTeacher /></RequireTeacher>} />
+        <Route path="/teacher/admin/:classId" element={<RequireTeacher><AdminPage /></RequireTeacher>} />
+        {/* 學生掃 QR：不需 Google 帳號，座號＋PIN 驗證後只能用自己的魚 */}
         <Route path="/student/:classId" element={<StudentPage />} />
-        <Route path="/teacher/mobile/:classId" element={<MobileTeacher />} />
-        <Route path="/teacher/admin/:classId" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </HashRouter>
-    </AuthGate>
   );
 }

@@ -2,52 +2,95 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ── 身分 ──────────────────────────────────────────────
     function signedIn() { return request.auth != null; }
     function isGoogle() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
-    function classDoc(classId) { return get(/databases/$(database)/documents/classes/$(classId)).data; }
-    function isOwner(classId) { return signedIn() && classDoc(classId).ownerUid == request.auth.uid; }
-    // 建立班級時班級文件與 22 位學生在同一批寫入，需用批次完成後的狀態判斷
+
+    function classPath(classId) { return /databases/$(database)/documents/classes/$(classId); }
+    function classDoc(classId) { return get(classPath(classId)).data; }
+    function alive(classId) { return exists(classPath(classId)) && !classDoc(classId).get('deleting', false); }
+
+    // 老師：以 Google 登入後的 uid 核對班級擁有者
+    function isOwner(classId) { return isGoogle() && classDoc(classId).ownerUid == request.auth.uid; }
+    // 建立班級時班級文件與學生、名冊同一批寫入，要用批次完成後的狀態判斷
     function isOwnerAfter(classId) {
-      return signedIn() && getAfter(/databases/$(database)/documents/classes/$(classId)).data.ownerUid == request.auth.uid;
+      return isGoogle() && getAfter(classPath(classId)).data.ownerUid == request.auth.uid;
     }
+
+    // 學生：平板上通過座號＋PIN 後留下的登入紀錄
+    function sessPath() { return /databases/$(database)/documents/sessions/$(request.auth.uid); }
+    function sess() { return get(sessPath()).data; }
+    function inClass(classId) { return signedIn() && exists(sessPath()) && sess().classId == classId && alive(classId); }
+    function isSeat(classId, seat) { return inClass(classId) && sess().seat == seat; }
+    function isChecker(classId) { return inClass(classId) && int(sess().seat) in classDoc(classId).checkers; }
+
     function onlyKeys(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function pointsDelta() { return request.resource.data.currentPoints - resource.data.currentPoints; }
 
-    // 題庫：綁在教師帳號，本人可寫；已登入者（學生匿名）可讀
-    match /teachers/{uid}/questions/{qId} {
-      allow read: if signedIn();
-      allow write: if signedIn() && request.auth.uid == uid && isGoogle();
+    // ── 教師私人工作區與題庫 ──────────────────────────────
+    match /teachers/{uid} {
+      allow read, write: if isGoogle() && request.auth.uid == uid;
+
+      // 題庫：只有老師本人能寫；自己班上已通過驗證的學生能讀（練習用）
+      match /questions/{qId} {
+        allow write: if isGoogle() && request.auth.uid == uid;
+        allow read: if (isGoogle() && request.auth.uid == uid)
+          || (signedIn() && exists(sessPath()) && alive(sess().classId) && classDoc(sess().classId).ownerUid == uid);
+      }
     }
 
+    // ── 學生登入紀錄：PIN 由規則比對老師私有名冊，學生自己永遠讀不到 PIN ──
+    match /sessions/{authUid} {
+      allow read, delete: if signedIn() && request.auth.uid == authUid;
+      allow create, update: if signedIn() && request.auth.uid == authUid
+        && request.resource.data.keys().hasOnly(['classId', 'seat', 'pin'])
+        && alive(request.resource.data.classId)
+        && get(/databases/$(database)/documents/classes/$(request.resource.data.classId)/private/roster)
+             .data.pins[request.resource.data.seat] == request.resource.data.pin;
+    }
+
+    // ── 班級 ──────────────────────────────────────────────
     match /classes/{classId} {
-      allow read: if signedIn();
+      // 拿到網址也讀不到別人的班；下拉選單只能查自己的
+      allow get: if isOwner(classId) || inClass(classId);
+      allow list: if isGoogle() && resource.data.ownerUid == request.auth.uid;
       allow create: if isGoogle() && request.resource.data.ownerUid == request.auth.uid;
-      // 教師可改全部；學生／白板只能動到抽獎、捕魚、跨日重設、訂正名單、使用中的卡片
-      allow update: if isOwner(classId)
-        || (signedIn() && onlyKeys(['classPrizes', 'liveEvent', 'lastResetDate', 'corrections', 'activeCards'])
-            && request.resource.data.ownerUid == resource.data.ownerUid);
+      allow update: if (isOwner(classId) && request.resource.data.ownerUid == resource.data.ownerUid)
+        || (inClass(classId) && onlyKeys(['classPrizes']))
+        || (isChecker(classId) && onlyKeys(['classPrizes', 'corrections', 'activeCards']));
       allow delete: if isOwner(classId);
 
-      // 學生資料：學生只能改養成相關欄位，不能改姓名、PIN、職務、座號
+      // 名冊姓名與 PIN：只有老師
+      match /private/{docId} {
+        allow read, update, delete: if isOwner(classId);
+        allow create: if isOwnerAfter(classId);
+      }
+
+      // 學生的魚：同班已驗證的學生看得到大家的魚（不含姓名）；
+      // 只能改自己的養成欄位；抽到「全班加分」時可替同學加減積分（每次最多 ±25）；
+      // 檢核員可幫同學打勾與核銷卡片
       match /students/{seat} {
-        allow read: if signedIn();
+        allow read: if isOwner(classId) || inClass(classId);
         allow create: if isOwnerAfter(classId);
         allow delete: if isOwner(classId);
         allow update: if isOwner(classId)
-          || (signedIn() && onlyKeys(['currentPoints', 'snacks', 'growth', 'dailyHealth', 'fishStage',
-              'fishSpecies', 'fishColor', 'careCounts', 'equippedArmor', 'equippedSword', 'equippedTool',
-              'backpack', 'quizCount', 'honorPoints']));
+          || (isSeat(classId, seat) && onlyKeys(['currentPoints', 'snacks', 'growth', 'fishStage', 'fishSpecies',
+              'fishColor', 'careCounts', 'equippedArmor', 'equippedSword', 'equippedTool', 'backpack',
+              'quizCount', 'honorPoints']))
+          || (inClass(classId) && onlyKeys(['currentPoints']) && math.abs(pointsDelta()) <= 25)
+          || (isChecker(classId) && onlyKeys(['currentPoints', 'dailyHealth', 'backpack']));
       }
 
-      // 每日打勾：教師與檢核員（學生端匿名登入）可寫
       match /dailyChecks/{date} {
-        allow read, write: if signedIn();
+        allow read: if isOwner(classId) || inClass(classId);
+        allow write: if isOwner(classId) || isChecker(classId);
       }
 
-      // 流水帳：任何已登入者只能新增，不能修改；只有教師能刪除（清空抽獎紀錄）
+      // 流水帳：只能新增，不能修改；只有老師能讀與刪
       match /transactions/{txId} {
-        allow read, create: if signedIn();
+        allow create: if isOwner(classId) || inClass(classId);
+        allow read, delete: if isOwner(classId);
         allow update: if false;
-        allow delete: if isOwner(classId);
       }
     }
   }

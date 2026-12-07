@@ -1,22 +1,58 @@
 import { useEffect, useState } from 'react';
 import { onSnapshot } from 'firebase/firestore';
-import type { ClassInfo, DailyCheck, Student } from '../types';
+import type { ClassInfo, DailyCheck, PrivateRoster, Student } from '../types';
 import { todayStr } from '../services/fishEngine';
-import { checkRef, classRef, studentRef, studentsCol } from '../services/refs';
+import { checkRef, classRef, privateRosterRef, studentRef, studentsCol } from '../services/refs';
 import { ensureDailyReset } from '../services/classService';
 
-export function useClassInfo(classId: string | undefined) {
+/**
+ * 訂閱班級資料。讀不到（不存在、不是自己的班、刪除中）一律視為 missing，
+ * 畫面統一顯示「無法開啟此班級」，不透露班級是否存在。
+ * dailyReset 只在教師端開啟（跨日把全班健康值歸零）。
+ */
+export function useClassInfo(classId: string | undefined, dailyReset = false) {
   const [info, setInfo] = useState<ClassInfo | null>(null);
   const [missing, setMissing] = useState(false);
   useEffect(() => {
     if (!classId) return;
-    ensureDailyReset(classId).catch(() => undefined);
-    return onSnapshot(classRef(classId), (snap) => {
-      setMissing(!snap.exists());
-      setInfo(snap.exists() ? (snap.data() as ClassInfo) : null);
-    });
-  }, [classId]);
+    setInfo(null);
+    setMissing(false);
+    if (dailyReset) ensureDailyReset(classId).catch(() => undefined);
+    return onSnapshot(
+      classRef(classId),
+      (snap) => {
+        const data = snap.data() as ClassInfo | undefined;
+        const ok = !!data && !data.deleting;
+        setMissing(!ok);
+        setInfo(ok ? (data as ClassInfo) : null);
+      },
+      () => {
+        setMissing(true);
+        setInfo(null);
+      },
+    );
+  }, [classId, dailyReset]);
   return { info, missing };
+}
+
+/** 老師私有名冊（姓名、PIN），只有班級擁有者讀得到 */
+export function useRoster(classId: string | undefined) {
+  const [roster, setRoster] = useState<PrivateRoster>({ names: {}, pins: {} });
+  useEffect(() => {
+    if (!classId) return;
+    return onSnapshot(privateRosterRef(classId), (snap) => {
+      const d = snap.data() as Partial<PrivateRoster> | undefined;
+      setRoster({ names: d?.names ?? {}, pins: d?.pins ?? {} });
+    }, () => undefined);
+  }, [classId]);
+  return roster;
+}
+
+/** 教師端用：學生資料合併私有名冊的姓名 */
+export function useNamedStudents(classId: string | undefined) {
+  const students = useStudents(classId);
+  const roster = useRoster(classId);
+  return students.map((s) => ({ ...s, name: roster.names[s.seat] ?? `${s.seat} 號` }));
 }
 
 export function useStudents(classId: string | undefined, enabled = true) {
@@ -25,7 +61,7 @@ export function useStudents(classId: string | undefined, enabled = true) {
     if (!classId || !enabled) return;
     return onSnapshot(studentsCol(classId), (snap) => {
       setStudents(snap.docs.map((d) => d.data() as Student).sort((a, b) => a.seat - b.seat));
-    });
+    }, () => setStudents([]));
   }, [classId, enabled]);
   return students;
 }
@@ -34,7 +70,7 @@ export function useStudent(classId: string | undefined, seat: number | null) {
   const [student, setStudent] = useState<Student | null>(null);
   useEffect(() => {
     if (!classId || seat === null) return;
-    return onSnapshot(studentRef(classId, seat), (snap) => setStudent(snap.exists() ? (snap.data() as Student) : null));
+    return onSnapshot(studentRef(classId, seat), (snap) => setStudent(snap.exists() ? (snap.data() as Student) : null), () => setStudent(null));
   }, [classId, seat]);
   return student;
 }
@@ -48,7 +84,7 @@ export function useDailyCheck(classId: string | undefined) {
     return onSnapshot(checkRef(classId, todayStr()), (snap) => {
       const d = snap.data() as Partial<DailyCheck> | undefined;
       setCheck({ homework: d?.homework ?? {}, correction: d?.correction ?? {}, exercise: d?.exercise ?? {} });
-    });
+    }, () => undefined);
   }, [classId]);
   return check;
 }

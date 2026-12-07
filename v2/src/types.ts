@@ -29,8 +29,8 @@ export type BackpackSlot = BackpackItem | null;
 
 export interface Student {
   seat: number;
-  name: string;
-  pin: string;
+  /** 姓名只存在老師私有的名冊，教師端讀取時才合併進來；學生端沒有 */
+  name?: string;
   currentPoints: number;
   snacks: number;
   growth: number;
@@ -87,9 +87,17 @@ export interface CatchEvent {
 
 export type LiveEvent = FeedEvent | CatchEvent;
 
-export interface RosterEntry {
-  seat: number;
-  name: string;
+/** 老師私有的名冊與 PIN（classes/{classId}/private/roster），只有班級擁有者能讀寫 */
+export interface PrivateRoster {
+  names: Record<string, string>;
+  pins: Record<string, string>;
+}
+
+/** 學生在平板通過座號＋PIN 後的登入紀錄（sessions/{匿名帳號 uid}），由資料庫規則比對 PIN */
+export interface StudentSession {
+  classId: string;
+  seat: string;
+  pin: string;
 }
 
 export interface ClassInfo {
@@ -103,7 +111,8 @@ export interface ClassInfo {
   checkers: number[];
   groups: Group[];
   subjects: string[];
-  roster: RosterEntry[];
+  /** 刪班進行中：設定後學生與舊網址立即失效 */
+  deleting?: boolean;
   classPrizes: ClassTicket[];
   corrections: CorrectionItem[];
   activeCards: ActiveCard[];

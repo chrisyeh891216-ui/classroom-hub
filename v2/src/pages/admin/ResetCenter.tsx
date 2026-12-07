@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { Button, Card } from '../../components/ui';
-import { applyRoster, clearDrawHistory, resetToday, syncRoster, updateClass, zeroAllPoints } from '../../services/classService';
+import { useNavigate } from 'react-router-dom';
+import { applyRoster, clearDrawHistory, deleteClass, resetToday, saveRoster, updateClass, zeroAllPoints } from '../../services/classService';
+import { useRoster } from '../../hooks/useLive';
 import { downloadRosterTemplate, parseRoster } from '../../services/excelService';
-import { updateStudent } from '../../services/studentService';
 import type { AdminProps } from './adminTypes';
 
 function confirmTwice(msg: string): boolean {
@@ -14,19 +15,32 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
   const [names, setNames] = useState<Record<number, string>>({});
   const [pins, setPins] = useState<Record<number, string>>({});
   const [className, setClassName] = useState(info.name);
+  const roster = useRoster(classId);
+  const nav = useNavigate();
+  const [deleting, setDeleting] = useState('');
 
-  const saveRoster = () =>
+  const save = () =>
     run(async () => {
-      const entries = Object.entries(names).filter(([, v]) => v.trim());
-      for (const [seat, name] of entries) await updateStudent(classId, Number(seat), { name: name.trim() });
+      const cleanNames = Object.fromEntries(Object.entries(names).filter(([, v]) => v.trim()).map(([k, v]) => [k, v.trim()]));
       for (const [seat, pin] of Object.entries(pins)) {
         if (!/^\d{4}$/.test(pin)) throw new Error(`${seat} 號 PIN 必須是 4 位數字`);
-        await updateStudent(classId, Number(seat), { pin });
       }
-      await syncRoster(classId);
+      await saveRoster(classId, cleanNames, pins);
       setNames({});
       setPins({});
     }, '名冊已儲存');
+
+  const removeClass = async () => {
+    if (!window.confirm(`即將刪除「${info.name}」：學生、魚、積分、背包、打勾、訂正、抽獎與流水帳、名冊與 PIN 都會清除，學生 QR 與舊網址立即失效。私人題庫保留。`)) return;
+    if (window.prompt(`確定刪除請輸入班級名稱「${info.name}」`)?.trim() !== info.name) return setDeleting('名稱不符，已取消');
+    try {
+      await deleteClass(classId, setDeleting);
+      setDeleting('已刪除');
+      nav('/', { replace: true });
+    } catch (e) {
+      setDeleting(`刪除中斷：${e instanceof Error ? e.message : '請重試'}，可以再按一次繼續`);
+    }
+  };
 
   const importRoster = async (file: File | undefined) => {
     if (!file) return;
@@ -58,15 +72,15 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
           {students.map((s) => (
             <div key={s.seat} className="flex items-center gap-2 bg-paper border border-line rounded-lg px-2 py-1">
               <b className="w-6">{s.seat}</b>
-              <input value={names[s.seat] ?? s.name} onChange={(e) => setNames((o) => ({ ...o, [s.seat]: e.target.value }))}
+              <input value={names[s.seat] ?? roster.names[s.seat] ?? ''} onChange={(e) => setNames((o) => ({ ...o, [s.seat]: e.target.value }))}
                 className="flex-1 bg-transparent border-b border-line min-w-0" />
-              <input value={pins[s.seat] ?? s.pin} inputMode="numeric"
+              <input value={pins[s.seat] ?? roster.pins[s.seat] ?? ''} inputMode="numeric"
                 onChange={(e) => setPins((o) => ({ ...o, [s.seat]: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
                 className="w-14 bg-transparent border-b border-line text-center tracking-widest" />
             </div>
           ))}
         </div>
-        <Button className="mt-3" onClick={saveRoster}>儲存名冊與 PIN</Button>
+        <Button className="mt-3" onClick={save}>儲存名冊與 PIN</Button>
       </Card>
 
       <div className="space-y-5">
@@ -91,12 +105,17 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
             清空抽獎歷史紀錄
           </Button>
           <Button variant="danger" className="w-full"
-            onClick={() => confirmTwice('把 1–22 號姓名全部改回預設「N 號」？（積分與魚不受影響）') && run(async () => {
-              for (const st of students) await updateStudent(classId, st.seat, { name: `${st.seat} 號` });
-              await syncRoster(classId);
-            }, '名冊已清空')}>
+            onClick={() => confirmTwice('把 1–22 號姓名全部改回預設「N 號」？（積分與魚不受影響）') && run(() =>
+              saveRoster(classId, Object.fromEntries(students.map((st) => [st.seat, `${st.seat} 號`])), {}), '名冊已清空')}>
             清空全班學生名冊
           </Button>
+        </Card>
+
+        <Card className="p-5 space-y-3 border-[#A0584A]">
+          <h2 className="font-bold text-lg text-[#A0584A]">🗑 刪除班級</h2>
+          <p className="text-sm text-ink/70">刪除後學生、魚缸、積分、紀錄、名冊全部清除，大白板與學生 QR 立即失效；你的私人題庫與其他班級保留。</p>
+          <Button variant="danger" className="w-full" onClick={removeClass}>刪除「{info.name}」</Button>
+          {deleting && <p className="text-sm text-[#A0584A]">{deleting}</p>}
         </Card>
       </div>
     </div>

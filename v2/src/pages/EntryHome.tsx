@@ -1,112 +1,147 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Card } from '../components/ui';
 import PixelFish from '../components/PixelFish';
-import { classExists, createClass } from '../services/classService';
+import { createClass, ensureWorkspace, listMyClasses, type MyClass } from '../services/classService';
 import { signInTeacher, signOutUser, useAuth } from '../hooks/useAuth';
 
-const LAST_KEY = 'hub-last-class';
+const lastKey = (uid: string) => `hub-last-class-${uid}`;
 
 const ENTRIES = [
   { path: 'board', title: '大白板公共端', desc: '教室投影・魚缸舞台・計時器', icon: '🖥' },
   { path: 'student', title: '學生掃碼端', desc: '座號＋PIN 碼・養魚抽獎練習', icon: '🐟' },
   { path: 'teacher/mobile', title: '手機教師端', desc: '九宮格快速打勾加分', icon: '📱' },
-  { path: 'teacher/admin', title: '電腦後台端', desc: '週結算・獎池・題庫・名冊', icon: '🗂' },
+  { path: 'teacher/admin', title: '電腦後台端', desc: '週結算・獎池・題庫・名冊・刪班', icon: '🗂' },
 ];
 
+function Logo() {
+  return (
+    <header className="text-center mt-6 mb-8">
+      <div className="flex justify-center gap-3 mb-3">
+        <PixelFish species="goldfish" color="coral" stage={4} />
+        <PixelFish species="clown" color="sand" stage={4} flip />
+      </div>
+      <h1 className="text-3xl font-bold tracking-wide">Classroom Hub</h1>
+      <p className="text-earth mt-1">班級經營・魚缸養成儀表板 V2.0</p>
+    </header>
+  );
+}
+
+function LoginPage() {
+  const [err, setErr] = useState('');
+  return (
+    <div className="min-h-screen p-6 flex flex-col items-center">
+      <Logo />
+      <Card className="w-full max-w-sm p-6 space-y-3 text-center">
+        <p className="font-bold text-lg">教師登入</p>
+        <p className="text-sm text-ink/60">每個 Google 帳號都有自己的私人工作區，只看得到自己建立的班級。</p>
+        <Button className="w-full" onClick={() => signInTeacher().catch(() => setErr('登入失敗，請再試一次'))}>使用 Google 登入</Button>
+        {err && <p className="text-sm text-[#A0584A]">{err}</p>}
+        <p className="text-xs text-ink/40 pt-2">學生不用登入這裡：請掃大白板上的「診斷練習」QR code。</p>
+      </Card>
+    </div>
+  );
+}
+
+/** 首頁：沒登入只有登入頁；登入後是「目前帳號＋班級下拉選單＋四張卡片」 */
 export default function EntryHome() {
+  const { user, ready, isTeacher } = useAuth();
+  if (!ready) return <div className="min-h-screen flex items-center justify-center text-ink/60">確認登入中…</div>;
+  if (!isTeacher || !user) return <LoginPage />;
+  // 以帳號當 key：換帳號時整個工作區重建，不會殘留上一位老師的班級
+  return <Workspace key={user.uid} uid={user.uid} email={user.email ?? ''} />;
+}
+
+function Workspace({ uid, email }: { uid: string; email: string }) {
   const nav = useNavigate();
-  const [classId, setClassId] = useState(() => localStorage.getItem(LAST_KEY) ?? '');
+  const [classes, setClasses] = useState<MyClass[] | null>(null);
+  const [current, setCurrent] = useState<string>('');
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState('');
   const [msg, setMsg] = useState('');
-  const { user, isTeacher } = useAuth();
 
-  const id = classId.trim();
+  useEffect(() => {
+    ensureWorkspace(uid, email)
+      .then(() => listMyClasses(uid))
+      .then((list) => {
+        setClasses(list);
+        const last = localStorage.getItem(lastKey(uid));
+        const pick = list.find((c) => c.id === last) ?? (list.length === 1 ? list[0] : undefined);
+        setCurrent(pick?.id ?? '');
+        setCreating(list.length === 0);
+      })
+      .catch(() => setMsg('讀取班級失敗，請重新整理'));
+  }, [uid, email]);
 
-  const go = async (path: string) => {
-    if (!id) return setMsg('請先輸入班級代碼');
-    setMsg('確認班級中…');
-    if (!(await classExists(id))) {
-      setMsg('找不到此班級，可在下方建立新班級');
-      setCreating(true);
-      return;
-    }
-    localStorage.setItem(LAST_KEY, id);
-    nav(`/${path}/${encodeURIComponent(id)}`);
+  const choose = (id: string) => {
+    setCurrent(id);
+    if (id) localStorage.setItem(lastKey(uid), id);
   };
 
   const create = async () => {
+    setMsg('建立中…');
     try {
-      if (!isTeacher || !user) throw new Error('請先用 Google 登入');
-      await createClass(id, name.trim() || id, user.uid);
-      localStorage.setItem(LAST_KEY, id);
-      setMsg('班級建立完成，已產生 1–22 號魚隻');
+      const id = await createClass(name, uid);
+      setClasses((list) => [...(list ?? []), { id, name: name.trim() }]);
+      choose(id);
       setCreating(false);
+      setName('');
+      setMsg('班級建立完成，已產生 1–22 號魚卵（預設 PIN 0000，請到後台修改）');
     } catch (e) {
       setMsg(e instanceof Error ? e.message : '建立失敗');
     }
   };
 
+  const mine = classes ?? [];
+  const selected = mine.find((c) => c.id === current);
+
   return (
     <div className="min-h-screen p-6 flex flex-col items-center">
       <div className="w-full max-w-xl flex justify-end items-center gap-3 text-sm">
-        {isTeacher ? (
-          <>
-            <span className="text-ink/60 truncate">教師：{user?.email}</span>
-            <button className="underline text-earth shrink-0" onClick={() => signOutUser().then(() => setMsg('已登出教師帳號'))}>登出</button>
-          </>
-        ) : (
-          <button className="underline text-earth" onClick={() => signInTeacher().catch(() => setMsg('登入失敗'))}>教師登入</button>
-        )}
+        <span className="text-ink/60 truncate">目前帳號：{email}</span>
+        <button className="underline text-earth shrink-0" onClick={() => signOutUser()}>登出</button>
       </div>
-      <header className="text-center mt-6 mb-8">
-        <div className="flex justify-center gap-3 mb-3">
-          <PixelFish species="goldfish" color="coral" stage={3} />
-          <PixelFish species="clown" color="sand" stage={2} flip />
-        </div>
-        <h1 className="text-3xl font-bold tracking-wide">Classroom Hub</h1>
-        <p className="text-earth mt-1">班級經營・魚缸養成儀表板 V2.0</p>
-      </header>
+      <Logo />
 
-      <Card className="w-full max-w-xl p-5 mb-6">
-        <label className="text-sm text-ink/70">班級代碼</label>
-        <input value={classId} onChange={(e) => setClassId(e.target.value)} placeholder="例如 class503"
-          className="w-full mt-1 border border-line rounded-lg px-3 py-2 bg-paper" />
-        {msg && <p className="text-sm text-earth mt-2">{msg}</p>}
+      <Card className="w-full max-w-xl p-5 mb-6 space-y-3">
+        <div className="flex items-center gap-3">
+          <span className="font-bold shrink-0">目前班級</span>
+          {classes === null ? (
+            <span className="text-sm text-ink/60">讀取中…</span>
+          ) : mine.length === 0 ? (
+            <span className="text-sm text-ink/60">尚未建立班級</span>
+          ) : (
+            <select value={current} onChange={(e) => choose(e.target.value)}
+              className="flex-1 border border-line rounded-lg px-3 py-2 bg-paper">
+              {!selected && <option value="">請選擇班級</option>}
+              {mine.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          )}
+          <button className="text-sm text-earth underline shrink-0" onClick={() => setCreating((v) => !v)}>
+            {creating ? '收起' : mine.length === 0 ? '建立第一個班級' : '＋ 建立班級'}
+          </button>
+        </div>
+        {creating && (
+          <div className="flex gap-2 pt-3 border-t border-line">
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="班級名稱（例：115學年度 503班）"
+              className="flex-1 min-w-0 border border-line rounded-lg px-3 py-2 bg-paper" />
+            <Button onClick={create} disabled={!name.trim()}>建立</Button>
+          </div>
+        )}
+        {msg && <p className="text-sm text-earth">{msg}</p>}
       </Card>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-xl">
         {ENTRIES.map((e) => (
-          <button key={e.path} onClick={() => go(e.path)}
-            className="text-left bg-ivory border border-line rounded-xl p-5 hover:border-earth transition">
+          <button key={e.path} disabled={!selected} onClick={() => selected && nav(`/${e.path}/${encodeURIComponent(selected.id)}`)}
+            className="text-left bg-ivory border border-line rounded-xl p-5 hover:border-earth transition disabled:opacity-40 disabled:cursor-not-allowed">
             <div className="text-2xl">{e.icon}</div>
             <div className="font-bold text-lg mt-1">{e.title}</div>
             <div className="text-sm text-ink/60">{e.desc}</div>
           </button>
         ))}
       </div>
-
-      <div className="w-full max-w-xl mt-6">
-        <button className="text-sm text-earth underline" onClick={() => setCreating((v) => !v)}>
-          {creating ? '收起' : '＋ 建立新班級'}
-        </button>
-        {creating && (
-          <Card className="p-5 mt-3 space-y-3">
-            <p className="text-sm">班級代碼：<b>{id || '（請先在上方輸入）'}</b></p>
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="班級名稱（例：六年三班）"
-              className="w-full border border-line rounded-lg px-3 py-2 bg-paper" />
-            {isTeacher ? (
-              <>
-                <p className="text-xs text-ink/60">班級將綁定 {user?.email}，教師端只有這個帳號能進入。</p>
-                <Button onClick={create} disabled={!id} className="w-full">建立班級</Button>
-              </>
-            ) : (
-              <Button onClick={() => signInTeacher().catch(() => setMsg('登入失敗'))} className="w-full">先用 Google 登入</Button>
-            )}
-          </Card>
-        )}
-      </div>
+      {!selected && classes !== null && <p className="text-sm text-ink/50 mt-3">先選擇或建立班級，四張卡片才能使用。</p>}
     </div>
   );
 }

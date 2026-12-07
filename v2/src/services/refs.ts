@@ -11,6 +11,10 @@ export const txCol = (classId: string) => collection(db, 'classes', classId, 'tr
 /** 題庫綁在教師帳號底下，換班級也帶得走 */
 export const questionsCol = (ownerUid: string) => collection(db, 'teachers', ownerUid, 'questions');
 
+export const privateRosterRef = (classId: string) => doc(db, 'classes', classId, 'private', 'roster');
+export const sessionRef = (authUid: string) => doc(db, 'sessions', authUid);
+export const teacherRef = (ownerUid: string) => doc(db, 'teachers', ownerUid);
+
 export function uid(): string {
   return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 }

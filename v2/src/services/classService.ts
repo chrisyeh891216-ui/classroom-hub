@@ -1,9 +1,13 @@
 import {
   deleteDoc,
+  collection,
+  doc,
   getDoc,
+  getDocFromServer,
   getDocs,
   query,
   runTransaction,
+  setDoc,
   updateDoc,
   where,
   writeBatch,
@@ -18,17 +22,15 @@ import {
   roleOf,
   WEEKLY_SALARY,
 } from '../constants';
-import type { ClassInfo, DailyCheck, LiveEvent, Student } from '../types';
+import type { ClassInfo, DailyCheck, LiveEvent, PrivateRoster, Student } from '../types';
 import type { RosterRow } from './excelService';
 import { escapeRate, feedOrder, todayStr, weekStr } from './fishEngine';
-import { checkRef, classRef, studentRef, studentsCol, txCol, uid } from './refs';
+import { checkRef, classRef, privateRosterRef, studentRef, teacherRef, txCol, uid } from './refs';
 import { adjustMany, setRole } from './studentService';
 
 export function newStudent(seat: number): Student {
   return {
     seat,
-    name: `${seat} 號`,
-    pin: '0000',
     currentPoints: 0,
     snacks: 0,
     growth: 0,
@@ -47,15 +49,33 @@ export function newStudent(seat: number): Student {
   };
 }
 
-export async function classExists(classId: string): Promise<boolean> {
-  return (await getDoc(classRef(classId))).exists();
+export interface MyClass {
+  id: string;
+  name: string;
 }
 
-export async function createClass(classId: string, name: string, ownerUid: string): Promise<void> {
-  if (await classExists(classId)) throw new Error('此班級代碼已存在');
+/** 第一次登入時建立私人教師工作區；已經存在就不動，避免覆寫舊資料 */
+export async function ensureWorkspace(ownerUid: string, email: string): Promise<void> {
+  if ((await getDocFromServer(teacherRef(ownerUid))).exists()) return;
+  await setDoc(teacherRef(ownerUid), { email, createdAt: Date.now() });
+}
+
+/** 只列出這個教師帳號建立的班級（規則也只允許查自己的） */
+export async function listMyClasses(ownerUid: string): Promise<MyClass[]> {
+  const snap = await getDocs(query(collection(db, 'classes'), where('ownerUid', '==', ownerUid)));
+  return snap.docs
+    .filter((d) => !(d.data() as ClassInfo).deleting)
+    .map((d) => ({ id: d.id, name: (d.data() as ClassInfo).name }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+}
+
+/** 建立班級：系統自動產生唯一的 classId，同名班級也互不影響；預設 PIN 0000 */
+export async function createClass(name: string, ownerUid: string): Promise<string> {
+  if (!name.trim()) throw new Error('請輸入班級名稱');
+  const classId = doc(collection(db, 'classes')).id;
   const students = SEATS.map(newStudent);
   const info: ClassInfo = {
-    name,
+    name: name.trim(),
     ownerUid,
     announcement: '歡迎來到班級魚缸！',
     lastResetDate: todayStr(),
@@ -65,7 +85,6 @@ export async function createClass(classId: string, name: string, ownerUid: strin
     checkers: [],
     groups: defaultGroups(),
     subjects: DEFAULT_SUBJECTS,
-    roster: students.map((s) => ({ seat: s.seat, name: s.name })),
     classPrizes: [],
     corrections: [],
     activeCards: [],
@@ -73,9 +92,41 @@ export async function createClass(classId: string, name: string, ownerUid: strin
     liveEvent: null,
   };
   const batch = writeBatch(db);
+  const roster: PrivateRoster = {
+    names: Object.fromEntries(SEATS.map((n) => [n, `${n} 號`])),
+    pins: Object.fromEntries(SEATS.map((n) => [n, '0000'])),
+  };
   batch.set(classRef(classId), info);
+  batch.set(privateRosterRef(classId), roster);
   students.forEach((s) => batch.set(studentRef(classId, s.seat), s));
   await batch.commit();
+  return classId;
+}
+
+/**
+ * 刪除班級：先鎖班（學生與舊網址立即失效），再逐一清掉所有子集合，最後刪班級文件。
+ * 中途失敗可以重試，已刪的部分不會出錯。教師私人題庫保留。
+ */
+export async function deleteClass(classId: string, onProgress: (msg: string) => void): Promise<void> {
+  onProgress('鎖定班級中…');
+  await updateDoc(classRef(classId), { deleting: true });
+  const parts: [string, string][] = [
+    ['students', '學生與魚'],
+    ['dailyChecks', '每日打勾'],
+    ['transactions', '流水帳與抽獎紀錄'],
+    ['private', '名冊與 PIN'],
+  ];
+  for (const [name, label] of parts) {
+    onProgress(`清除${label}…`);
+    const snap = await getDocs(collection(db, 'classes', classId, name));
+    for (let i = 0; i < snap.docs.length; i += 400) {
+      const batch = writeBatch(db);
+      snap.docs.slice(i, i + 400).forEach((d) => batch.delete(d.ref));
+      await batch.commit();
+    }
+  }
+  onProgress('刪除班級…');
+  await deleteDoc(classRef(classId));
 }
 
 /** 跨日自動將全班當日健康血條歸零（裝備與法具加成由公式另計，不受影響） */
@@ -95,15 +146,6 @@ export async function ensureDailyReset(classId: string): Promise<void> {
 
 export function updateClass(classId: string, patch: Partial<ClassInfo>) {
   return updateDoc(classRef(classId), patch);
-}
-
-export async function syncRoster(classId: string): Promise<void> {
-  const snap = await getDocs(studentsCol(classId));
-  const roster = snap.docs
-    .map((d) => d.data() as Student)
-    .sort((a, b) => a.seat - b.seat)
-    .map((s) => ({ seat: s.seat, name: s.name }));
-  await updateDoc(classRef(classId), { roster });
 }
 
 export async function triggerFeed(classId: string, students: Student[], pellets: number): Promise<LiveEvent> {
@@ -171,15 +213,15 @@ export async function clearDrawHistory(classId: string): Promise<void> {
   await updateDoc(classRef(classId), { classPrizes: [] });
 }
 
-/** 依 Excel 名冊一次寫入姓名、PIN、幹部，並同步座號牆名單 */
+/** 更新老師私有名冊（姓名、PIN）；只寫有給的欄位 */
+export function saveRoster(classId: string, names: Record<string, string>, pins: Record<string, string>) {
+  return setDoc(privateRosterRef(classId), { names, pins }, { merge: true });
+}
+
+/** 依 Excel 名冊一次寫入姓名、PIN、幹部 */
 export async function applyRoster(classId: string, rows: RosterRow[]): Promise<void> {
-  const batch = writeBatch(db);
-  rows.forEach((r) => {
-    const patch: Partial<Student> = { name: r.name };
-    if (r.pin) patch.pin = r.pin;
-    batch.update(studentRef(classId, r.seat), patch);
-  });
-  await batch.commit();
+  const names = Object.fromEntries(rows.map((r) => [r.seat, r.name]));
+  const pins = Object.fromEntries(rows.filter((r) => r.pin).map((r) => [r.seat, r.pin as string]));
+  await saveRoster(classId, names, pins);
   for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
-  await syncRoster(classId);
 }
