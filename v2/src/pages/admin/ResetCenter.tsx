@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Button, Card } from '../../components/ui';
 import { useNavigate } from 'react-router-dom';
-import { applyRoster, clearDrawHistory, deleteClass, resetToday, saveRoster, updateClass, zeroAllPoints } from '../../services/classService';
+import { applyRoster, clearDrawHistory, deleteClass, removeStudent, resetToday, saveRoster, updateClass, zeroAllPoints } from '../../services/classService';
 import { useRoster } from '../../hooks/useLive';
 import { downloadRosterTemplate, parseRoster } from '../../services/excelService';
 import type { AdminProps } from './adminTypes';
@@ -67,7 +67,7 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
           <button className="bg-[#6E7B63] text-ivory rounded-xl py-3" onClick={() => fileRef.current?.click()}>上傳 Excel 自動建立</button>
           <input ref={fileRef} type="file" accept=".xlsx" className="hidden" onChange={(e) => importRoster(e.target.files?.[0])} />
         </div>
-        <p className="text-xs text-ink/60 mb-3">範本欄位：座號、姓名、PIN、幹部（班長、副班長、風紀、學藝、衛生、總務、體育、小老師、午餐長、值日生長）。PIN、幹部可留空，留空就保留原本設定。</p>
+        <p className="text-xs text-ink/60 mb-3">範本欄位：座號、姓名、PIN、幹部（班長、副班長、風紀、學藝、衛生、總務、體育、小老師、午餐長、值日生長）。PIN、幹部可留空，留空就保留原本設定。名冊裡新出現的座號會新增學生；要讓學生離開班級，按該列右邊的 ✕。</p>
         <div className="grid sm:grid-cols-2 gap-2">
           {students.map((s) => (
             <div key={s.seat} className="flex items-center gap-2 bg-paper border border-line rounded-lg px-2 py-1">
@@ -77,6 +77,11 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
               <input value={pins[s.seat] ?? roster.pins[s.seat] ?? ''} inputMode="numeric"
                 onChange={(e) => setPins((o) => ({ ...o, [s.seat]: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
                 className="w-14 bg-transparent border-b border-line text-center tracking-widest" />
+              <button title={`移除 ${s.seat} 號`} aria-label={`移除 ${s.seat} 號`} className="press shrink-0 w-6 h-6 rounded-full text-ink/40 hover:text-[#A0584A] hover:bg-soft"
+                onClick={() => confirmTwice(`移除 ${s.seat} 號 ${roster.names[s.seat] ?? ''}？他的魚、背包、積分、名冊與 PIN 都會刪除，也會從分組、檢核員和訂正名單拿掉。流水帳紀錄會保留。`)
+                  && run(() => removeStudent(classId, s.seat), `已移除 ${s.seat} 號`)}>
+                ✕
+              </button>
             </div>
           ))}
         </div>

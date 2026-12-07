@@ -1,5 +1,6 @@
 import {
   deleteDoc,
+  deleteField,
   collection,
   doc,
   getDoc,
@@ -240,4 +241,29 @@ export async function applyRoster(classId: string, seats: number[], rows: Roster
   );
   await saveRoster(classId, names, pins);
   for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
+}
+
+/**
+ * 移除一位學生（轉出或建班打錯）：刪掉他的魚、背包、積分，並從座號清單、分組、檢核員、
+ * 訂正名單與私有名冊（姓名、PIN）一起拿掉。流水帳保留作為紀錄。
+ */
+export async function removeStudent(classId: string, seat: number): Promise<void> {
+  await runTransaction(db, async (tx) => {
+    const info = (await tx.get(classRef(classId))).data() as ClassInfo;
+    if (!info.seats.includes(seat)) throw new Error(`${seat} 號不在名單中`);
+    tx.update(classRef(classId), {
+      seats: info.seats.filter((n) => n !== seat),
+      checkers: info.checkers.filter((n) => n !== seat),
+      groups: info.groups.map((g) => ({ ...g, seats: g.seats.filter((n) => n !== seat) })),
+      corrections: (info.corrections ?? [])
+        .map((c) => ({ ...c, pending: c.pending.filter((n) => n !== seat) }))
+        .filter((c) => c.pending.length > 0),
+      activeCards: (info.activeCards ?? []).filter((c) => c.seat !== seat),
+    });
+    tx.delete(studentRef(classId, seat));
+    tx.update(privateRosterRef(classId), {
+      [`names.${seat}`]: deleteField(),
+      [`pins.${seat}`]: deleteField(),
+    });
+  });
 }
