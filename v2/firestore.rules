@@ -76,7 +76,7 @@ service cloud.firestore {
       }
 
       // 學生的魚：同班已驗證的學生看得到大家的魚（不含姓名）；
-      // 只能改自己的養成欄位；抽到「全班加分」時可替同學加減積分（每次最多 ±25）；
+      // 只能改自己的養成欄位；個人獎池抽到「全班每人 +1～+3」時可替同學加分；
       // 檢核員可幫同學打勾與核銷卡片
       match /students/{seat} {
         allow read: if isOwner(classId) || inClass(classId);
