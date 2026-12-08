@@ -178,7 +178,7 @@ function FishLobby({ classId, choosing, setChoosing, pin, setPin, err, onSubmit 
             <button key={n} onClick={() => setChoosing(n)}
               className="bg-ivory border border-line rounded-xl p-2 flex flex-col items-center gap-1 press">
               <div className="h-20 w-full bg-water/40 rounded-lg flex items-center justify-center overflow-hidden">
-                <PixelFish species={f.species} color={f.color} stage={f.stage} scale={2} />
+                <PixelFish species={f.species} color={f.color} stage={f.stage} scale={3} />
               </div>
               <span className="text-xl font-bold">{n} 號</span>
             </button>
