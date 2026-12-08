@@ -3,7 +3,7 @@ import { onSnapshot } from 'firebase/firestore';
 import type { ClassInfo, ClassLobby, DailyCheck, PrivateRoster, Student } from '../types';
 import { todayStr } from '../services/fishEngine';
 import { checkRef, classRef, lobbyRef, privateRosterRef, studentRef, studentsCol } from '../services/refs';
-import { ensureDailyReset, ensureWeeklySalary, syncLobby } from '../services/classService';
+import { ensureDailyReset, ensureWeeklySalary, repairClass, syncLobby } from '../services/classService';
 
 /**
  * 訂閱班級資料。讀不到（不存在、不是自己的班、刪除中）一律視為 missing，
@@ -18,8 +18,9 @@ export function useClassInfo(classId: string | undefined, dailyReset = false) {
     setInfo(null);
     setMissing(false);
     if (dailyReset) {
-      ensureDailyReset(classId).catch(() => undefined);
-      ensureWeeklySalary(classId).catch(() => undefined);
+      repairClass(classId)
+        .then(() => Promise.all([ensureDailyReset(classId), ensureWeeklySalary(classId)]))
+        .catch(() => undefined);
     }
     return onSnapshot(
       classRef(classId),
@@ -27,7 +28,8 @@ export function useClassInfo(classId: string | undefined, dailyReset = false) {
         const data = snap.data() as ClassInfo | undefined;
         const ok = !!data && !data.deleting;
         setMissing(!ok);
-        setInfo(ok ? (data as ClassInfo) : null);
+        // 早期建立的班級補齊欄位前先不顯示，避免畫面讀到缺的欄位當掉
+        setInfo(ok && Array.isArray(data.seats) ? (data as ClassInfo) : null);
       },
       () => {
         setMissing(true);

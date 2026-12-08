@@ -50,6 +50,49 @@ function newStudent(seat: number): Student {
   };
 }
 
+/**
+ * 補齊早期版本建立的班級資料：昨天以前建立的班級沒有座號清單（seats）等欄位，
+ * 新版大白板一讀就當掉。老師打開自己的班級時，從學生資料推回座號、缺的欄位補上預設值；
+ * 已經完整的班級不會寫入任何東西。
+ */
+export async function repairClass(classId: string): Promise<void> {
+  const info = (await getDoc(classRef(classId))).data() as Partial<ClassInfo> | undefined;
+  if (!info) return;
+  const studentSnap = await getDocs(collection(db, 'classes', classId, 'students'));
+  const seats = studentSnap.docs.map((d) => Number(d.id)).filter((n) => n > 0).sort((a, b) => a - b);
+  const defaults: Partial<ClassInfo> = {
+    seats,
+    announcement: '歡迎來到班級魚缸！',
+    lastSalaryWeek: '',
+    personalPool: DEFAULT_PERSONAL_POOL,
+    classPool: DEFAULT_CLASS_POOL,
+    checkers: [],
+    groups: defaultGroups(seats),
+    subjects: DEFAULT_SUBJECTS,
+    classPrizes: [],
+    corrections: [],
+    activeCards: [],
+    grade: 5,
+    liveEvent: null,
+  };
+  const patch = Object.fromEntries(Object.entries(defaults).filter(([k]) => !(k in info)));
+  const batch = writeBatch(db);
+  let writes = 0;
+  if (Object.keys(patch).length) {
+    batch.update(classRef(classId), patch);
+    writes++;
+  }
+  studentSnap.docs.forEach((d) => {
+    const base = newStudent(Number(d.id)) as unknown as Record<string, unknown>;
+    const missing = Object.fromEntries(Object.entries(base).filter(([k]) => !(k in d.data())));
+    if (Object.keys(missing).length) {
+      batch.update(d.ref, missing);
+      writes++;
+    }
+  });
+  if (writes) await batch.commit();
+}
+
 export interface MyClass {
   id: string;
   name: string;
