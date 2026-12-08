@@ -49,13 +49,14 @@ function steerTo(angle: number, target: number, rate: number, dt: number): numbe
 }
 
 /** 前進一格；target 有值時衝向飼料，沒有時隨機漫游並避開缸壁 */
-export function step(f: Swimmer, dt: number, b: Bounds, target?: { x: number; y: number }): Swimmer {
+/** boost：衝刺時的速度倍數（搶到的魚衝最快，陪搶的魚慢一點） */
+export function step(f: Swimmer, dt: number, b: Bounds, target?: { x: number; y: number }, boost = 3): Swimmer {
   let { angle, turn } = f;
   let speed = f.speed;
 
   if (target) {
     angle = steerTo(angle, Math.atan2(target.y - f.y, target.x - f.x), 4, dt);
-    speed = f.speed * 3;
+    speed = f.speed * boost;
   } else {
     turn = Math.max(-0.8, Math.min(0.8, turn + (Math.random() - 0.5) * 3 * dt));
     angle += turn * dt;

@@ -59,6 +59,14 @@ textarea {
 }
 .chomp { animation: chomp 520ms var(--ease-out); }
 
+/* 撒點心時旁邊飄落的米粒 */
+@keyframes rice {
+  0% { transform: translateY(-6px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(var(--fall)); opacity: 0; }
+}
+.rice { animation: rice 1.4s ease-in both; }
+
 /* 咬下去時飛散的點心碎屑 */
 @keyframes crumb {
   0% { transform: translate(0, 0) scale(1); opacity: 1; }
@@ -140,7 +148,7 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .bob, .egg-rock, .bubble, .wiggle, .blink, .reveal-glow, .animate-pulse { animation: none; }
   .panel-in, .toast-in, .reveal-in { animation: fadeOnly 200ms ease; }
-  .net-drop, .net-break, .chomp, .bite-pop, .crumb { animation-duration: 1ms; }
+  .net-drop, .net-break, .chomp, .bite-pop, .crumb, .rice { animation-duration: 1ms; }
   .snack-sway { animation: none; }
   .flip-inner { transition: none; }
   .press:active { transform: none; }

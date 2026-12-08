@@ -174,7 +174,7 @@ export function syncLobby(classId: string, students: Student[], current: ClassLo
 /** 丟一顆點心進大白板魚缸：當下就決定誰搶到並入帳，大白板再播放那條魚游過去吃掉的動畫 */
 export async function triggerFeed(classId: string, students: Student[]): Promise<FeedEvent> {
   const seat = pickFeeder(students);
-  const ev: FeedEvent = { type: 'feed', id: uid(), seat, x: 0.1 + Math.random() * 0.75 };
+  const ev: FeedEvent = { type: 'feed', id: uid(), seat, x: 0.44 + Math.random() * 0.12 };
   await updateDoc(classRef(classId), { liveEvent: ev });
   if (seat !== null) await adjustMany(classId, [{ seat, snacks: 1 }], 'feed', '餵魚搶食吃到點心', 'teacher');
   return ev;

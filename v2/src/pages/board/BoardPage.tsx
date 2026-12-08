@@ -62,7 +62,7 @@ export default function BoardPage() {
         <FullscreenButton />
       </header>
 
-      <div className="flex-1 grid grid-cols-[1fr_320px] gap-4">
+      <div className="flex-1 grid grid-cols-[minmax(0,1fr)_minmax(320px,30%)] gap-4">
         <div className="relative no-print">
           <FishTank students={students} check={check} highlight={highlight} feed={info.liveEvent?.type === 'feed' ? info.liveEvent : null} onPick={setPicked} />
           <LiveStage event={info.liveEvent} students={students} onHighlight={onHighlight} />

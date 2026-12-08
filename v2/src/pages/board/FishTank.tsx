@@ -140,12 +140,23 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
           if (d.seat === null && now - d.born > EAT_DEADLINE) removeDrop(d.id);
           else if (d.seat !== null && (now - d.born > EAT_DEADLINE || !stages.has(d.seat))) eat(d);
         });
+        const seen = [...drops.current.values()].filter((d) => d.seat !== null && now - d.born > NOTICE_DELAY);
         stages.forEach((stage, seat) => {
           const prev = state.current.get(seat) ?? spawn(seat, stage, b);
-          // 搶到點心的魚衝向自己那顆點心，嘴巴碰到就吃掉
-          const mine = [...drops.current.values()].find((d) => d.seat === seat && now - d.born > NOTICE_DELAY);
-          const target = mine ? { x: mine.x - FISH_W / 2, y: mine.y - FISH_H / 2 } : undefined;
-          const next = still ? prev : step(prev, dt, b, target);
+          // 看到點心，所有魚都衝過去搶：搶到的魚游最快、碰到就吃掉；
+          // 其他魚衝到點心旁邊撲空，點心被吃掉後再散開
+          const mine = seen.find((d) => d.seat === seat);
+          const rival = mine ? undefined : seen[0];
+          let target: { x: number; y: number } | undefined;
+          if (mine) target = { x: mine.x - FISH_W / 2, y: mine.y - FISH_H / 2 };
+          else if (rival) {
+            const cx = prev.x + FISH_W / 2;
+            const cy = prev.y + FISH_H / 2;
+            const dist = Math.max(1, Math.hypot(rival.x - cx, rival.y - cy));
+            const gap = Math.min(dist, 50 + (seat % 3) * 14);
+            target = { x: rival.x - ((rival.x - cx) / dist) * gap - FISH_W / 2, y: rival.y - ((rival.y - cy) / dist) * gap - FISH_H / 2 };
+          }
+          const next = still ? prev : step(prev, dt, b, target, mine ? 3.2 : 2.2);
           if (mine && Math.hypot(next.x + FISH_W / 2 - mine.x, next.y + FISH_H / 2 - mine.y) < 28) eat(mine);
           state.current.set(seat, next);
           const n = nodes.current.get(seat);
@@ -170,7 +181,7 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
   };
 
   return (
-    <div ref={boxRef} className="relative rounded-2xl overflow-hidden border border-line h-full min-h-[520px]"
+    <div ref={boxRef} className="relative rounded-2xl overflow-hidden border border-line h-full min-h-[440px]"
       style={{ background: 'linear-gradient(180deg,#C7D8D4 0%,#A9C4C2 45%,#8FAFAC 100%)' }}>
       {BUBBLES.map((x, i) => (
         <span key={x} className="bubble absolute bottom-0" style={{ left: `${x}%`, animationDelay: `${i * 1.3}s` }}>
@@ -218,6 +229,11 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
         <span key={id} ref={(el) => { if (el) dropNodes.current.set(id, el); else dropNodes.current.delete(id); }}
           className="absolute left-0 top-0 z-[14] pointer-events-none will-change-transform" style={{ transform: 'translateY(-40px)' }}>
           <span className="snack-sway block drop-shadow-[0_2px_3px_rgba(62,58,53,0.35)]"><Sprite src="items/snack.png" scale={3} alt="點心" /></span>
+          {/* 撒下來時旁邊飄落的米粒 */}
+          {[-22, -10, 6, 18, 30, 40].map((dx, i) => (
+            <span key={i} className="rice absolute block w-1.5 h-1.5 bg-ivory border border-[#3E3A35]/60"
+              style={{ left: SNACK / 2 + dx - 3, top: 8, animationDelay: `${i * 90}ms`, ['--fall' as string]: `${50 + (i % 3) * 22}px` }} />
+          ))}
         </span>
       ))}
 
