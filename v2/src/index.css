@@ -59,6 +59,14 @@ textarea {
 }
 .chomp { animation: chomp 520ms var(--ease-out); }
 
+/* 搶到點心或被捕魚網抓到的魚冒金光 */
+@keyframes goldGlow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(232, 190, 92, 0)); }
+  40% { filter: drop-shadow(0 0 10px rgba(240, 200, 100, 0.95)) drop-shadow(0 0 4px #fff3c4); }
+}
+.gold-glow { animation: goldGlow 900ms ease-in-out 2; }
+.gold-glow-hold { animation: goldGlow 1.2s ease-in-out infinite; }
+
 /* 撒點心時旁邊飄落的米粒 */
 @keyframes rice {
   0% { transform: translateY(-6px); opacity: 0; }
@@ -145,11 +153,13 @@ textarea {
 
 /* 減少動態：保留淡入淡出幫助理解，拿掉位移與持續晃動 */
 @keyframes fadeOnly { from { opacity: 0; } }
+/*
+ * 系統設定「減少動態」時（學校電腦常預設關閉動畫）只收斂介面轉場；
+ * 魚缸裡的游動、撒飯糰、搶食、捕魚網是給全班看的內容本身，照常播放。
+ */
 @media (prefers-reduced-motion: reduce) {
-  .bob, .egg-rock, .bubble, .wiggle, .blink, .reveal-glow, .animate-pulse { animation: none; }
+  .wiggle, .blink, .reveal-glow, .animate-pulse { animation: none; }
   .panel-in, .toast-in, .reveal-in { animation: fadeOnly 200ms ease; }
-  .net-drop, .net-break, .chomp, .bite-pop, .crumb, .rice { animation-duration: 1ms; }
-  .snack-sway { animation: none; }
   .flip-inner { transition: none; }
   .press:active { transform: none; }
 }

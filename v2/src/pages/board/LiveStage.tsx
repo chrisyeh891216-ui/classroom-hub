@@ -48,8 +48,10 @@ export default function LiveStage({ event, students, onHighlight }: Props) {
     <div className="absolute inset-0 z-20 bg-ink/40 flex items-center justify-center">
       <div className="relative bg-water/90 rounded-3xl border-4 border-ivory w-[520px] h-[360px] flex flex-col items-center justify-center overflow-hidden">
         {s && (
-          <PixelFish species={s.fishSpecies} color={s.fishColor} stage={s.fishStage} scale={8}
-            armor={s.equippedArmor} sword={s.equippedSword} roleId={shownTool(s)} />
+          <div className="gold-glow-hold">
+            <PixelFish species={s.fishSpecies} color={s.fishColor} stage={s.fishStage} scale={8}
+              armor={s.equippedArmor} sword={s.equippedSword} roleId={shownTool(s)} />
+          </div>
         )}
         <div className={`absolute inset-0 ${phase === 'result' && current.escaped ? 'net-break' : 'net-drop'}`}
           style={{ backgroundImage: NET_BG, backgroundSize: '128px 128px', imageRendering: 'pixelated' }} />

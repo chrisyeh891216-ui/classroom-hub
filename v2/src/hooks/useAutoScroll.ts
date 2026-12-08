@@ -2,13 +2,13 @@ import { useEffect, useRef } from 'react';
 
 /**
  * 內容超出高度時慢慢往下捲，捲到底停一下再回到最上面，循環播放。
- * 手指或滑鼠停在上面時暫停，方便按按鈕；系統設定「減少動態」時不自動捲，可自己捲。
+ * 手指或滑鼠停在上面時暫停，方便按按鈕。
  */
 export function useAutoScroll<T extends HTMLElement>(speed = 18) {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el) return;
     let raf = 0;
     let last = performance.now();
     let holdUntil = last + 2000;

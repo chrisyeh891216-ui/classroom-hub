@@ -109,11 +109,19 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
     const bite = { id: d.id, seat: d.seat, x: d.x, y: Math.max(48, d.y) };
     setBites((b) => [...b, bite]);
     window.setTimeout(() => setBites((b) => b.filter((x) => x.id !== bite.id)), 1600);
-    const mouth = nodes.current.get(d.seat)?.body.querySelector<HTMLElement>('[data-chomp]');
+    const node = nodes.current.get(d.seat);
+    const mouth = node?.body.querySelector<HTMLElement>('[data-chomp]');
     if (mouth) {
       mouth.classList.remove('chomp');
       void mouth.offsetWidth;
       mouth.classList.add('chomp');
+    }
+    // 搶到的魚冒金光一下，跟被捕魚網抓到時一樣
+    if (node) {
+      node.body.classList.remove('gold-glow');
+      void node.body.offsetWidth;
+      node.body.classList.add('gold-glow');
+      window.setTimeout(() => node.body.classList.remove('gold-glow'), 1800);
     }
   };
   const stageKey = fish.map((s) => `${s.seat}:${s.fishStage}`).join(',');
@@ -122,8 +130,6 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
     let raf = 0;
     let last = performance.now();
     const stages = new Map(fish.map((s) => [s.seat, s.fishStage]));
-    // 系統設定「減少動態」時，魚停在各自位置，不游動
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
@@ -156,7 +162,7 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
             const gap = Math.min(dist, 50 + (seat % 3) * 14);
             target = { x: rival.x - ((rival.x - cx) / dist) * gap - FISH_W / 2, y: rival.y - ((rival.y - cy) / dist) * gap - FISH_H / 2 };
           }
-          const next = still ? prev : step(prev, dt, b, target, mine ? 3.2 : 2.2);
+          const next = step(prev, dt, b, target, mine ? 3.2 : 2.2);
           if (mine && Math.hypot(next.x + FISH_W / 2 - mine.x, next.y + FISH_H / 2 - mine.y) < 28) eat(mine);
           state.current.set(seat, next);
           const n = nodes.current.get(seat);
@@ -199,7 +205,7 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
         <button key={s.seat} ref={bind(s.seat)} onClick={() => onPick(s)}
           className="absolute left-0 top-0 flex flex-col items-center will-change-transform"
           style={{ zIndex: highlight.includes(s.seat) ? 15 : 5 + s.fishStage }}>
-          <div data-face className={highlight.includes(s.seat) ? 'drop-shadow-[0_0_6px_#FDFBF7]' : ''}>
+          <div data-face className={highlight.includes(s.seat) ? 'gold-glow-hold' : ''}>
             <div className="bob" style={{ animationDelay: `-${rand(s.seat, 7) * 3}s` }}>
               <div data-chomp>
                 <PixelFish species={s.fishSpecies} color={s.fishColor} stage={s.fishStage}
@@ -214,7 +220,7 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
 
       {eggs.map((s, i) => (
         <button key={s.seat} onClick={() => onPick(s)}
-          className={`absolute flex flex-col items-center ${highlight.includes(s.seat) ? 'z-20' : 'z-10'}`}
+          className={`absolute flex flex-col items-center ${highlight.includes(s.seat) ? 'z-20 gold-glow-hold' : 'z-10'}`}
           style={{ bottom: i % 2 ? 4 : 18, left: `${1 + (i * 94) / Math.max(1, eggs.length)}%` }}>
           <div className="egg-rock" style={{ animationDelay: `-${rand(s.seat, 8) * 4}s` }}>
             <PixelFish species="" color={s.fishColor} stage={0}
