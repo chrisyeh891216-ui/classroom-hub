@@ -59,7 +59,7 @@ function LoginPage() {
         <p className="text-sm text-ink/60">每個 Google 帳號都有自己的私人工作區，只看得到自己建立的班級。</p>
         {IN_APP && <OpenInBrowserHint />}
         <GoogleSignInButton onError={onError} />
-        <button className="text-xs text-ink/50 underline" onClick={() => signInWithGooglePopup().catch(() => setErr('登入失敗，請再試一次'))}>
+        <button className="text-xs text-ink/50 underline" onClick={() => signInWithGooglePopup().catch((e: { code?: string; message?: string }) => setErr(`登入失敗（${e.code ?? e.message ?? '未知原因'}），請再試一次`))}>
           按鈕沒反應？改用彈出視窗登入
         </button>
         {err && <p className="text-sm text-[#A0584A]">{err}</p>}

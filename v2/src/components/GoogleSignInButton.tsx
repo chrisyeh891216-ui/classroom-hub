@@ -50,9 +50,9 @@ export default function GoogleSignInButton({ onError }: { onError: (msg: string)
           use_fedcm_for_button: true,
           callback: ({ credential }) => {
             setBusy(true);
-            signInWithGoogleIdToken(credential).catch(() => {
+            signInWithGoogleIdToken(credential).catch((e: { code?: string; message?: string }) => {
               setBusy(false);
-              onError('登入失敗，請再試一次');
+              onError(`登入失敗（${e.code ?? e.message ?? '未知原因'}），請再試一次`);
             });
           },
         });
