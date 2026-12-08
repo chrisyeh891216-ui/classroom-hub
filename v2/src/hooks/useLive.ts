@@ -17,11 +17,6 @@ export function useClassInfo(classId: string | undefined, dailyReset = false) {
     if (!classId) return;
     setInfo(null);
     setMissing(false);
-    if (dailyReset) {
-      repairClass(classId)
-        .then(() => Promise.all([ensureDailyReset(classId), ensureWeeklySalary(classId)]))
-        .catch(() => undefined);
-    }
     return onSnapshot(
       classRef(classId),
       (snap) => {
@@ -36,7 +31,15 @@ export function useClassInfo(classId: string | undefined, dailyReset = false) {
         setInfo(null);
       },
     );
-  }, [classId, dailyReset]);
+  }, [classId]);
+  // 老師端：補齊舊班級資料，並在每天第一次（含開著過夜換日時）把健康值歸零、發週俸
+  const today = useToday();
+  useEffect(() => {
+    if (!classId || !dailyReset) return;
+    repairClass(classId)
+      .then(() => Promise.all([ensureDailyReset(classId), ensureWeeklySalary(classId)]))
+      .catch(() => undefined);
+  }, [classId, dailyReset, today]);
   return { info, missing };
 }
 
@@ -82,15 +85,30 @@ export function useStudent(classId: string | undefined, seat: number | null) {
 
 const EMPTY: DailyCheck = { homework: {}, correction: {}, exercise: {} };
 
+/**
+ * 今天的日期，過了午夜會自動換成新的一天。
+ * 大白板、手機常常開著過夜，不跟著換日的話，隔天還會顯示昨天的打勾、健康值也不會歸零。
+ */
+export function useToday() {
+  const [today, setToday] = useState(todayStr());
+  useEffect(() => {
+    const t = window.setInterval(() => setToday(todayStr()), 60 * 1000);
+    return () => window.clearInterval(t);
+  }, []);
+  return today;
+}
+
 export function useDailyCheck(classId: string | undefined) {
+  const today = useToday();
   const [check, setCheck] = useState<DailyCheck>(EMPTY);
   useEffect(() => {
     if (!classId) return;
-    return onSnapshot(checkRef(classId, todayStr()), (snap) => {
+    setCheck(EMPTY);
+    return onSnapshot(checkRef(classId, today), (snap) => {
       const d = snap.data() as Partial<DailyCheck> | undefined;
       setCheck({ homework: d?.homework ?? {}, correction: d?.correction ?? {}, exercise: d?.exercise ?? {} });
     }, () => undefined);
-  }, [classId]);
+  }, [classId, today]);
   return check;
 }
 
