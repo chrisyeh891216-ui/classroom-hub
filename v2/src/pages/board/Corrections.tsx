@@ -1,6 +1,7 @@
 import { Button } from '../../components/ui';
 import { todayStr } from '../../services/fishEngine';
 import type { ClassInfo } from '../../types';
+import Icon from '../../components/Icon';
 
 /** 要訂正（唯讀，只顯示座號；可列印） */
 export default function Corrections({ info }: { info: ClassInfo }) {
@@ -13,7 +14,7 @@ export default function Corrections({ info }: { info: ClassInfo }) {
         <Button variant="secondary" className="no-print text-xs px-2 py-1" onClick={() => window.print()}>列印</Button>
       </div>
       {items.length === 0 ? (
-        <p className="text-2xl text-ink/40 mt-3">全部完成 🎉</p>
+        <p className="text-2xl text-ink/40 mt-3 flex items-center gap-2">全部完成 <Icon name="confetti" scale={2} /></p>
       ) : (
         <div className="space-y-3 mt-3 max-h-[40vh] overflow-auto">
           {items.map((x) => (

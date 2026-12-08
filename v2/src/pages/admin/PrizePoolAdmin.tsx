@@ -6,13 +6,15 @@ import { grantCard, redeemCard, redeemTicket } from '../../services/lotteryServi
 import { uid } from '../../services/refs';
 import type { BackpackItem, PrizeItem, PrizeKind, Rarity } from '../../types';
 import type { AdminProps } from './adminTypes';
+import Icon, { type IconName } from '../../components/Icon';
+import Sprite from '../../components/Sprite';
 
 const KIND_LABEL: Record<PrizeKind, string> = {
   armor: '盔甲', sword: '寶劍', snack: '點心', points: '個人加分', classPoints: '全班加分', combo: '個人＋全班', card: '文字獎勵卡', ticket: '活動券',
 };
 
-function PoolEditor({ title, pool, kinds, onSave, onReset }: {
-  title: string; pool: PrizeItem[]; kinds: PrizeKind[]; onSave: (p: PrizeItem[]) => void; onReset: () => void;
+function PoolEditor({ icon, title, pool, kinds, onSave, onReset }: {
+  icon: IconName; title: string; pool: PrizeItem[]; kinds: PrizeKind[]; onSave: (p: PrizeItem[]) => void; onReset: () => void;
 }) {
   const [name, setName] = useState('');
   const [rarity, setRarity] = useState<Rarity>('rare');
@@ -23,7 +25,7 @@ function PoolEditor({ title, pool, kinds, onSave, onReset }: {
   return (
     <Card className="p-5 space-y-3">
       <div className="flex justify-between items-center">
-        <h2 className="font-bold text-lg">{title}</h2>
+        <h2 className="font-bold text-lg flex items-center gap-2"><Icon name={icon} />{title}</h2>
         <Button variant="secondary" onClick={onReset}>一鍵還原預設</Button>
       </div>
       {RARITY_ORDER.slice().reverse().map((r) => (
@@ -100,16 +102,16 @@ export default function PrizePoolAdmin(props: AdminProps) {
   );
   return (
     <div className="grid lg:grid-cols-2 gap-5">
-      <PoolEditor title="🌱 個人成長獎池" pool={info.personalPool}
+      <PoolEditor icon="sprout" title="個人成長獎池" pool={info.personalPool}
         kinds={['points', 'classPoints', 'combo', 'card', 'snack', 'armor', 'sword']}
         onSave={(p) => run(() => updateClass(classId, { personalPool: p }), '已更新')}
         onReset={() => run(() => updateClass(classId, { personalPool: DEFAULT_PERSONAL_POOL }), '已還原個人獎池')} />
-      <PoolEditor title="🎪 班級活動獎池" pool={info.classPool} kinds={['ticket', 'classPoints']}
+      <PoolEditor icon="tent" title="班級活動獎池" pool={info.classPool} kinds={['ticket', 'classPoints']}
         onSave={(p) => run(() => updateClass(classId, { classPool: p }), '已更新')}
         onReset={() => run(() => updateClass(classId, { classPool: DEFAULT_CLASS_POOL }), '已還原班級獎池')} />
 
       <Card className="p-5">
-        <h2 className="font-bold text-lg mb-3">🎫 學生實體使用卡（{cards.length}）</h2>
+        <h2 className="font-bold text-lg mb-3 flex items-center gap-2"><Sprite src="items/card.png" scale={2} />學生實體使用卡（{cards.length}）</h2>
         <p className="text-xs text-ink/60 mb-2">按「核銷」＝使用，卡片即從學生背包消失。</p>
         {cards.length === 0 && <p className="text-sm text-ink/60">目前沒有待核銷的卡片</p>}
         <div className="space-y-2">
@@ -124,7 +126,7 @@ export default function PrizePoolAdmin(props: AdminProps) {
       </Card>
 
       <Card className="p-5">
-        <h2 className="font-bold text-lg mb-3">🏆 班級大獎庫</h2>
+        <h2 className="font-bold text-lg mb-3 flex items-center gap-2"><Icon name="trophy" />班級大獎庫</h2>
         {info.classPrizes.length === 0 && <p className="text-sm text-ink/60">尚未抽出班級活動券</p>}
         <div className="space-y-2">
           {[...info.classPrizes].reverse().map((t) => (

@@ -8,6 +8,7 @@ import { useToast } from '../../hooks/useToast';
 import { canEvolve, nextThreshold } from '../../services/fishEngine';
 import { care, evolve } from '../../services/studentService';
 import type { Student } from '../../types';
+import Icon from '../../components/Icon';
 
 export default function FishCenter({ classId, s }: { classId: string; s: Student }) {
   const { msg, run } = useToast();
@@ -64,20 +65,20 @@ export default function FishCenter({ classId, s }: { classId: string; s: Student
         {canEvolve(s) && (
           <div className="pt-2 space-y-1">
             <Button variant="danger" disabled={busy} className="w-full animate-pulse" onClick={doEvolve}>
-              ✨ 進化為{STAGES[s.fishStage + 1]}
+              <span className="flex items-center justify-center gap-2"><Icon name="sparkle" />進化為{STAGES[s.fishStage + 1]}</span>
             </Button>
             <p className="text-xs text-earth">已達門檻！要不要進化由你決定，也可以先保持現在的樣子。</p>
           </div>
         )}
       </section>
 
-      <Modal open={!!revealed} onClose={() => setRevealed(null)} title="🎉 大魚揭曉">
+      <Modal open={!!revealed} onClose={() => setRevealed(null)} title="大魚揭曉">
         {revealed && (
           <div className="text-center space-y-3">
             <div className="bg-water/50 rounded-xl py-6">
               <PixelFish species={revealed.fishSpecies} color={revealed.fishColor} stage={ADULT_STAGE} scale={6} />
             </div>
-            <div className="text-xl font-bold">{adultName(revealed.fishSpecies, revealed.fishColor)}</div>
+            <div className="text-xl font-bold flex items-center justify-center gap-2"><Icon name="confetti" />{adultName(revealed.fishSpecies, revealed.fishColor)}</div>
             <p className="text-sm text-ink/60">已收錄進圖鑑，這就是你的魚了！</p>
           </div>
         )}

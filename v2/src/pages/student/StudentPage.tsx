@@ -14,6 +14,7 @@ import Backpack from './Backpack';
 import QuizZone from './QuizZone';
 import CheckerDesk from './CheckerDesk';
 import EggPicker from './EggPicker';
+import Icon, { type IconName } from '../../components/Icon';
 
 type Tab = 'fish' | 'lottery' | 'backpack' | 'quiz' | 'checker';
 
@@ -113,12 +114,12 @@ function StudentHome({ classId, seat, tab, setTab, logout }: {
   }
 
   const isChecker = info.checkers.includes(seat);
-  const tabs: { id: Tab; label: string }[] = [
-    { id: 'fish', label: '🐟 養成' },
-    { id: 'lottery', label: '🎰 抽獎' },
-    { id: 'backpack', label: '🎒 背包' },
-    { id: 'quiz', label: '📝 練習' },
-    ...(isChecker ? [{ id: 'checker' as Tab, label: '✅ 檢核員' }] : []),
+  const tabs: { id: Tab; label: string; icon: IconName | 'fish' }[] = [
+    { id: 'fish', label: '養成', icon: 'fish' },
+    { id: 'lottery', label: '抽獎', icon: 'slot-machine' },
+    { id: 'backpack', label: '背包', icon: 'backpack' },
+    { id: 'quiz', label: '練習', icon: 'practice' },
+    ...(isChecker ? [{ id: 'checker' as Tab, label: '檢核員', icon: 'check' as IconName }] : []),
   ];
 
   return (
@@ -130,8 +131,8 @@ function StudentHome({ classId, seat, tab, setTab, logout }: {
       <nav className="flex gap-2 mb-4 overflow-x-auto">
         {tabs.map((t) => (
           <button key={t.id} onClick={() => setTab(t.id)}
-            className={`px-4 py-2 rounded-full border whitespace-nowrap ${tab === t.id ? 'bg-earth text-ivory border-earth' : 'bg-ivory border-line'}`}>
-            {t.label}
+            className={`px-4 py-2 rounded-full border whitespace-nowrap flex items-center gap-1.5 ${tab === t.id ? 'bg-earth text-ivory border-earth' : 'bg-ivory border-line'}`}>
+            {t.icon === 'fish' ? <Sprite src="fish/fry.png" w={16} h={12} scale={2} /> : <Icon name={t.icon} />}{t.label}
           </button>
         ))}
       </nav>

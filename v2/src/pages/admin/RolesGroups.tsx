@@ -5,6 +5,7 @@ import { updateClass } from '../../services/classService';
 import { adjustAll, adjustMany, setRole } from '../../services/studentService';
 import type { Group } from '../../types';
 import type { AdminProps } from './adminTypes';
+import Icon from '../../components/Icon';
 
 export default function RolesGroups({ classId, info, students, run }: AdminProps) {
   const [groupBonus, setGroupBonus] = useState(1);
@@ -31,7 +32,7 @@ export default function RolesGroups({ classId, info, students, run }: AdminProps
   return (
     <div className="grid lg:grid-cols-2 gap-5">
       <Card className="p-5">
-        <h2 className="font-bold text-lg mb-1">👑 幹部與檢核員</h2>
+        <h2 className="font-bold text-lg mb-1 flex items-center gap-2"><Icon name="crown" />幹部與檢核員</h2>
         <p className="text-sm text-ink/60 mb-3">幹部自動綁定法具（健康加成）。檢核員最多 2 位（目前 {info.checkers.length}/2）。</p>
         <table className="w-full text-sm">
           <thead className="text-left text-ink/60"><tr><th>座號</th><th>姓名</th><th>幹部</th><th>檢核員</th><th>小組</th></tr></thead>
@@ -64,7 +65,7 @@ export default function RolesGroups({ classId, info, students, run }: AdminProps
 
       <Card className="p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-bold text-lg">👥 小組分組</h2>
+          <h2 className="font-bold text-lg flex items-center gap-2"><Icon name="group" />小組分組</h2>
           <Button variant="secondary" onClick={() => run(() => updateClass(classId, { groups: defaultGroups(info.seats) }), '已還原預設分組')}>還原預設分組</Button>
         </div>
         <div className="flex items-center gap-2 text-sm">
@@ -87,7 +88,7 @@ export default function RolesGroups({ classId, info, students, run }: AdminProps
           </div>
         ))}
         <div className="pt-3 border-t border-line space-y-2">
-          <h3 className="font-bold">🎉 全班加分</h3>
+          <h3 className="font-bold flex items-center gap-2"><Icon name="confetti" />全班加分</h3>
           <div className="flex gap-2">
             <input type="number" value={classBonus} onChange={(e) => setClassBonus(Number(e.target.value) || 0)}
               className="w-20 border border-line rounded-lg px-2 py-1 bg-paper" />

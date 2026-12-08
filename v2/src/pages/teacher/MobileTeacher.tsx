@@ -60,7 +60,7 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
   const [newPin, setNewPin] = useState('');
 
   const tapGrid = (id: Mode | 'catch') => {
-    if (id === 'catch') return run(() => triggerCatch(classId, students), '已在大白板降下漁網 🎣');
+    if (id === 'catch') return run(() => triggerCatch(classId, students), '已在大白板降下漁網');
     setMode(id);
     setUndo(null);
   };

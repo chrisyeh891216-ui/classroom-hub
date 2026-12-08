@@ -5,6 +5,7 @@ import { useToast } from '../../hooks/useToast';
 import { loadSubjectQuestions, pickRandom } from '../../services/checkService';
 import { adjust, bumpQuizCount } from '../../services/studentService';
 import type { Question, Student } from '../../types';
+import Icon from '../../components/Icon';
 
 interface Props {
   classId: string;
@@ -50,7 +51,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
         await adjust(classId, s.seat, { snacks: QUIZ_REWARD }, 'quiz', `自主練習 ${step.grade}年級${step.subject} 全對`, `seat-${s.seat}`);
       }
       await bumpQuizCount(classId, s.seat);
-    }, perfect ? `全對！獲得 ${QUIZ_REWARD} 份點心 🍙` : undefined);
+    }, perfect ? `全對！獲得 ${QUIZ_REWARD} 份點心` : undefined);
   };
 
   if (loading) return <p>題目載入中…</p>;
@@ -98,8 +99,8 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
     const correct = step.qs.filter((q, k) => step.chosen[k] === q.answer).length;
     return (
       <div className="space-y-4">
-        <h3 className="text-3xl font-bold">{correct === step.qs.length ? '全對！🎉' : `答對 ${correct} / ${step.qs.length}`}</h3>
-        <p className="text-lg">{correct === step.qs.length ? `🍙 拿到 ${QUIZ_REWARD} 份點心，可以去餵魚了！` : `要 5 題全對才有點心，再挑戰一次吧。`}</p>
+        <h3 className="text-3xl font-bold flex items-center gap-2">{correct === step.qs.length ? <>全對！<Icon name="confetti" scale={3} /></> : `答對 ${correct} / ${step.qs.length}`}</h3>
+        <p className="text-lg">{correct === step.qs.length ? `拿到 ${QUIZ_REWARD} 份點心，可以去餵魚了！` : `要 5 題全對才有點心，再挑戰一次吧。`}</p>
         <ol className="space-y-2">
           {step.qs.map((q, k) => {
             const ok = step.chosen[k] === q.answer;

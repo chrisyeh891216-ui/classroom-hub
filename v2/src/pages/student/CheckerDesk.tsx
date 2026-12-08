@@ -58,7 +58,7 @@ export default function CheckerDesk({ classId, seat }: { classId: string; seat: 
       </section>
 
       <section className="bg-paper border border-line rounded-xl p-4 space-y-3">
-        <h3 className="font-bold">🎫 協助核銷實體使用卡</h3>
+        <h3 className="font-bold flex items-center gap-2"><Sprite src="items/card.png" scale={2} />協助核銷實體使用卡</h3>
         <select value={target ?? ''} onChange={(e) => setTarget(e.target.value ? Number(e.target.value) : null)}
           className="border border-line rounded-lg px-3 py-2 bg-ivory w-full">
           <option value="">選擇同學座號</option>

@@ -4,6 +4,7 @@ import PixelFish from '../../components/PixelFish';
 import { shownTool } from '../../services/fishEngine';
 import Sprite from '../../components/Sprite';
 import { pelletLeftPct } from '../../services/swimEngine';
+import Icon from '../../components/Icon';
 
 const NET_BG = `url(${import.meta.env.BASE_URL}pixel/stage/net.png)`;
 
@@ -59,7 +60,7 @@ export default function LiveStage({ event, students, onHighlight, onChase }: Pro
           </span>
         ))}
         <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-ivory/95 border border-line rounded-2xl px-6 py-3 shadow-lg text-center">
-          <div className="font-bold text-xl">🍤 餵魚搶食！</div>
+          <div className="font-bold text-xl flex items-center justify-center gap-2"><Sprite src="items/snack.png" scale={2} />餵魚搶食！</div>
           {current.winners.length === 0 ? (
             <div className="text-sm text-ink/70 mt-1">目前沒有符合資格的魚（需幼魚以上且有健康值）</div>
           ) : (
@@ -92,7 +93,9 @@ export default function LiveStage({ event, students, onHighlight, onChase }: Pro
         </div>
         {phase === 'result' && (
           <div className={`absolute top-5 px-5 py-2 rounded-full text-xl font-bold shadow ${current.escaped ? 'bg-[#6F9592] text-ivory' : 'bg-[#A0584A] text-ivory'}`}>
-            {current.escaped ? '✨ 破網而出！免答' : '🎣 被捕獲！請回答問題'}
+            <span className="flex items-center gap-2">
+              {current.escaped ? <><Icon name="sparkle" />破網而出！免答</> : <><Sprite src="stage/net.png" w={64} h={64} scale={0.5} />被捕獲！請回答問題</>}
+            </span>
           </div>
         )}
       </div>

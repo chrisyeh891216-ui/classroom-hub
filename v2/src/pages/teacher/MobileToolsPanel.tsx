@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { payWeeklySalary, triggerFeed, updateClass } from '../../services/classService';
 import { adjustAll, adjustMany } from '../../services/studentService';
 import type { ClassInfo, Student } from '../../types';
+import Sprite from '../../components/Sprite';
 
 interface Props {
   classId: string;
@@ -29,8 +30,8 @@ export default function MobileToolsPanel({ classId, info, students, run }: Props
             <div className="grid grid-cols-3 gap-3">
               {[1, 3, 5].map((n) => (
                 <button key={n} className={tile}
-                  onClick={() => run(() => triggerFeed(classId, students, n), `丟了 ${n} 個點心 🍙`)}>
-                  🍙 丟 {n} 個
+                  onClick={() => run(() => triggerFeed(classId, students, n), `丟了 ${n} 個點心`)}>
+                  <span className="flex items-center justify-center gap-1.5"><Sprite src="items/snack.png" scale={2} />丟 {n} 個</span>
                 </button>
               ))}
             </div>

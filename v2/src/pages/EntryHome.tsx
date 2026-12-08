@@ -6,14 +6,15 @@ import HelpGuide from '../components/HelpGuide';
 import { createClass, ensureWorkspace, listMyClasses, type MyClass } from '../services/classService';
 import { downloadRosterTemplate, parseRoster, type RosterRow } from '../services/excelService';
 import { signInTeacher, signOutUser, useAuth } from '../hooks/useAuth';
+import Sprite from '../components/Sprite';
 
 const lastKey = (uid: string) => `hub-last-class-${uid}`;
 
 const ENTRIES = [
-  { path: 'board', title: '大白板公共端', desc: '教室投影・魚缸舞台・計時器', icon: '🖥' },
-  { path: 'student', title: '學生掃碼端', desc: '座號＋PIN 碼・養魚抽獎練習', icon: '🐟' },
-  { path: 'teacher/mobile', title: '手機教師端', desc: '九宮格快速打勾加分', icon: '📱' },
-  { path: 'teacher/admin', title: '電腦後台端', desc: '週結算・獎池・題庫・名冊・刪班', icon: '🗂' },
+  { path: 'board', title: '大白板公共端', desc: '教室投影・魚缸舞台・計時器', icon: 'icons/board.png' },
+  { path: 'student', title: '學生掃碼端', desc: '座號＋PIN 碼・養魚抽獎練習', icon: 'fish/goldfish-coral.png' },
+  { path: 'teacher/mobile', title: '手機教師端', desc: '九宮格快速打勾加分', icon: 'icons/phone.png' },
+  { path: 'teacher/admin', title: '電腦後台端', desc: '週結算・獎池・題庫・名冊・刪班', icon: 'icons/admin.png' },
 ];
 
 function Logo() {
@@ -198,7 +199,9 @@ function Workspace({ uid, email }: { uid: string; email: string }) {
         {ENTRIES.map((e) => (
           <button key={e.path} disabled={!selected} onClick={() => selected && nav(`/${e.path}/${encodeURIComponent(selected.id)}`)}
             className="text-left bg-ivory border border-line rounded-xl p-5 hover:border-earth transition disabled:opacity-40 disabled:cursor-not-allowed">
-            <div className="text-2xl">{e.icon}</div>
+            <div className="h-10 flex items-center">
+              {e.icon.startsWith('fish/') ? <Sprite src={e.icon} w={32} h={20} scale={2} /> : <Sprite src={e.icon} scale={3} />}
+            </div>
             <div className="font-bold text-lg mt-1">{e.title}</div>
             <div className="text-sm text-ink/60">{e.desc}</div>
           </button>

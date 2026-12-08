@@ -5,6 +5,7 @@ import { applyRoster, clearDrawHistory, deleteClass, removeStudent, resetToday, 
 import { useRoster } from '../../hooks/useLive';
 import { downloadRosterTemplate, parseRoster } from '../../services/excelService';
 import type { AdminProps } from './adminTypes';
+import Icon from '../../components/Icon';
 
 function confirmTwice(msg: string): boolean {
   return window.confirm(msg) && window.confirm('再次確認：此操作無法復原，確定執行？');
@@ -61,7 +62,7 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
   return (
     <div className="grid lg:grid-cols-[1.4fr_1fr] gap-5">
       <Card className="p-5">
-        <h2 className="font-bold text-lg mb-3">📇 學生名冊與 PIN 碼</h2>
+        <h2 className="font-bold text-lg mb-3 flex items-center gap-2"><Icon name="roster" />學生名冊與 PIN 碼</h2>
         <div className="grid grid-cols-2 gap-3 mb-2">
           <button className="bg-ivory border border-line rounded-xl py-3" onClick={() => run(downloadRosterTemplate)}>下載名冊範本</button>
           <button className="bg-[#6E7B63] text-ivory rounded-xl py-3" onClick={() => fileRef.current?.click()}>上傳 Excel 自動建立</button>
@@ -90,13 +91,13 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
 
       <div className="space-y-5">
         <Card className="p-5 space-y-3">
-          <h2 className="font-bold text-lg">🏫 班級設定</h2>
+          <h2 className="font-bold text-lg flex items-center gap-2"><Icon name="school" />班級設定</h2>
           <input value={className} onChange={(e) => setClassName(e.target.value)} className="w-full border border-line rounded-lg px-3 py-2 bg-paper" />
           <Button variant="secondary" onClick={() => run(() => updateClass(classId, { name: className.trim() || info.name }), '班級名稱已更新')}>更新名稱</Button>
         </Card>
 
         <Card className="p-5 space-y-3">
-          <h2 className="font-bold text-lg text-[#A0584A]">⚠️ 資料重設</h2>
+          <h2 className="font-bold text-lg text-[#A0584A] flex items-center gap-2"><Icon name="warning" />資料重設</h2>
           <Button variant="danger" className="w-full"
             onClick={() => confirmTwice('清除今日所有打勾，並扣回今日因打勾獲得的積分與健康值？') && run(() => resetToday(classId), '今日打勾已清除')}>
             清除今日打勾並扣回點數
@@ -117,7 +118,7 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
         </Card>
 
         <Card className="p-5 space-y-3 border-[#A0584A]">
-          <h2 className="font-bold text-lg text-[#A0584A]">🗑 刪除班級</h2>
+          <h2 className="font-bold text-lg text-[#A0584A] flex items-center gap-2"><Icon name="trash" />刪除班級</h2>
           <p className="text-sm text-ink/70">刪除後學生、魚缸、積分、紀錄、名冊全部清除，大白板與學生 QR 立即失效；你的私人題庫與其他班級保留。</p>
           <Button variant="danger" className="w-full" onClick={removeClass}>刪除「{info.name}」</Button>
           {deleting && <p className="text-sm text-[#A0584A]">{deleting}</p>}

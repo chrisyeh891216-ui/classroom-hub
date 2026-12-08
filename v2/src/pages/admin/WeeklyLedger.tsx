@@ -7,6 +7,7 @@ import { txCol } from '../../services/refs';
 import { adjustMany } from '../../services/studentService';
 import type { Transaction } from '../../types';
 import type { AdminProps } from './adminTypes';
+import Icon from '../../components/Icon';
 
 export default function WeeklyLedger({ classId, info, students, run }: AdminProps) {
   const [subject, setSubject] = useState(info.subjects[0] ?? '');
@@ -39,11 +40,11 @@ export default function WeeklyLedger({ classId, info, students, run }: AdminProp
   return (
     <div className="grid lg:grid-cols-2 gap-5">
       <Card className="p-5 space-y-4">
-        <h2 className="font-bold text-lg">💰 每週職務俸祿</h2>
+        <h2 className="font-bold text-lg flex items-center gap-2"><Icon name="money-bag" />每週職務俸祿</h2>
         <p className="text-sm text-ink/70">本週 {weekStr()}，上次發放 {info.lastSalaryWeek || '（尚未）'}。擔任幹部者每人 +3 分，每週限一次。</p>
         <Button onClick={() => run(() => payWeeklySalary(classId, students).then(loadTx), '俸祿已發放')}>發放本週俸祿</Button>
 
-        <h2 className="font-bold text-lg pt-3">📒 科任老師每週評量分</h2>
+        <h2 className="font-bold text-lg pt-3 flex items-center gap-2"><Icon name="gradebook" />科任老師每週評量分</h2>
         <div className="flex flex-wrap gap-2">
           {info.subjects.map((s) => (
             <span key={s} className="flex items-center">
@@ -77,7 +78,7 @@ export default function WeeklyLedger({ classId, info, students, run }: AdminProp
 
       <Card className="p-5">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="font-bold text-lg">🧾 交易流水帳</h2>
+          <h2 className="font-bold text-lg flex items-center gap-2"><Icon name="receipt" />交易流水帳</h2>
           <Button variant="secondary" onClick={loadTx}>重新整理</Button>
         </div>
         <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="搜尋座號、內容或經手人"

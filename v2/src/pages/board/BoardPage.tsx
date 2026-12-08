@@ -13,6 +13,7 @@ import FishPanel from './FishPanel';
 import FishTank from './FishTank';
 import LiveStage from './LiveStage';
 import WidgetBoard, { type Widget } from './WidgetBoard';
+import Icon from '../../components/Icon';
 
 export default function BoardPage() {
   const { classId = '' } = useParams();
@@ -53,7 +54,7 @@ export default function BoardPage() {
     <div className="min-h-screen p-4 flex flex-col gap-4">
       <header className="no-print flex items-center gap-4 bg-ivory border border-line rounded-2xl px-5 py-3">
         <div className="font-bold text-xl whitespace-nowrap">{info.name}</div>
-        <div className="flex-1 text-lg text-earth truncate">📜 {info.announcement}</div>
+        <div className="flex-1 text-lg text-earth truncate flex items-center gap-2"><Icon name="announcement" />{info.announcement}</div>
       </header>
 
       <div className="flex-1 grid grid-cols-[1fr_320px] gap-4">
