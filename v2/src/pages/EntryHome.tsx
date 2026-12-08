@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Card } from '../components/ui';
 import PixelFish from '../components/PixelFish';
 import HelpGuide from '../components/HelpGuide';
 import { createClass, ensureWorkspace, listMyClasses, type MyClass } from '../services/classService';
 import { downloadRosterTemplate, parseRoster, type RosterRow } from '../services/excelService';
-import { signInTeacher, signOutUser, useAuth } from '../hooks/useAuth';
+import { signOutUser, useAuth } from '../hooks/useAuth';
+import GoogleSignInButton from '../components/GoogleSignInButton';
 import Sprite from '../components/Sprite';
 
 const lastKey = (uid: string) => `hub-last-class-${uid}`;
@@ -49,7 +50,7 @@ function OpenInBrowserHint() {
 
 function LoginPage() {
   const [err, setErr] = useState('');
-  const [failed, setFailed] = useState(false);
+  const onError = useCallback((msg: string) => setErr(msg), []);
   return (
     <div className="min-h-screen p-6 flex flex-col items-center">
       <Logo />
@@ -57,9 +58,9 @@ function LoginPage() {
         <p className="font-bold text-lg">教師登入</p>
         <p className="text-sm text-ink/60">每個 Google 帳號都有自己的私人工作區，只看得到自己建立的班級。</p>
         {IN_APP && <OpenInBrowserHint />}
-        <Button className="w-full" onClick={() => signInTeacher().catch(() => { setErr('登入失敗，請再試一次'); setFailed(true); })}>使用 Google 登入</Button>
+        <GoogleSignInButton onError={onError} />
         {err && <p className="text-sm text-[#A0584A]">{err}</p>}
-        {failed && !IN_APP && <OpenInBrowserHint />}
+        {err && !IN_APP && <OpenInBrowserHint />}
         <p className="text-xs text-ink/40 pt-2">學生不用登入這裡：請掃大白板上的「診斷練習」QR code。</p>
         <HelpGuide className="text-sm" />
       </Card>
