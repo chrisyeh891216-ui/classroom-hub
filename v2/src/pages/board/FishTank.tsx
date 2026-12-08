@@ -45,6 +45,8 @@ const FISH_H = 50;
 const SNACK = 48;
 /** 搶到的魚超過這麼久還沒咬到（例如系統關閉動態），就直接算吃到 */
 const EAT_DEADLINE = 9000;
+/** 點心先往下飄一下，大家看清楚了，搶到的魚才衝過去 */
+const NOTICE_DELAY = 1200;
 
 const FIELDS: CheckField[] = ['homework', 'correction', 'exercise'];
 
@@ -141,7 +143,7 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
         stages.forEach((stage, seat) => {
           const prev = state.current.get(seat) ?? spawn(seat, stage, b);
           // 搶到點心的魚衝向自己那顆點心，嘴巴碰到就吃掉
-          const mine = [...drops.current.values()].find((d) => d.seat === seat);
+          const mine = [...drops.current.values()].find((d) => d.seat === seat && now - d.born > NOTICE_DELAY);
           const target = mine ? { x: mine.x - FISH_W / 2, y: mine.y - FISH_H / 2 } : undefined;
           const next = still ? prev : step(prev, dt, b, target);
           if (mine && Math.hypot(next.x + FISH_W / 2 - mine.x, next.y + FISH_H / 2 - mine.y) < 28) eat(mine);
