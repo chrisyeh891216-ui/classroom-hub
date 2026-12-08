@@ -1,22 +1,22 @@
 import { doc, increment, runTransaction } from 'firebase/firestore';
 import { db } from '../firebase/config';
-import { cardMinutes, CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_ORDER, RARITY_RATE } from '../constants';
+import { cardMinutes, CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_ORDER, RARITY_RATE, rarityRates } from '../constants';
 import type { ActiveCard, BackpackItem, ClassInfo, ClassTicket, PrizeItem, Rarity, Student } from '../types';
 import { classRef, studentRef, txCol, uid } from './refs';
 
-function rollRarity(rand: () => number = Math.random): Rarity {
+function rollRarity(rates: Record<Rarity, number>, rand: () => number = Math.random): Rarity {
   let r = rand() * 100;
   for (const rarity of RARITY_ORDER) {
-    r -= RARITY_RATE[rarity];
+    r -= rates[rarity];
     if (r < 0) return rarity;
   }
   return 'rare';
 }
 
 /** 先抽稀有度，再於該稀有度內均等抽獎；若該層無獎品則往下層遞補 */
-function drawFromPool(pool: PrizeItem[]): PrizeItem {
+function drawFromPool(pool: PrizeItem[], rates: Record<Rarity, number> = RARITY_RATE): PrizeItem {
   if (pool.length === 0) throw new Error('獎池是空的');
-  const rarity = rollRarity();
+  const rarity = rollRarity(rates);
   const start = RARITY_ORDER.indexOf(rarity);
   for (let i = start; i >= 0; i--) {
     const tier = pool.filter((p) => p.rarity === RARITY_ORDER[i]);
@@ -36,7 +36,7 @@ export async function personalDraw(classId: string, seat: number): Promise<Prize
     if (s.currentPoints < PERSONAL_DRAW_COST) throw new Error(`積分不足 ${PERSONAL_DRAW_COST} 分`);
     const emptyIdx = s.backpack.findIndex((b) => b === null);
     if (emptyIdx < 0) throw new Error('背包已滿，請先使用或核銷卡片');
-    const prize = drawFromPool(info.personalPool);
+    const prize = drawFromPool(info.personalPool, rarityRates(s.fishStage));
     const patch: Record<string, unknown> = { currentPoints: increment(-PERSONAL_DRAW_COST) };
     if (prize.kind === 'snack') patch.snacks = increment(prize.amount);
     const everyone = prize.kind === 'classPoints' ? prize.amount : prize.kind === 'combo' ? prize.classAmount ?? 0 : 0;

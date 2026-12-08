@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PERSONAL_DRAW_COST, RARITY_COLOR, RARITY_LABEL, RARITY_ORDER, RARITY_RATE } from '../../constants';
+import { ADULT_STAGE, PERSONAL_DRAW_COST, RARITY_COLOR, RARITY_LABEL, RARITY_ORDER, rarityRates, STAGES } from '../../constants';
 import { Button, Toast } from '../../components/ui';
 import Sprite from '../../components/Sprite';
 import { useToast } from '../../hooks/useToast';
@@ -45,16 +45,21 @@ export default function LotteryMachine({ classId, s }: { classId: string; s: Stu
     setSpinning(false);
   };
 
+  const rates = rarityRates(s.fishStage);
   const big = results.some((r) => r.rarity === 'mythic' || r.rarity === 'legendary');
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-2 text-xs">
-        {RARITY_ORDER.map((r) => (
-          <span key={r} className="px-2 py-1 rounded-full text-ivory" style={{ background: RARITY_COLOR[r] }}>
-            {RARITY_LABEL[r]} {RARITY_RATE[r]}%
-          </span>
-        ))}
+      <div className="space-y-1.5">
+        <div className="flex flex-wrap gap-2 text-xs">
+          {RARITY_ORDER.map((r, i) => (
+            <span key={r} className={`px-2 py-1 rounded-full ${rates[r] > 0 ? 'text-ivory' : 'text-ink/50 bg-soft border border-line'}`}
+              style={rates[r] > 0 ? { background: RARITY_COLOR[r] } : undefined}>
+              {RARITY_LABEL[r]} {rates[r] > 0 ? `${Math.round(rates[r] * 10) / 10}%` : `${STAGES[i]}解鎖`}
+            </span>
+          ))}
+        </div>
+        {s.fishStage < ADULT_STAGE && <p className="text-xs text-ink/60">魚長大會解鎖更高的稀有度，長成大魚全部都抽得到。</p>}
       </div>
 
       <div className={`min-h-32 rounded-2xl border border-line flex items-center justify-center text-center p-3 ${spinning ? 'animate-pulse bg-soft' : 'bg-paper'} ${!spinning && big ? 'reveal-glow' : ''}`}>

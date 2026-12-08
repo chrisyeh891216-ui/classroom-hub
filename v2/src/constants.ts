@@ -77,6 +77,16 @@ export const RARITY_RATE: Record<Rarity, number> = {
   mythic: 5,
   legendary: 2,
 };
+/**
+ * 個人抽獎能抽到的稀有度跟著魚的成長走：魚卵只有稀有，魚苗多了超稀有……大魚全部都抽得到。
+ * 鎖住的稀有度機率為 0，其他依原本比例放大，加起來仍是 100%。
+ */
+export function rarityRates(stage: number): Record<Rarity, number> {
+  const open = RARITY_ORDER.slice(0, Math.min(RARITY_ORDER.length, stage + 1));
+  const total = open.reduce((sum, r) => sum + RARITY_RATE[r], 0);
+  return Object.fromEntries(RARITY_ORDER.map((r) => [r, open.includes(r) ? (RARITY_RATE[r] / total) * 100 : 0])) as Record<Rarity, number>;
+}
+
 export const RARITY_LABEL: Record<Rarity, string> = {
   rare: '稀有',
   superRare: '超稀有',
