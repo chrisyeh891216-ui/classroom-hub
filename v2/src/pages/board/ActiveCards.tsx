@@ -3,6 +3,7 @@ import HoldButton from '../../components/HoldButton';
 import Sprite from '../../components/Sprite';
 import { adjustActiveCard } from '../../services/lotteryService';
 import type { ActiveCard } from '../../types';
+import { useAutoScroll } from '../../hooks/useAutoScroll';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -21,6 +22,7 @@ const stepOf = (ms: number) => (ms > 86400000 ? 3600000 : 60000);
 /** 狀態列：已核銷、使用中的實體卡（座號・項目・倒數，例如一週桌遊卡倒數 7 天），長按 ＋／－ 調整剩餘時間 */
 export default function ActiveCards({ classId, cards }: { classId: string; cards: ActiveCard[] }) {
   const [now, setNow] = useState(Date.now());
+  const listRef = useAutoScroll<HTMLUListElement>();
   useEffect(() => {
     const t = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(t);
@@ -31,11 +33,13 @@ export default function ActiveCards({ classId, cards }: { classId: string; cards
 
   return (
     <div>
-      <h2 className="font-bold text-lg mb-2 flex items-center gap-2"><Sprite src="items/card.png" scale={2} />使用中的卡片</h2>
-      {live.length === 0 ? (
-        <p className="text-sm text-ink/40">目前沒有</p>
-      ) : (
-        <ul className="space-y-2 max-h-[30vh] overflow-auto">
+      <h2 className="font-bold text-lg mb-2 flex items-center gap-2">
+        <Sprite src="items/card.png" scale={2} />使用中的卡片
+        {live.length > 0 && <span className="ml-auto text-sm font-normal text-ink/60">{live.length} 張</span>}
+      </h2>
+      {live.length === 0 && <p className="text-sm text-ink/40">目前沒有</p>}
+      {/* 固定高度約三張卡，超過就自動慢慢捲動 */}
+      <ul ref={listRef} className={`space-y-2 max-h-[228px] overflow-y-auto overscroll-contain ${live.length > 3 ? 'scroll-fade' : ''} ${live.length === 0 ? 'hidden' : ''}`}>
           {live.map((c) => (
             <li key={c.uid} className="bg-paper border border-line rounded-lg px-2 py-1.5">
               <div className="flex items-center justify-between gap-2">
@@ -51,8 +55,7 @@ export default function ActiveCards({ classId, cards }: { classId: string; cards
               </div>
             </li>
           ))}
-        </ul>
-      )}
+      </ul>
     </div>
   );
 }

@@ -145,3 +145,10 @@ textarea {
   .flip-inner { transition: none; }
   .press:active { transform: none; }
 }
+
+/* 會捲動的清單：上下緣淡出，看得出還有內容 */
+.scroll-fade {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 18px), transparent 100%);
+  scrollbar-width: none;
+}
+.scroll-fade::-webkit-scrollbar { display: none; }
