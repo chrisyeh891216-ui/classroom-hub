@@ -59,6 +59,13 @@ textarea {
 }
 .chomp { animation: chomp 520ms var(--ease-out); }
 
+/* 咬下去時飛散的點心碎屑 */
+@keyframes crumb {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; }
+}
+.crumb { animation: crumb 600ms var(--ease-out) forwards; }
+
 /* 吃到點心浮起的標籤 */
 @keyframes bitePop {
   0% { transform: translateY(6px) scale(0.9); opacity: 0; }
@@ -133,7 +140,7 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .bob, .egg-rock, .bubble, .wiggle, .blink, .reveal-glow, .animate-pulse { animation: none; }
   .panel-in, .toast-in, .reveal-in { animation: fadeOnly 200ms ease; }
-  .net-drop, .net-break, .chomp, .bite-pop { animation-duration: 1ms; }
+  .net-drop, .net-break, .chomp, .bite-pop, .crumb { animation-duration: 1ms; }
   .snack-sway { animation: none; }
   .flip-inner { transition: none; }
   .press:active { transform: none; }

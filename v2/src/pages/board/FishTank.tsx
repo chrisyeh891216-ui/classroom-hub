@@ -42,7 +42,7 @@ interface Bite {
 const SINK_SPEED = 45;
 const FISH_W = 90;
 const FISH_H = 50;
-const SNACK = 32;
+const SNACK = 48;
 /** 搶到的魚超過這麼久還沒咬到（例如系統關閉動態），就直接算吃到 */
 const EAT_DEADLINE = 9000;
 
@@ -76,6 +76,7 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
   const dropNodes = useRef(new Map<string, HTMLElement>());
   const [dropIds, setDropIds] = useState<string[]>([]);
   const [bites, setBites] = useState<Bite[]>([]);
+  const [nobody, setNobody] = useState(false);
   const seenFeed = useRef<string | null | undefined>(undefined);
 
   // 新的丟點心事件：在魚缸頂端放一顆點心（剛打開大白板時的舊事件不播）
@@ -89,6 +90,10 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
     const width = boxRef.current?.clientWidth ?? 800;
     drops.current.set(feed.id, { id: feed.id, seat: feed.seat, x: feed.x * width, y: -SNACK, born: performance.now() });
     setDropIds((ids) => [...ids, feed.id]);
+    if (feed.seat !== null) return;
+    setNobody(true);
+    const t = window.setTimeout(() => setNobody(false), 4000);
+    return () => window.clearTimeout(t);
   }, [feed]);
 
   const removeDrop = (id: string) => {
@@ -210,14 +215,26 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
       {dropIds.map((id) => (
         <span key={id} ref={(el) => { if (el) dropNodes.current.set(id, el); else dropNodes.current.delete(id); }}
           className="absolute left-0 top-0 z-[14] pointer-events-none will-change-transform" style={{ transform: 'translateY(-40px)' }}>
-          <span className="snack-sway block"><Sprite src="items/snack.png" scale={2} alt="點心" /></span>
+          <span className="snack-sway block drop-shadow-[0_2px_3px_rgba(62,58,53,0.35)]"><Sprite src="items/snack.png" scale={3} alt="點心" /></span>
         </span>
       ))}
 
+      {nobody && (
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[16] bg-ivory/95 border border-line rounded-full px-4 py-1.5 text-sm text-ink/80 shadow pointer-events-none">
+          沒有魚來搶（魚卵不會吃，孵化成魚苗後才會搶食）
+        </div>
+      )}
+
       {bites.map((b) => (
-        <div key={b.id} className="bite-pop absolute z-[16] pointer-events-none" style={{ left: b.x, top: b.y }}>
+        <div key={b.id} className="absolute z-[16] pointer-events-none" style={{ left: b.x, top: b.y }}>
+          {[[-26, -18], [24, -22], [-18, 16], [20, 14], [0, -30]].map(([dx, dy], i) => (
+            <span key={i} className="crumb absolute block w-2 h-2 bg-[#E9DFC9] border border-[#3E3A35]"
+              style={{ ['--dx' as string]: `${dx}px`, ['--dy' as string]: `${dy}px` }} />
+          ))}
+          <div className="bite-pop">
           <div className="-translate-x-1/2 -translate-y-full flex items-center gap-1 bg-ivory/95 border border-line rounded-full px-2.5 py-0.5 text-sm font-bold text-earth whitespace-nowrap shadow">
             <Sprite src="items/snack.png" scale={1} />{b.seat} 號 +1 點心
+          </div>
           </div>
         </div>
       ))}
