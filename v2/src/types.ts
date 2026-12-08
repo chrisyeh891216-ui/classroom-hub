@@ -89,7 +89,7 @@ export interface CatchEvent {
 export type LiveEvent = FeedEvent | CatchEvent;
 
 /** 學生登入前看得到的選魚大廳（classes/{classId}/public/lobby）：只有座號與魚的外觀，沒有姓名 */
-export interface LobbyFish {
+interface LobbyFish {
   stage: number;
   color: string;
   species: string;

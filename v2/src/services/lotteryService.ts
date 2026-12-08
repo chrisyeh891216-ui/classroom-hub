@@ -4,7 +4,7 @@ import { cardMinutes, CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_ORDER, RARITY_
 import type { ActiveCard, BackpackItem, ClassInfo, ClassTicket, PrizeItem, Rarity, Student } from '../types';
 import { classRef, studentRef, txCol, uid } from './refs';
 
-export function rollRarity(rand: () => number = Math.random): Rarity {
+function rollRarity(rand: () => number = Math.random): Rarity {
   let r = rand() * 100;
   for (const rarity of RARITY_ORDER) {
     r -= RARITY_RATE[rarity];
@@ -14,7 +14,7 @@ export function rollRarity(rand: () => number = Math.random): Rarity {
 }
 
 /** 先抽稀有度，再於該稀有度內均等抽獎；若該層無獎品則往下層遞補 */
-export function drawFromPool(pool: PrizeItem[]): PrizeItem {
+function drawFromPool(pool: PrizeItem[]): PrizeItem {
   if (pool.length === 0) throw new Error('獎池是空的');
   const rarity = rollRarity();
   const start = RARITY_ORDER.indexOf(rarity);
@@ -90,7 +90,7 @@ export async function classDraw(classId: string): Promise<PrizeItem> {
     info.seats.forEach((x) => tx.update(studentRef(classId, x), { currentPoints: increment(bonus - CLASS_DRAW_COST) }));
     if (!bonus) {
       const ticket: ClassTicket = { uid: uid(), name: prize.name, rarity: prize.rarity, at: Date.now(), redeemed: false };
-      tx.update(cRef, { classPrizes: [...(info.classPrizes ?? []), ticket] });
+      tx.update(cRef, { classPrizes: [...info.classPrizes, ticket] });
     }
     tx.set(doc(txCol(classId)), {
       at: Date.now(),
@@ -123,7 +123,7 @@ export async function redeemCard(classId: string, ownerSeat: number, cardUid: st
     tx.update(sRef, { backpack: bp });
     const now = Date.now();
     const active: ActiveCard = { uid: card.uid, seat: ownerSeat, name: card.name, endsAt: now + cardMinutes(card) * 60000 };
-    tx.update(cRef, { activeCards: [...(info.activeCards ?? []).filter((a) => a.endsAt > now), active] });
+    tx.update(cRef, { activeCards: [...info.activeCards.filter((a) => a.endsAt > now), active] });
     tx.set(doc(txCol(classId)), {
       at: Date.now(),
       seat: ownerSeat,
@@ -177,7 +177,7 @@ export async function adjustActiveCard(classId: string, uid: string, deltaMs: nu
   await runTransaction(db, async (tx) => {
     const info = (await tx.get(classRef(classId))).data() as ClassInfo;
     const now = Date.now();
-    const list = (info.activeCards ?? [])
+    const list = info.activeCards
       .map((a) => (a.uid === uid ? { ...a, endsAt: Math.max(now, a.endsAt) + deltaMs } : a))
       .filter((a) => a.endsAt > now);
     tx.update(classRef(classId), { activeCards: list });

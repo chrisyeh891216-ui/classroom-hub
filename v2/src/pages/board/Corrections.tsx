@@ -5,7 +5,7 @@ import Icon from '../../components/Icon';
 
 /** 要訂正（唯讀，只顯示座號；可列印） */
 export default function Corrections({ info }: { info: ClassInfo }) {
-  const items = info.corrections ?? [];
+  const items = info.corrections;
   return (
     <div className="print-area">
       <div className="print-only text-lg font-bold mb-2">{info.name}・{todayStr()} 要訂正名單</div>

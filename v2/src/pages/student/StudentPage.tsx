@@ -132,7 +132,7 @@ function StudentHome({ classId, seat, tab, setTab, logout }: {
         {tab === 'fish' && <FishCenter classId={classId} s={student} />}
         {tab === 'lottery' && <LotteryMachine classId={classId} s={student} />}
         {tab === 'backpack' && <Backpack classId={classId} s={student} />}
-        {tab === 'quiz' && <QuizZone classId={classId} ownerUid={info.ownerUid} s={student} grade={info.grade ?? 5} />}
+        {tab === 'quiz' && <QuizZone classId={classId} ownerUid={info.ownerUid} s={student} grade={info.grade} />}
         {tab === 'checker' && isChecker && <CheckerDesk classId={classId} seat={seat} />}
         {tab === 'duty' && ROLE_DUTY[student.roleId] && <RoleDesk classId={classId} seat={seat} roleId={student.roleId} />}
       </Card>

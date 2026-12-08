@@ -1,8 +1,7 @@
 import { CARE_ACTIONS, FISH_COLORS, MAX_GROWTH, roleOf, SELECTION, SNACK_EXP, SPECIES, STAGE_THRESHOLDS } from '../constants';
 import type { Student } from '../types';
 
-export const STAGE_SCORE = [0, 4, 8, 13, 18];
-export const BASE_ESCAPE = [0, 5, 15, 30, 45];
+const BASE_ESCAPE = [0, 5, 15, 30, 45];
 
 export function todayStr(d = new Date()): string {
   const y = d.getFullYear();
@@ -20,10 +19,6 @@ export function weekStr(d = new Date()): string {
   return `${t.getUTCFullYear()}-W${String(week).padStart(2, '0')}`;
 }
 
-export function needsDailyReset(lastResetDate: string): boolean {
-  return lastResetDate !== todayStr();
-}
-
 /** 有裝備幹部法具時才回傳職務 id（用於加成與魚身上的徽章） */
 export function shownTool(s: Student): string {
   return s.equippedTool ? s.roleId : '';
@@ -39,32 +34,26 @@ export function totalHealth(s: Student): number {
   return s.dailyHealth + equipBonus(s);
 }
 
-export function canJoinFeeding(s: Student): boolean {
+/** 孵化成魚苗、而且有健康值的魚才會搶食 */
+function canJoinFeeding(s: Student): boolean {
   return s.fishStage >= 1 && totalHealth(s) > 0;
 }
 
-/** 爆冷門機率：每一個名次有此機率由隨機一條魚搶走 */
-export const UPSET_RATE = 0.15;
+/** 爆冷門機率：有這個機率由其他魚搶走點心 */
+const UPSET_RATE = 0.15;
 
-/** 搶食排位：成長階段高者優先，同階段比總健康值，同分隨機 */
-export function feedRank(a: Student, b: Student): number {
-  return b.fishStage - a.fishStage || totalHealth(b) - totalHealth(a);
-}
-
-/** 搶食順序：依排位逐一取出，每個名次有 UPSET_RATE 機率爆冷門 */
-export function feedOrder(students: Student[], rand: () => number = Math.random): number[] {
+/**
+ * 決定誰搶到這顆點心：成長階段高者優先，同階段比總健康值，同分隨機；
+ * 有 UPSET_RATE 機率爆冷門，由其他任一條魚搶到。沒有魚能搶時回傳 null。
+ */
+export function pickFeeder(students: Student[], rand: () => number = Math.random): number | null {
   const pool = students
     .filter(canJoinFeeding)
     .map((s) => ({ s, tie: rand() }))
-    .sort((a, b) => feedRank(a.s, b.s) || a.tie - b.tie)
-    .map((x) => x.s);
-  const order: number[] = [];
-  while (pool.length > 0) {
-    const idx = pool.length > 1 && rand() < UPSET_RATE ? 1 + Math.floor(rand() * (pool.length - 1)) : 0;
-    order.push(pool[idx].seat);
-    pool.splice(idx, 1);
-  }
-  return order;
+    .sort((a, b) => b.s.fishStage - a.s.fishStage || totalHealth(b.s) - totalHealth(a.s) || a.tie - b.tie)
+    .map((x) => x.s.seat);
+  if (pool.length === 0) return null;
+  return pool.length > 1 && rand() < UPSET_RATE ? pool[1 + Math.floor(rand() * (pool.length - 1))] : pool[0];
 }
 
 /** 掙脫率(%) = 基礎掙脫率 + 總裝備加成 * 5，上限 95 */

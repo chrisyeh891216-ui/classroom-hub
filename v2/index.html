@@ -26,7 +26,14 @@
         sessionStorage.setItem('hub-reloaded', '1');
         location.reload();
       }, true);
-      window.addEventListener('load', function () { sessionStorage.removeItem('hub-reloaded'); });
+      // 切換頁面時才載入的程式檔也一樣：抓不到就重新整理一次
+      window.addEventListener('vite:preloadError', function (e) {
+        if (sessionStorage.getItem('hub-reloaded')) return;
+        e.preventDefault();
+        sessionStorage.setItem('hub-reloaded', '1');
+        location.reload();
+      });
+      window.addEventListener('load', function () { setTimeout(function () { sessionStorage.removeItem('hub-reloaded'); }, 30000); });
     </script>
   </head>
   <body>

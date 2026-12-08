@@ -84,7 +84,7 @@ export async function evolve(classId: string, seat: number): Promise<Student> {
     const stage = s.fishStage + 1;
     const patch: Partial<Student> = { fishStage: stage };
     if (stage === ADULT_STAGE && !s.fishSpecies) {
-      const r = revealAdult(s.careCounts ?? {}, s.fishColor);
+      const r = revealAdult(s.careCounts, s.fishColor);
       patch.fishSpecies = r.species;
       patch.fishColor = r.color;
     }

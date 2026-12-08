@@ -66,7 +66,7 @@ service cloud.firestore {
       allow list: if isGoogle() && resource.data.ownerUid == request.auth.uid;
       allow create: if isGoogle() && request.resource.data.ownerUid == request.auth.uid;
       allow update: if (isOwner(classId) && request.resource.data.ownerUid == resource.data.ownerUid)
-        || (isChecker(classId) && onlyKeys(['classPrizes', 'corrections', 'activeCards']));
+        || (isChecker(classId) && onlyKeys(['corrections', 'activeCards']));
       allow delete: if isOwner(classId);
 
       // 名冊姓名與 PIN：只有老師

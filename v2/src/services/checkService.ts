@@ -22,7 +22,7 @@ export async function toggleCheck(classId: string, field: CheckField, seat: numb
 async function mutateCorrections(classId: string, fn: (items: CorrectionItem[]) => CorrectionItem[]) {
   await runTransaction(db, async (tx) => {
     const info = (await tx.get(classRef(classId))).data() as ClassInfo;
-    tx.update(classRef(classId), { corrections: fn(info.corrections ?? []) });
+    tx.update(classRef(classId), { corrections: fn(info.corrections) });
   });
 }
 
@@ -45,14 +45,14 @@ export function togglePending(classId: string, id: string, seat: number) {
 }
 
 /** 該生訂正完成：從所有項目移除；項目全部完成則自動消失 */
-export function resolveCorrections(classId: string, seat: number) {
+function resolveCorrections(classId: string, seat: number) {
   return mutateCorrections(classId, (items) =>
     items.map((x) => ({ ...x, pending: x.pending.filter((s) => s !== seat) })).filter((x) => x.pending.length > 0),
   );
 }
 
-export function pendingCount(items: CorrectionItem[] | undefined): number {
-  return (items ?? []).reduce((a, x) => a + x.pending.length, 0);
+export function pendingCount(items: CorrectionItem[]): number {
+  return items.reduce((a, x) => a + x.pending.length, 0);
 }
 
 /** 某科目全部年級的題目（學生端選年級前先載入，可顯示各年級題數） */

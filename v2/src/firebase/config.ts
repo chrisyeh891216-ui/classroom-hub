@@ -5,7 +5,7 @@ import config from '../../firebase-config.json';
 
 const { databaseId, ...firebaseConfig } = config;
 
-export const app = initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
 
 /**
  * V2 使用自己的 Firebase 專案 classroom-hub-v2，與舊版資料完全分開。

@@ -12,7 +12,7 @@ const lastKey = (uid: string) => `hub-last-class-${uid}`;
 
 const ENTRIES = [
   { path: 'board', title: '大白板公共端', desc: '教室投影・魚缸舞台・計時器', icon: 'icons/board.png' },
-  { path: 'student', title: '學生掃碼端', desc: '座號＋PIN 碼・養魚抽獎練習', icon: 'fish/goldfish-coral.png' },
+  { path: 'student', title: '學生掃碼端', desc: '點選自己的魚＋PIN・養魚抽獎練習', icon: 'fish/goldfish-coral.png' },
   { path: 'teacher/mobile', title: '手機教師端', desc: '九宮格快速打勾加分', icon: 'icons/phone.png' },
   { path: 'teacher/admin', title: '電腦後台端', desc: '週結算・獎池・題庫・名冊・刪班', icon: 'icons/admin.png' },
 ];

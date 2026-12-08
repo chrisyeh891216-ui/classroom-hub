@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useArmed } from '../../hooks/useArmed';
 import Icon from '../../components/Icon';
 import { CLASS_DRAW_COST, RARITY_COLOR, RARITY_LABEL } from '../../constants';
 import { classDraw } from '../../services/lotteryService';
@@ -6,21 +7,15 @@ import type { ClassInfo, PrizeItem, Student } from '../../types';
 
 /** 大白板的全班抽獎：全班都滿 20 分才解鎖，每人扣 20 分；按一次變確認，再按才抽 */
 export default function ClassDraw({ classId, info, students }: { classId: string; info: ClassInfo; students: Student[] }) {
-  const [armed, setArmed] = useState(false);
+  const [armed, setArmed] = useArmed();
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<PrizeItem | null>(null);
   const [err, setErr] = useState('');
 
-  useEffect(() => {
-    if (!armed) return;
-    const t = window.setTimeout(() => setArmed(false), 3000);
-    return () => window.clearTimeout(t);
-  }, [armed]);
-
   const short = students.length === info.seats.length
     ? students.filter((s) => s.currentPoints < CLASS_DRAW_COST).length
     : info.seats.length;
-  const pending = (info.classPrizes ?? []).filter((t) => !t.redeemed);
+  const pending = info.classPrizes.filter((t) => !t.redeemed);
 
   const press = async () => {
     if (!armed) return setArmed(true);

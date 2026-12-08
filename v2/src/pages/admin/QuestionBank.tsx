@@ -11,7 +11,7 @@ export default function QuestionBank({ info, run, show }: AdminProps) {
   const [all, setAll] = useState<Question[]>([]);
   const [panelKey, setPanelKey] = useState(0);
   const [subject, setSubject] = useState(QUIZ_SUBJECTS[0]);
-  const [grade, setGrade] = useState(info.grade ?? 5);
+  const [grade, setGrade] = useState(info.grade);
   const [text, setText] = useState('');
   const [opts, setOpts] = useState(['', '', '', '']);
   const [answer, setAnswer] = useState(0);

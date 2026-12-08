@@ -16,7 +16,7 @@ export interface Bounds {
 }
 
 /** 體型越大游得越穩越慢，小魚比較靈活 */
-export function baseSpeed(stage: number): number {
+function baseSpeed(stage: number): number {
   return [0, 70, 60, 50, 42][stage] ?? 45;
 }
 

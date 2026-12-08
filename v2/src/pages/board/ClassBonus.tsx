@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useArmed } from '../../hooks/useArmed';
 import HoldButton from '../../components/HoldButton';
 import Icon from '../../components/Icon';
 import { adjustAll } from '../../services/studentService';
@@ -14,14 +15,8 @@ const REASONS: { label: string; points: number }[] = [
 export default function ClassBonus({ classId, seats }: { classId: string; seats: number[] }) {
   const [reason, setReason] = useState(REASONS[0].label);
   const [points, setPoints] = useState(REASONS[0].points);
-  const [armed, setArmed] = useState(false);
+  const [armed, setArmed] = useArmed();
   const [done, setDone] = useState('');
-
-  useEffect(() => {
-    if (!armed) return;
-    const t = window.setTimeout(() => setArmed(false), 3000);
-    return () => window.clearTimeout(t);
-  }, [armed]);
 
   const pick = (r: (typeof REASONS)[number]) => {
     setReason(r.label);

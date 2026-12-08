@@ -35,7 +35,7 @@ export default function BoardPage() {
 
   const widgets: Widget[] = [
     { id: 'corrections', title: '要訂正', node: <Corrections info={info} /> },
-    { id: 'cards', title: '使用中的卡片', node: <ActiveCards classId={classId} cards={info.activeCards ?? []} /> },
+    { id: 'cards', title: '使用中的卡片', node: <ActiveCards classId={classId} cards={info.activeCards} /> },
     { id: 'bonus', title: '全班加分', node: <ClassBonus classId={classId} seats={info.seats} /> },
     { id: 'classDraw', title: '全班抽獎', node: <ClassDraw classId={classId} info={info} students={students} /> },
     { id: 'catch', title: '捕魚機', half: true, node: <CatchMachine classId={classId} students={students} /> },

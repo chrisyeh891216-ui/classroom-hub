@@ -1,17 +1,25 @@
-import { readSheet } from 'read-excel-file/browser';
-import writeXlsxFile from 'write-excel-file/browser';
 import { GRADES, QUIZ_SUBJECTS, ROLES } from '../constants';
 import type { Question } from '../types';
+
+/** Excel 套件只有老師上傳、下載時才用到，用到時才載入，學生平板不用多下載 */
+async function readSheet(file: File) {
+  return (await import('read-excel-file/browser')).readSheet(file);
+}
+
+async function saveXlsx(rows: (string | number)[][], fileName: string): Promise<void> {
+  const { default: writeXlsxFile } = await import('write-excel-file/browser');
+  await writeXlsxFile(rows).toFile(fileName);
+}
 
 const HEADER = ['科目', '年級', '題目', '選項A', '選項B', '選項C', '選項D', '正解'];
 
 export function downloadTemplate(): Promise<void> {
-  const rows = [
+  const rows: (string | number)[][] = [
     HEADER,
     ['國語', 5, '「畫龍點睛」比喻什麼？', '在關鍵處加上精彩一筆', '畫畫很厲害', '做事半途而廢', '多此一舉', 'A'],
     ['數學', 5, '3/4 + 1/8 = ?', '4/12', '7/8', '1', '5/8', 'B'],
   ];
-  return writeXlsxFile(rows).toFile('題庫範本.xlsx');
+  return saveXlsx(rows, '題庫範本.xlsx');
 }
 
 /** 讀取 Excel：第一列為標題；正解可填 A–D 或 1–4。回傳有效題目與略過列數 */
@@ -47,7 +55,7 @@ const ROSTER_HEADER = ['座號', '姓名', 'PIN（4 位數字，可留空）', '
 
 export function downloadRosterTemplate(): Promise<void> {
   const rows: (string | number)[][] = [ROSTER_HEADER, [1, '王小明', '1234', '班長'], [2, '李小華', '', ''], [3, '陳大同', '', '']];
-  return writeXlsxFile(rows).toFile('學生名冊範本.xlsx');
+  return saveXlsx(rows, '學生名冊範本.xlsx');
 }
 
 /** 讀取名冊：座號 1–99、姓名必填，有幾列就建幾位學生；PIN 不是 4 位數字或幹部名稱不認得時回報錯誤 */

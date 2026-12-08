@@ -15,6 +15,7 @@ import {
 } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import {
+  BACKPACK_SIZE,
   DEFAULT_CLASS_POOL,
   DEFAULT_PERSONAL_POOL,
   DEFAULT_SUBJECTS,
@@ -24,11 +25,11 @@ import {
 } from '../constants';
 import type { ClassInfo, ClassLobby, DailyCheck, FeedEvent, LiveEvent, PrivateRoster, Student } from '../types';
 import type { RosterRow } from './excelService';
-import { escapeRate, feedOrder, todayStr, weekStr } from './fishEngine';
+import { escapeRate, pickFeeder, todayStr, weekStr } from './fishEngine';
 import { checkRef, classRef, lobbyRef, privateRosterRef, studentRef, teacherRef, txCol, uid } from './refs';
 import { adjustMany, setRole } from './studentService';
 
-export function newStudent(seat: number): Student {
+function newStudent(seat: number): Student {
   return {
     seat,
     currentPoints: 0,
@@ -43,7 +44,7 @@ export function newStudent(seat: number): Student {
     equippedArmor: false,
     equippedSword: false,
     equippedTool: false,
-    backpack: Array(25).fill(null),
+    backpack: Array(BACKPACK_SIZE).fill(null),
     quizCount: 0,
     honorPoints: 0,
   };
@@ -158,9 +159,8 @@ export function updateClass(classId: string, patch: Partial<ClassInfo>) {
   return updateDoc(classRef(classId), patch);
 }
 
-/** 丟一顆點心進大白板魚缸：當下就決定誰搶到並入帳，大白板再播放那條魚游過去吃掉的動畫 */
 /** 選魚大廳的內容：每個座號的魚長什麼樣子 */
-export function lobbyOf(students: Student[]): ClassLobby {
+function lobbyOf(students: Student[]): ClassLobby {
   return { fish: Object.fromEntries(students.map((s) => [s.seat, { stage: s.fishStage, color: s.fishColor, species: s.fishSpecies }])) };
 }
 
@@ -171,8 +171,9 @@ export function syncLobby(classId: string, students: Student[], current: ClassLo
   return setDoc(lobbyRef(classId), next);
 }
 
+/** 丟一顆點心進大白板魚缸：當下就決定誰搶到並入帳，大白板再播放那條魚游過去吃掉的動畫 */
 export async function triggerFeed(classId: string, students: Student[]): Promise<FeedEvent> {
-  const seat = feedOrder(students)[0] ?? null;
+  const seat = pickFeeder(students);
   const ev: FeedEvent = { type: 'feed', id: uid(), seat, x: 0.1 + Math.random() * 0.75 };
   await updateDoc(classRef(classId), { liveEvent: ev });
   if (seat !== null) await adjustMany(classId, [{ seat, snacks: 1 }], 'feed', '餵魚搶食吃到點心', 'teacher');
@@ -272,10 +273,10 @@ export async function removeStudent(classId: string, seat: number): Promise<void
       seats: info.seats.filter((n) => n !== seat),
       checkers: info.checkers.filter((n) => n !== seat),
       groups: info.groups.map((g) => ({ ...g, seats: g.seats.filter((n) => n !== seat) })),
-      corrections: (info.corrections ?? [])
+      corrections: info.corrections
         .map((c) => ({ ...c, pending: c.pending.filter((n) => n !== seat) }))
         .filter((c) => c.pending.length > 0),
-      activeCards: (info.activeCards ?? []).filter((c) => c.seat !== seat),
+      activeCards: info.activeCards.filter((c) => c.seat !== seat),
     });
     tx.delete(studentRef(classId, seat));
     tx.update(privateRosterRef(classId), {

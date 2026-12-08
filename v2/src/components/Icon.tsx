@@ -2,7 +2,7 @@ import Sprite from './Sprite';
 
 export type IconName =
   | 'admin' | 'announcement' | 'backpack' | 'board' | 'check' | 'confetti' | 'crown' | 'gradebook'
-  | 'group' | 'lock' | 'money-bag' | 'phone' | 'practice' | 'receipt' | 'roster' | 'school'
+  | 'group' | 'money-bag' | 'phone' | 'practice' | 'receipt' | 'roster' | 'school'
   | 'slot-machine' | 'sparkle' | 'sprout' | 'tent' | 'trash' | 'trophy' | 'warning';
 
 /** 16×16 像素圖示（取代原本的 emoji） */

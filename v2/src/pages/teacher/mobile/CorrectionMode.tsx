@@ -12,7 +12,7 @@ interface Props {
 
 /** 訂正：先新增訂正項目，再點座號標記要訂正的人（大白板唯讀顯示） */
 export default function CorrectionMode({ classId, info, students, run }: Props) {
-  const items = info.corrections ?? [];
+  const items = info.corrections;
   const [title, setTitle] = useState('');
   const [activeId, setActiveId] = useState<string | null>(null);
   const active = items.find((x) => x.id === activeId) ?? items[items.length - 1] ?? null;

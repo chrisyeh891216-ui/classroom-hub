@@ -1,23 +1,28 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import RequireTeacher from './components/RequireTeacher';
 import EntryHome from './pages/EntryHome';
-import BoardPage from './pages/board/BoardPage';
-import StudentPage from './pages/student/StudentPage';
-import MobileTeacher from './pages/teacher/MobileTeacher';
-import AdminPage from './pages/admin/AdminPage';
+
+// 各端分開載入：學生平板只下載學生頁，大白板只下載大白板
+const BoardPage = lazy(() => import('./pages/board/BoardPage'));
+const StudentPage = lazy(() => import('./pages/student/StudentPage'));
+const MobileTeacher = lazy(() => import('./pages/teacher/MobileTeacher'));
+const AdminPage = lazy(() => import('./pages/admin/AdminPage'));
 
 export default function App() {
   return (
     <HashRouter>
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-ink/60">魚缸載入中…</div>}>
       <Routes>
         <Route path="/" element={<EntryHome />} />
         <Route path="/board/:classId" element={<RequireTeacher><BoardPage /></RequireTeacher>} />
         <Route path="/teacher/mobile/:classId" element={<RequireTeacher><MobileTeacher /></RequireTeacher>} />
         <Route path="/teacher/admin/:classId" element={<RequireTeacher><AdminPage /></RequireTeacher>} />
-        {/* 學生掃 QR：不需 Google 帳號，座號＋PIN 驗證後只能用自己的魚 */}
+        {/* 學生掃 QR：不需 Google 帳號，點自己的魚＋PIN 驗證後只能用自己的魚 */}
         <Route path="/student/:classId" element={<StudentPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </HashRouter>
   );
 }
