@@ -5,7 +5,7 @@ import PixelFish from '../components/PixelFish';
 import HelpGuide from '../components/HelpGuide';
 import { createClass, ensureWorkspace, listMyClasses, type MyClass } from '../services/classService';
 import { downloadRosterTemplate, parseRoster, type RosterRow } from '../services/excelService';
-import { signOutUser, useAuth } from '../hooks/useAuth';
+import { signInWithGooglePopup, signOutUser, useAuth } from '../hooks/useAuth';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 import Sprite from '../components/Sprite';
 
@@ -59,6 +59,9 @@ function LoginPage() {
         <p className="text-sm text-ink/60">每個 Google 帳號都有自己的私人工作區，只看得到自己建立的班級。</p>
         {IN_APP && <OpenInBrowserHint />}
         <GoogleSignInButton onError={onError} />
+        <button className="text-xs text-ink/50 underline" onClick={() => signInWithGooglePopup().catch(() => setErr('登入失敗，請再試一次'))}>
+          按鈕沒反應？改用彈出視窗登入
+        </button>
         {err && <p className="text-sm text-[#A0584A]">{err}</p>}
         {err && !IN_APP && <OpenInBrowserHint />}
         <p className="text-xs text-ink/40 pt-2">學生不用登入這裡：請掃大白板上的「診斷練習」QR code。</p>
