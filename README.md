@@ -1,12 +1,11 @@
-# 班級魚缸｜截圖版原始碼
+# Classroom Hub｜班級魚缸
 
-解壓後進入 classroom-hub 資料夾，以 Node.js 22 執行：
+國小班級經營與像素魚缸養成儀表板，程式在 `v2/`（React、TypeScript、Vite、Tailwind、Firebase Firestore）。
 
 ```sh
+cd v2
 npm install
 npm run dev
 ```
 
-開啟終端顯示的本機網址。檢查型別用 npm run lint，建立發布檔用 npm run build。
-
-首頁有電子大白板與教師後台兩個入口，學生由班級 QR code 進入。教師登入與班級資料依賴 Firebase 專案設定、教師帳號及已部署的 Firestore 規則。包內沒有正式班級資料或截圖用的示範資料。
+推送到 main 會自動建置並發布到 GitHub Pages：網站在 `/v2/`，根網址會自動轉到新版。資料庫權限規則在 `v2/firestore.rules`，改完要到 Firebase 主控台發布。

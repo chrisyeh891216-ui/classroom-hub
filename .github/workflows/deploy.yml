@@ -15,9 +15,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install
-      - run: bun run build
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,10 +24,11 @@ jobs:
         working-directory: v2
       - run: npm run build
         working-directory: v2
-      - run: cp -r v2/dist dist/v2
+      # 根網址只放一頁轉址到 /v2/，舊網址進來也能到新版
+      - run: mkdir -p _site && cp site/index.html _site/ && cp -r v2/dist _site/v2
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
