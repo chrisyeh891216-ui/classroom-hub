@@ -53,7 +53,6 @@ export interface ClassTicket {
   name: string;
   rarity: Rarity;
   at: number;
-  drawnBy: number;
   redeemed: boolean;
 }
 

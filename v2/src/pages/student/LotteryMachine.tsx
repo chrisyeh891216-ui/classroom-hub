@@ -1,27 +1,21 @@
 import { useState } from 'react';
-import { CLASS_DRAW_COST, PERSONAL_DRAW_COST, RARITY_COLOR, RARITY_LABEL, RARITY_ORDER, RARITY_RATE } from '../../constants';
+import { PERSONAL_DRAW_COST, RARITY_COLOR, RARITY_LABEL, RARITY_ORDER, RARITY_RATE } from '../../constants';
 import { Button, Toast } from '../../components/ui';
 import Sprite from '../../components/Sprite';
-import { useStudents } from '../../hooks/useLive';
 import { useToast } from '../../hooks/useToast';
-import { classDraw, personalDraw } from '../../services/lotteryService';
-import type { ClassInfo, PrizeItem, PrizeKind, Student } from '../../types';
+import { personalDraw } from '../../services/lotteryService';
+import type { PrizeItem, PrizeKind, Student } from '../../types';
 import Icon from '../../components/Icon';
 
 const PRIZE_ICON: Partial<Record<PrizeKind, string>> = {
   armor: 'gear/armor.png', sword: 'gear/sword.png', card: 'items/card.png', ticket: 'items/ticket.png', snack: 'items/snack.png',
 };
 
-export default function LotteryMachine({ classId, s, info }: { classId: string; s: Student; info: ClassInfo }) {
-  const students = useStudents(classId);
+export default function LotteryMachine({ classId, s }: { classId: string; s: Student }) {
   const { msg, run } = useToast();
   const [result, setResult] = useState<PrizeItem | null>(null);
   const [spinning, setSpinning] = useState(false);
   const [drawId, setDrawId] = useState(0);
-
-  const total = info.seats.length;
-  const shortCount = students.length === total ? students.filter((x) => x.currentPoints < CLASS_DRAW_COST).length : total;
-  const classLocked = shortCount > 0;
 
   const spin = async (fn: () => Promise<PrizeItem>) => {
     setSpinning(true);
@@ -64,18 +58,6 @@ export default function LotteryMachine({ classId, s, info }: { classId: string; 
         </Button>
       </section>
 
-      <section className="bg-paper border border-line rounded-xl p-4 space-y-2">
-        <h3 className="font-bold flex items-center gap-2"><Icon name="tent" />班級活動券獎池（全班皆滿 {CLASS_DRAW_COST} 分解鎖）</h3>
-        <p className="text-sm text-ink/70">抽一次全班每人各扣 {CLASS_DRAW_COST} 分，活動券存入班級大獎庫。</p>
-        <Button variant="danger" disabled={spinning || classLocked} onClick={() => spin(() => classDraw(classId, s.seat))}>
-          {classLocked ? <span className="flex items-center gap-1.5"><Icon name="lock" />尚差 {shortCount} 人達 {CLASS_DRAW_COST} 分</span> : '全班抽一次'}
-        </Button>
-        {info.classPrizes.filter((t) => !t.redeemed).length > 0 && (
-          <div className="text-sm pt-2">
-            班級大獎庫：{info.classPrizes.filter((t) => !t.redeemed).map((t) => t.name).join('、')}
-          </div>
-        )}
-      </section>
       <Toast msg={msg} />
     </div>
   );

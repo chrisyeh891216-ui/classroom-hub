@@ -132,7 +132,7 @@ export default function PrizePoolAdmin(props: AdminProps) {
           {[...info.classPrizes].reverse().map((t) => (
             <div key={t.uid} className="flex items-center justify-between bg-paper border border-line rounded-lg px-3 py-2">
               <span className={t.redeemed ? 'line-through text-ink/40' : ''}>
-                {t.name}<span className="text-xs text-ink/50 ml-2">{t.drawnBy} 號抽出・{new Date(t.at).toLocaleDateString('zh-TW')}</span>
+                {t.name}<span className="text-xs text-ink/50 ml-2">{new Date(t.at).toLocaleDateString('zh-TW')}</span>
               </span>
               {!t.redeemed && <Button className="text-sm" onClick={() => run(() => redeemTicket(classId, t.uid), '已核銷')}>核銷</Button>}
             </div>

@@ -8,6 +8,7 @@ import type { Student } from '../../types';
 import ActiveCards from './ActiveCards';
 import CatchMachine from './CatchMachine';
 import ClassBonus from './ClassBonus';
+import ClassDraw from './ClassDraw';
 import FullscreenButton from './FullscreenButton';
 import Corrections from './Corrections';
 import CountdownTimer from './CountdownTimer';
@@ -35,6 +36,7 @@ export default function BoardPage() {
     { id: 'corrections', title: '要訂正', node: <Corrections info={info} /> },
     { id: 'cards', title: '使用中的卡片', node: <ActiveCards classId={classId} cards={info.activeCards ?? []} /> },
     { id: 'bonus', title: '全班加分', node: <ClassBonus classId={classId} seats={info.seats} /> },
+    { id: 'classDraw', title: '全班抽獎', node: <ClassDraw classId={classId} info={info} students={students} /> },
     { id: 'catch', title: '捕魚機', half: true, node: <CatchMachine classId={classId} students={students} /> },
     { id: 'timer', title: '倒數計時', half: true, node: <CountdownTimer /> },
     {
@@ -70,7 +72,7 @@ export default function BoardPage() {
       </div>
 
       <Modal open={!!live} onClose={() => setPicked(null)} title="我的魚">
-        {live && <FishPanel classId={classId} info={info} s={live} />}
+        {live && <FishPanel classId={classId} s={live} />}
       </Modal>
     </div>
   );

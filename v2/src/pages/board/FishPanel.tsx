@@ -4,7 +4,7 @@ import FishStatusCard from '../../components/FishStatusCard';
 import Backpack from '../student/Backpack';
 import FishCenter from '../student/FishCenter';
 import LotteryMachine from '../student/LotteryMachine';
-import type { ClassInfo, Student } from '../../types';
+import type { Student } from '../../types';
 
 type Tab = 'card' | 'lottery' | 'backpack' | 'grow';
 
@@ -44,7 +44,7 @@ function CardBack({ s }: { s: Student }) {
 }
 
 /** 大白板點魚後的面板：狀態卡（點一下翻到背面）、抽卡、背包、升級 */
-export default function FishPanel({ classId, info, s }: { classId: string; info: ClassInfo; s: Student }) {
+export default function FishPanel({ classId, s }: { classId: string; s: Student }) {
   const [tab, setTab] = useState<Tab>('card');
   const [flipped, setFlipped] = useState(false);
   return (
@@ -66,7 +66,7 @@ export default function FishPanel({ classId, info, s }: { classId: string; info:
           <p className="text-xs text-ink/40 text-center mt-2">點卡片翻面</p>
         </button>
       )}
-      {tab === 'lottery' && <LotteryMachine classId={classId} s={s} info={info} />}
+      {tab === 'lottery' && <LotteryMachine classId={classId} s={s} />}
       {tab === 'backpack' && <Backpack classId={classId} s={s} />}
       {tab === 'grow' && <FishCenter classId={classId} s={s} />}
     </div>

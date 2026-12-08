@@ -141,7 +141,7 @@ function StudentHome({ classId, seat, tab, setTab, logout }: {
       </nav>
       <Card className="p-4">
         {tab === 'fish' && <FishCenter classId={classId} s={student} />}
-        {tab === 'lottery' && <LotteryMachine classId={classId} s={student} info={info} />}
+        {tab === 'lottery' && <LotteryMachine classId={classId} s={student} />}
         {tab === 'backpack' && <Backpack classId={classId} s={student} />}
         {tab === 'quiz' && <QuizZone classId={classId} ownerUid={info.ownerUid} s={student} grade={info.grade ?? 5} />}
         {tab === 'checker' && isChecker && <CheckerDesk classId={classId} seat={seat} />}

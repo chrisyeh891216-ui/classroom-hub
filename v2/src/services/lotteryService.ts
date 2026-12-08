@@ -77,8 +77,8 @@ export async function personalDraw(classId: string, seat: number): Promise<Prize
   });
 }
 
-/** 班級活動券：全班每位同學皆 ≥ 20 分才可抽，每人扣 20 分 */
-export async function classDraw(classId: string, seat: number): Promise<PrizeItem> {
+/** 班級活動券（只在大白板由老師抽）：全班每位同學皆 ≥ 20 分才可抽，每人扣 20 分 */
+export async function classDraw(classId: string): Promise<PrizeItem> {
   return runTransaction(db, async (tx) => {
     const cRef = classRef(classId);
     const info = (await tx.get(cRef)).data() as ClassInfo;
@@ -89,18 +89,18 @@ export async function classDraw(classId: string, seat: number): Promise<PrizeIte
     const bonus = prize.kind === 'classPoints' ? prize.amount : 0;
     info.seats.forEach((x) => tx.update(studentRef(classId, x), { currentPoints: increment(bonus - CLASS_DRAW_COST) }));
     if (!bonus) {
-      const ticket: ClassTicket = { uid: uid(), name: prize.name, rarity: prize.rarity, at: Date.now(), drawnBy: seat, redeemed: false };
+      const ticket: ClassTicket = { uid: uid(), name: prize.name, rarity: prize.rarity, at: Date.now(), redeemed: false };
       tx.update(cRef, { classPrizes: [...(info.classPrizes ?? []), ticket] });
     }
     tx.set(doc(txCol(classId)), {
       at: Date.now(),
-      seat,
+      seat: 0,
       type: 'classDraw',
       note: `班級活動獎池抽中【${prize.name}】（全班各扣 ${CLASS_DRAW_COST} 分）`,
       points: -CLASS_DRAW_COST,
       snacks: 0,
       health: 0,
-      operator: `seat-${seat}`,
+      operator: 'teacher',
     });
     return prize;
   });

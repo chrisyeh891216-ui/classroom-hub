@@ -13,7 +13,7 @@ interface Props {
   flip?: boolean;
 }
 
-/** 依成長階段顯示素材：魚卵起就帶學生選的顏色，大魚才揭曉魚種。裝備直接穿戴在魚身上（魚頭朝右） */
+/** 依成長階段顯示素材：魚卵起就帶學生選的顏色，大魚才揭曉魚種。裝備直接穿戴在魚身上（魚頭朝右）：盔甲在身體、寶劍背在背上、幹部法具握在胸鰭 */
 export default function PixelFish({ species, color, stage, armor, sword, roleId, scale = 3, flip }: Props) {
   const info = evolution.stages[stage] ?? evolution.stages[0];
   const [w, h] = info.size;
@@ -29,8 +29,8 @@ export default function PixelFish({ species, color, stage, armor, sword, roleId,
     <div className="relative inline-block" style={{ width: w * scale, height: h * scale, transform: flip ? 'scaleX(-1)' : undefined }}>
       <Sprite src={src} w={w} h={h} scale={scale} alt={info.name} className="block" />
       {armor && <Sprite src="gear/armor.png" scale={gear} alt="勇者盔甲" className="absolute opacity-90" style={at(0.5, 0.55)} />}
-      {sword && <Sprite src="gear/sword.png" scale={gear} alt="聖光寶劍" className="absolute" style={at(0.92, 0.7)} />}
-      {role.bonus > 0 && <Sprite src={role.sprite} scale={gear} alt={role.tool} className="absolute" style={at(0.3, 0.15)} />}
+      {sword && <Sprite src="gear/sword.png" scale={gear} alt="聖光寶劍" className="absolute" style={at(0.3, 0.2)} />}
+      {role.bonus > 0 && <Sprite src={role.sprite} scale={gear} alt={role.tool} className="absolute" style={at(0.6, 0.85)} />}
     </div>
   );
 }
