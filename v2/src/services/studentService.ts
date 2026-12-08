@@ -122,3 +122,28 @@ export async function setRole(classId: string, seat: number, roleId: string): Pr
     tx.update(ref, { roleId, backpack: bp, equippedTool: role.bonus > 0 });
   });
 }
+
+/**
+ * 學生自己丟掉背包裡的東西（背包最多 25 格，滿了就不能抽獎，要先清出空位）。
+ * 幹部法具跟著職務，不能丟；丟掉最後一件盔甲或寶劍時一併卸下。流水帳會留下紀錄給老師看。
+ */
+export async function discardItem(classId: string, seat: number, uid: string): Promise<void> {
+  const ref = studentRef(classId, seat);
+  await runTransaction(db, async (tx) => {
+    const s = (await tx.get(ref)).data() as Student;
+    const idx = s.backpack.findIndex((b) => b?.uid === uid);
+    if (idx < 0) throw new Error('這個東西已經不在背包裡');
+    const item = s.backpack[idx] as NonNullable<BackpackSlot>;
+    if (item.kind === 'tool') throw new Error('幹部法具不能丟掉');
+    const bp = [...s.backpack];
+    bp[idx] = null;
+    const patch: Partial<Student> = { backpack: bp };
+    const still = (kind: 'armor' | 'sword') => bp.some((b) => b?.kind === kind);
+    if (item.kind === 'armor' && !still('armor')) patch.equippedArmor = false;
+    if (item.kind === 'sword' && !still('sword')) patch.equippedSword = false;
+    tx.update(ref, patch);
+    tx.set(doc(txCol(classId)), {
+      at: Date.now(), seat, type: 'discard', note: `丟掉背包裡的【${item.name}】`, points: 0, snacks: 0, health: 0, operator: `seat-${seat}`,
+    });
+  });
+}

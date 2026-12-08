@@ -3,7 +3,8 @@ import { BACKPACK_SIZE, cardMinutes, durationLabel, RARITY_COLOR, RARITY_LABEL, 
 import { Button, Modal, Toast } from '../../components/ui';
 import Sprite from '../../components/Sprite';
 import { useToast } from '../../hooks/useToast';
-import { setEquip } from '../../services/studentService';
+import { discardItem, setEquip } from '../../services/studentService';
+import { useArmed } from '../../hooks/useArmed';
 import type { BackpackItem, Student } from '../../types';
 
 type Equipable = Exclude<BackpackItem['kind'], 'card'>;
@@ -34,11 +35,20 @@ function isOn(it: BackpackItem, s: Student): boolean {
 export default function Backpack({ classId, s }: { classId: string; s: Student }) {
   const { msg, run } = useToast();
   const [sel, setSel] = useState<BackpackItem | null>(null);
+  const [armed, setArmed] = useArmed();
+  const close = () => { setSel(null); setArmed(false); };
+  const discard = (it: BackpackItem) => {
+    if (!armed) return setArmed(true);
+    run(() => discardItem(classId, s.seat, it.uid), `已丟掉【${it.name}】`).then(close);
+  };
   const slots = Array.from({ length: BACKPACK_SIZE }, (_, i) => s.backpack[i] ?? null);
 
   return (
     <div>
-      <p className="text-sm text-ink/70 mb-3">5×5 背包・已使用 {slots.filter(Boolean).length} / {BACKPACK_SIZE} 格</p>
+      <p className="text-sm text-ink/70 mb-3">
+        5×5 背包・已使用 {slots.filter(Boolean).length} / {BACKPACK_SIZE} 格
+        {slots.every(Boolean) && <span className="text-[#A0584A] font-bold">・背包滿了，丟掉一些東西才能再抽獎</span>}
+      </p>
       <div className="grid grid-cols-5 gap-2 max-w-sm mx-auto">
         {slots.map((it, i) => (
           <button key={i} disabled={!it} onClick={() => it && setSel(it)}
@@ -50,7 +60,7 @@ export default function Backpack({ classId, s }: { classId: string; s: Student }
         ))}
       </div>
 
-      <Modal open={!!sel} onClose={() => setSel(null)} title={sel ? label(sel, s) : ''}>
+      <Modal open={!!sel} onClose={close} title={sel ? label(sel, s) : ''}>
         {sel && (
           <div className="space-y-3">
             <div className="flex items-center gap-3">
@@ -65,10 +75,15 @@ export default function Backpack({ classId, s }: { classId: string; s: Student }
                   {sel.kind === 'tool' ? `幹部法具：裝備後總健康值 +${roleOf(s.roleId).bonus}` : '裝備後總健康值 +1'}，
                   搶食和掙脫率一起提升，大白板上的魚也會帶著它。
                 </p>
-                <Button onClick={() => run(() => setEquip(classId, s.seat, FIELD[sel.kind as Equipable], !isOn(sel, s)), isOn(sel, s) ? '已卸下' : '已裝備').then(() => setSel(null))}>
+                <Button onClick={() => run(() => setEquip(classId, s.seat, FIELD[sel.kind as Equipable], !isOn(sel, s)), isOn(sel, s) ? '已卸下' : '已裝備').then(close)}>
                   {isOn(sel, s) ? '卸下' : '裝備'}
                 </Button>
               </>
+            )}
+            {sel.kind !== 'tool' && (
+              <Button variant={armed ? 'danger' : 'secondary'} className="w-full" onClick={() => discard(sel)}>
+                {armed ? '再按一次確認丟掉（丟了就拿不回來）' : '丟掉這個東西'}
+              </Button>
             )}
           </div>
         )}
