@@ -55,7 +55,7 @@ export function step(f: Swimmer, dt: number, b: Bounds, target?: { x: number; y:
 
   if (target) {
     angle = steerTo(angle, Math.atan2(target.y - f.y, target.x - f.x), 4, dt);
-    speed = f.speed * 2.4;
+    speed = f.speed * 3;
   } else {
     turn = Math.max(-0.8, Math.min(0.8, turn + (Math.random() - 0.5) * 3 * dt));
     angle += turn * dt;

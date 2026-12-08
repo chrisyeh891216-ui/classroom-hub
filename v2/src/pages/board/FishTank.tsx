@@ -99,7 +99,7 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
   const eat = (d: Drop) => {
     removeDrop(d.id);
     if (d.seat === null) return;
-    const bite = { id: d.id, seat: d.seat, x: d.x, y: d.y };
+    const bite = { id: d.id, seat: d.seat, x: d.x, y: Math.max(48, d.y) };
     setBites((b) => [...b, bite]);
     window.setTimeout(() => setBites((b) => b.filter((x) => x.id !== bite.id)), 1600);
     const mouth = nodes.current.get(d.seat)?.body.querySelector<HTMLElement>('[data-chomp]');
