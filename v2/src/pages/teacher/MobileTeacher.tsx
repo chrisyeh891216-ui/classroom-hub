@@ -4,7 +4,7 @@ import { ROLES, roleOf } from '../../constants';
 import ClassStatus from '../../components/ClassStatus';
 import QuestionExcelPanel from '../../components/QuestionExcelPanel';
 import { Button, Modal, Toast } from '../../components/ui';
-import { useClassInfo, useDailyCheck, useNamedStudents } from '../../hooks/useLive';
+import { useClassInfo, useDailyCheck, useLobbySync, useNamedStudents } from '../../hooks/useLive';
 import { useToast } from '../../hooks/useToast';
 import { pendingCount } from '../../services/checkService';
 import { saveRoster, triggerCatch, updateClass } from '../../services/classService';
@@ -52,6 +52,7 @@ export default function MobileTeacher() {
 
 function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
   const students = useNamedStudents(classId);
+  useLobbySync(classId, students);
   const check = useDailyCheck(classId);
   const { msg, show, run } = useToast();
   const [mode, setMode] = useState<Mode>('task');

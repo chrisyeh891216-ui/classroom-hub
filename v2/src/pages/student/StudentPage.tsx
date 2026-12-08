@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useParams } from 'react-router-dom';
 import { deleteDoc, getDoc, setDoc } from 'firebase/firestore';
-import { useClassInfo, useStudent } from '../../hooks/useLive';
+import { useClassInfo, useLobby, useStudent } from '../../hooks/useLive';
 import { ensureStudentAuth, signOutUser, useAuth } from '../../hooks/useAuth';
 import ClassStatus from '../../components/ClassStatus';
 import Sprite from '../../components/Sprite';
+import PixelFish from '../../components/PixelFish';
 import { Button, Card } from '../../components/ui';
 import { sessionRef } from '../../services/refs';
 import type { StudentSession } from '../../types';
@@ -58,7 +59,7 @@ export default function StudentPage() {
       setChoosing(null);
       setPin('');
     } catch {
-      setErr('座號或密碼錯誤');
+      setErr('PIN 不對，再試一次');
       setPin('');
     }
   };
@@ -73,24 +74,8 @@ export default function StudentPage() {
   if (!ready || restoring) return <div className="min-h-screen flex items-center justify-center text-ink/60">連線中…</div>;
 
   if (seat === null) {
-    return (
-      <div className="min-h-screen p-4 flex items-start justify-center">
-        <Card className="w-full max-w-sm p-6 mt-10 space-y-4 text-center">
-          <Sprite src="fish/fry.png" w={16} h={12} scale={5} />
-          <h1 className="text-2xl font-bold">進入我的魚缸</h1>
-          <form onSubmit={login} className="space-y-3">
-            <input value={choosing ?? ''} onChange={(e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 2); setChoosing(v ? Number(v) : null); setErr(''); }}
-              inputMode="numeric" placeholder="座號" autoFocus
-              className="w-full border border-line rounded-lg px-3 py-3 text-center text-2xl bg-paper" />
-            <input value={pin} onChange={(e) => { setPin(e.target.value.replace(/\D/g, '').slice(0, 4)); setErr(''); }}
-              inputMode="numeric" type="password" placeholder="4 位數 PIN"
-              className="w-full border border-line rounded-lg px-3 py-3 text-center text-2xl tracking-[0.5em] bg-paper" />
-            {err && <p className="text-sm text-[#A0584A] font-semibold">{err}</p>}
-            <Button type="submit" className="w-full" disabled={!choosing || pin.length !== 4}>進入</Button>
-          </form>
-        </Card>
-      </div>
-    );
+    return <FishLobby classId={classId} choosing={choosing} setChoosing={(n) => { setChoosing(n); setPin(''); setErr(''); }}
+      pin={pin} setPin={(v) => { setPin(v); setErr(''); }} err={err} onSubmit={login} />;
   }
 
   return <StudentHome classId={classId} seat={seat} tab={tab} setTab={setTab} logout={logout} />;
@@ -147,6 +132,59 @@ function StudentHome({ classId, seat, tab, setTab, logout }: {
         {tab === 'checker' && isChecker && <CheckerDesk classId={classId} seat={seat} />}
         {tab === 'duty' && ROLE_DUTY[student.roleId] && <RoleDesk classId={classId} seat={seat} roleId={student.roleId} />}
       </Card>
+    </div>
+  );
+}
+
+/** 登入前的選魚畫面：點自己的魚，再輸入 4 位數 PIN */
+function FishLobby({ classId, choosing, setChoosing, pin, setPin, err, onSubmit }: {
+  classId: string; choosing: number | null; setChoosing: (n: number | null) => void;
+  pin: string; setPin: (v: string) => void; err: string; onSubmit: (e: FormEvent) => void;
+}) {
+  const lobby = useLobby(classId);
+  if (lobby === undefined) return <div className="min-h-screen flex items-center justify-center text-ink/60">連線中…</div>;
+  if (lobby === null) return <ClassStatus missing />;
+  const seats = Object.keys(lobby.fish).map(Number).sort((a, b) => a - b);
+
+  if (choosing !== null) {
+    const f = lobby.fish[choosing];
+    return (
+      <div className="min-h-screen p-4 flex items-start justify-center">
+        <Card className="w-full max-w-sm p-6 mt-10 space-y-4 text-center">
+          <div className="bg-water/50 rounded-xl py-4 flex justify-center">
+            <PixelFish species={f?.species ?? ''} color={f?.color ?? ''} stage={f?.stage ?? 0} scale={5} />
+          </div>
+          <h1 className="text-2xl font-bold">{choosing} 號的魚</h1>
+          <form onSubmit={onSubmit} className="space-y-3">
+            <input value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+              inputMode="numeric" type="password" placeholder="4 位數 PIN" autoFocus
+              className="w-full border border-line rounded-lg px-3 py-3 text-center text-2xl tracking-[0.5em] bg-paper" />
+            {err && <p className="text-sm text-[#A0584A] font-semibold">{err}</p>}
+            <Button type="submit" className="w-full" disabled={pin.length !== 4}>進入</Button>
+            <Button type="button" variant="secondary" className="w-full" onClick={() => setChoosing(null)}>這不是我的魚</Button>
+          </form>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen p-4 max-w-4xl mx-auto">
+      <h1 className="text-2xl font-bold text-center my-4">點選你的魚</h1>
+      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+        {seats.map((n) => {
+          const f = lobby.fish[n];
+          return (
+            <button key={n} onClick={() => setChoosing(n)}
+              className="bg-ivory border border-line rounded-xl p-2 flex flex-col items-center gap-1 press">
+              <div className="h-20 w-full bg-water/40 rounded-lg flex items-center justify-center overflow-hidden">
+                <PixelFish species={f.species} color={f.color} stage={f.stage} scale={2} />
+              </div>
+              <span className="text-xl font-bold">{n} 號</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

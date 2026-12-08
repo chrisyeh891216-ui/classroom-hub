@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { onSnapshot } from 'firebase/firestore';
-import type { ClassInfo, DailyCheck, PrivateRoster, Student } from '../types';
+import type { ClassInfo, ClassLobby, DailyCheck, PrivateRoster, Student } from '../types';
 import { todayStr } from '../services/fishEngine';
-import { checkRef, classRef, privateRosterRef, studentRef, studentsCol } from '../services/refs';
-import { ensureDailyReset, ensureWeeklySalary } from '../services/classService';
+import { checkRef, classRef, lobbyRef, privateRosterRef, studentRef, studentsCol } from '../services/refs';
+import { ensureDailyReset, ensureWeeklySalary, syncLobby } from '../services/classService';
 
 /**
  * 訂閱班級資料。讀不到（不存在、不是自己的班、刪除中）一律視為 missing，
@@ -90,4 +90,23 @@ export function useDailyCheck(classId: string | undefined) {
     }, () => undefined);
   }, [classId]);
   return check;
+}
+
+/** 選魚大廳：登入前就能讀。undefined＝載入中，null＝還沒有大廳 */
+export function useLobby(classId: string | undefined) {
+  const [lobby, setLobby] = useState<ClassLobby | null | undefined>(undefined);
+  useEffect(() => {
+    if (!classId) return;
+    return onSnapshot(lobbyRef(classId), (snap) => setLobby(snap.exists() ? (snap.data() as ClassLobby) : null), () => setLobby(null));
+  }, [classId]);
+  return lobby;
+}
+
+/** 老師端開著時，讓選魚大廳跟著學生的魚更新 */
+export function useLobbySync(classId: string, students: Student[]) {
+  const lobby = useLobby(classId);
+  useEffect(() => {
+    if (lobby === undefined || students.length === 0) return;
+    syncLobby(classId, students, lobby)?.catch(() => undefined);
+  }, [classId, students, lobby]);
 }

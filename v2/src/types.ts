@@ -88,6 +88,16 @@ export interface CatchEvent {
 
 export type LiveEvent = FeedEvent | CatchEvent;
 
+/** 學生登入前看得到的選魚大廳（classes/{classId}/public/lobby）：只有座號與魚的外觀，沒有姓名 */
+export interface LobbyFish {
+  stage: number;
+  color: string;
+  species: string;
+}
+export interface ClassLobby {
+  fish: Record<string, LobbyFish>;
+}
+
 /** 老師私有的名冊與 PIN（classes/{classId}/private/roster），只有班級擁有者能讀寫 */
 export interface PrivateRoster {
   names: Record<string, string>;

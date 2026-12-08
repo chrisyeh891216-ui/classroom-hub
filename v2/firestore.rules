@@ -75,6 +75,13 @@ service cloud.firestore {
         allow create: if isOwnerAfter(classId);
       }
 
+      // 選魚大廳：只有座號與魚的外觀（沒有姓名），學生登入前就要看得到
+      match /public/{docId} {
+        allow read: if isOwner(classId) || alive(classId);
+        allow create: if isOwnerAfter(classId);
+        allow update, delete: if isOwner(classId);
+      }
+
       // 學生的魚：同班已驗證的學生看得到大家的魚（不含姓名）；
       // 只能改自己的養成欄位；個人獎池抽到「全班每人 +1～+3」時可替同學加分；
       // 檢核員可幫同學打勾與核銷卡片

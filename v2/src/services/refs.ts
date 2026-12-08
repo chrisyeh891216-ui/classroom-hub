@@ -12,6 +12,7 @@ export const txCol = (classId: string) => collection(db, 'classes', classId, 'tr
 export const questionsCol = (ownerUid: string) => collection(db, 'teachers', ownerUid, 'questions');
 
 export const privateRosterRef = (classId: string) => doc(db, 'classes', classId, 'private', 'roster');
+export const lobbyRef = (classId: string) => doc(db, 'classes', classId, 'public', 'lobby');
 export const sessionRef = (authUid: string) => doc(db, 'sessions', authUid);
 export const teacherRef = (ownerUid: string) => doc(db, 'teachers', ownerUid);
 

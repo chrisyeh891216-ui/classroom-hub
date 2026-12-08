@@ -22,10 +22,10 @@ import {
   roleOf,
   WEEKLY_SALARY,
 } from '../constants';
-import type { ClassInfo, DailyCheck, FeedEvent, LiveEvent, PrivateRoster, Student } from '../types';
+import type { ClassInfo, ClassLobby, DailyCheck, FeedEvent, LiveEvent, PrivateRoster, Student } from '../types';
 import type { RosterRow } from './excelService';
 import { escapeRate, feedOrder, todayStr, weekStr } from './fishEngine';
-import { checkRef, classRef, privateRosterRef, studentRef, teacherRef, txCol, uid } from './refs';
+import { checkRef, classRef, lobbyRef, privateRosterRef, studentRef, teacherRef, txCol, uid } from './refs';
 import { adjustMany, setRole } from './studentService';
 
 export function newStudent(seat: number): Student {
@@ -105,6 +105,7 @@ export async function createClass(name: string, ownerUid: string, rows: RosterRo
   batch.set(classRef(classId), info);
   batch.set(privateRosterRef(classId), roster);
   students.forEach((s) => batch.set(studentRef(classId, s.seat), s));
+  batch.set(lobbyRef(classId), lobbyOf(students));
   await batch.commit();
   for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
   return classId;
@@ -122,6 +123,7 @@ export async function deleteClass(classId: string, onProgress: (msg: string) => 
     ['dailyChecks', '每日打勾'],
     ['transactions', '流水帳與抽獎紀錄'],
     ['private', '名冊與 PIN'],
+    ['public', '選魚大廳'],
   ];
   for (const [name, label] of parts) {
     onProgress(`清除${label}…`);
@@ -157,6 +159,18 @@ export function updateClass(classId: string, patch: Partial<ClassInfo>) {
 }
 
 /** 丟一顆點心進大白板魚缸：當下就決定誰搶到並入帳，大白板再播放那條魚游過去吃掉的動畫 */
+/** 選魚大廳的內容：每個座號的魚長什麼樣子 */
+export function lobbyOf(students: Student[]): ClassLobby {
+  return { fish: Object.fromEntries(students.map((s) => [s.seat, { stage: s.fishStage, color: s.fishColor, species: s.fishSpecies }])) };
+}
+
+/** 老師端開著時，把選魚大廳同步成最新的魚（只有內容改變才寫入） */
+export function syncLobby(classId: string, students: Student[], current: ClassLobby | null): Promise<void> | undefined {
+  const next = lobbyOf(students);
+  if (current && JSON.stringify(current.fish) === JSON.stringify(next.fish)) return;
+  return setDoc(lobbyRef(classId), next);
+}
+
 export async function triggerFeed(classId: string, students: Student[]): Promise<FeedEvent> {
   const seat = feedOrder(students)[0] ?? null;
   const ev: FeedEvent = { type: 'feed', id: uid(), seat, x: 0.1 + Math.random() * 0.75 };

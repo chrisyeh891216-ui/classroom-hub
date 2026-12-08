@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
-import { useClassInfo, useDailyCheck, useNamedStudents } from '../../hooks/useLive';
+import { useClassInfo, useDailyCheck, useLobbySync, useNamedStudents } from '../../hooks/useLive';
 import ClassStatus from '../../components/ClassStatus';
 import { Modal } from '../../components/ui';
 import type { Student } from '../../types';
@@ -22,6 +22,7 @@ export default function BoardPage() {
   const { classId = '' } = useParams();
   const { info, missing } = useClassInfo(classId, true);
   const students = useNamedStudents(classId);
+  useLobbySync(classId, students);
   const check = useDailyCheck(classId);
   const [picked, setPicked] = useState<Student | null>(null);
   const [highlight, setHighlight] = useState<number[]>([]);
