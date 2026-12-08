@@ -45,6 +45,7 @@ function AdminBody({ classId, info }: { classId: string; info: ClassInfo }) {
           <Link to={`/board/${encodeURIComponent(classId)}`} className="underline">大白板</Link>
           <Link to={`/teacher/mobile/${encodeURIComponent(classId)}`} className="underline">手機端</Link>
           <Link to="/" className="underline">首頁</Link>
+          <Link to="/guide" className="underline">說明書</Link>
         </div>
       </header>
       <nav className="flex flex-wrap gap-2 mb-5">

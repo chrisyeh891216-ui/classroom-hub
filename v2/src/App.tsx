@@ -8,6 +8,7 @@ const BoardPage = lazy(() => import('./pages/board/BoardPage'));
 const StudentPage = lazy(() => import('./pages/student/StudentPage'));
 const MobileTeacher = lazy(() => import('./pages/teacher/MobileTeacher'));
 const AdminPage = lazy(() => import('./pages/admin/AdminPage'));
+const GuidePage = lazy(() => import('./pages/guide/GuidePage'));
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/teacher/admin/:classId" element={<RequireTeacher><AdminPage /></RequireTeacher>} />
         {/* 學生掃 QR：不需 Google 帳號，點自己的魚＋PIN 驗證後只能用自己的魚 */}
         <Route path="/student/:classId" element={<StudentPage />} />
+        <Route path="/guide" element={<GuidePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>
