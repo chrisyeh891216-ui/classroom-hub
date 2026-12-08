@@ -89,6 +89,8 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
     }
     if (!feed || feed.id === seenFeed.current) return;
     seenFeed.current = feed.id;
+    // 還沒更新的舊版手機丟來的點心格式不同，直接略過（舊版手機重新整理後就會換新版）
+    if (typeof feed.x !== 'number') return;
     const width = boxRef.current?.clientWidth ?? 800;
     drops.current.set(feed.id, { id: feed.id, seat: feed.seat, x: feed.x * width, y: -SNACK, born: performance.now() });
     setDropIds((ids) => [...ids, feed.id]);
