@@ -9,11 +9,17 @@ export interface Widget {
 }
 
 const KEY = 'hub-board-widgets';
+const KNOWN_KEY = 'hub-board-widgets-known';
 
+/** 讀取這台電腦的模組設定；之後新推出的模組（這台沒看過的）自動加在最後面 */
 function load(all: Widget[]): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? 'null') as string[] | null;
-    if (Array.isArray(v)) return v.filter((id) => all.some((w) => w.id === id));
+    const known = JSON.parse(localStorage.getItem(KNOWN_KEY) ?? '[]') as string[];
+    if (Array.isArray(v)) {
+      const added = all.filter((w) => !known.includes(w.id) && !v.includes(w.id)).map((w) => w.id);
+      return [...v.filter((id) => all.some((w) => w.id === id)), ...added];
+    }
   } catch {
     /* 讀不到就用預設 */
   }
@@ -30,6 +36,7 @@ export default function WidgetBoard({ widgets }: { widgets: Widget[] }) {
     setShown(ids);
     try {
       localStorage.setItem(KEY, JSON.stringify(ids));
+      localStorage.setItem(KNOWN_KEY, JSON.stringify(widgets.map((w) => w.id)));
     } catch {
       /* 存不了就只在這次生效 */
     }

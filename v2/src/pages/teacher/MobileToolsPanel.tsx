@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { payWeeklySalary, triggerFeed, updateClass } from '../../services/classService';
+import { triggerFeed, updateClass } from '../../services/classService';
 import { adjustAll, adjustMany } from '../../services/studentService';
 import type { ClassInfo, Student } from '../../types';
 import Sprite from '../../components/Sprite';
@@ -13,7 +13,7 @@ interface Props {
 
 const tile = 'bg-ivory border border-line rounded-xl py-3 font-bold text-ink press';
 
-/** ▶ 班務工具・餵魚、加分、週俸與公告 */
+/** ▶ 班務工具・餵魚、加分與公告 */
 export default function MobileToolsPanel({ classId, info, students, run }: Props) {
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState(info.announcement);
@@ -21,7 +21,7 @@ export default function MobileToolsPanel({ classId, info, students, run }: Props
   return (
     <div className="mt-6 bg-paper border border-line rounded-xl">
       <button onClick={() => setOpen((v) => !v)} className="w-full text-left px-4 py-4 text-lg">
-        {open ? '▼' : '▶'} 班務工具・餵魚、加分、週俸與公告
+        {open ? '▼' : '▶'} 班務工具・餵魚、加分與公告
       </button>
       {open && (
         <div className="px-4 pb-5 space-y-5">
@@ -39,10 +39,7 @@ export default function MobileToolsPanel({ classId, info, students, run }: Props
 
           <div>
             <p className="text-sm text-ink/60 mb-2">全班</p>
-            <div className="grid grid-cols-2 gap-3">
-              <button className={tile} onClick={() => run(() => payWeeklySalary(classId, students), '本週俸祿已發放')}>
-                發週俸
-              </button>
+            <div className="grid grid-cols-1 gap-3">
               <button className={tile} onClick={() => run(() => adjustAll(classId, info.seats, { points: 1 }, 'classBonus', '全班 +1', 'teacher'), '全班 +1')}>
                 全班加分
               </button>

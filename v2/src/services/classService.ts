@@ -175,19 +175,24 @@ export async function triggerCatch(classId: string, students: Student[]): Promis
   return ev;
 }
 
-/** 每週職務俸祿：同一週僅能發放一次 */
-export async function payWeeklySalary(classId: string, students: Student[]): Promise<number> {
+/**
+ * 每週職務俸祿自動入帳：老師端開啟任一頁時檢查，本週還沒發就發給所有擔任幹部的學生。
+ * 以班級文件的 lastSalaryWeek 搭配交易確保同一週只發一次（多台裝置同時開也一樣）。
+ */
+export async function ensureWeeklySalary(classId: string): Promise<void> {
   const week = weekStr();
-  const ok = await runTransaction(db, async (tx) => {
-    const c = (await tx.get(classRef(classId))).data() as ClassInfo;
-    if (c.lastSalaryWeek === week) return false;
+  const amount = await runTransaction(db, async (tx) => {
+    const c = (await tx.get(classRef(classId))).data() as ClassInfo | undefined;
+    if (!c || c.deleting || c.lastSalaryWeek === week) return 0;
     tx.update(classRef(classId), { lastSalaryWeek: week });
-    return true;
+    return c.weeklySalary ?? WEEKLY_SALARY;
   });
-  if (!ok) throw new Error(`本週（${week}）俸祿已發放過`);
-  const paid = students.filter((s) => roleOf(s.roleId).bonus > 0);
-  await adjustMany(classId, paid.map((s) => ({ seat: s.seat, points: WEEKLY_SALARY })), 'salary', `${week} 職務俸祿`, 'teacher');
-  return paid.length;
+  if (!amount) return;
+  const snap = await getDocs(collection(db, 'classes', classId, 'students'));
+  const paid = snap.docs.map((d) => d.data() as Student).filter((s) => roleOf(s.roleId).bonus > 0);
+  if (paid.length) {
+    await adjustMany(classId, paid.map((s) => ({ seat: s.seat, points: amount })), 'salary', `${week} 職務俸祿（自動）`, 'system');
+  }
 }
 
 /** 清除今日打勾並扣回今日點數 */

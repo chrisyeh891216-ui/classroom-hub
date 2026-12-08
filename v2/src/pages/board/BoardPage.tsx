@@ -7,6 +7,8 @@ import { Modal } from '../../components/ui';
 import type { Student } from '../../types';
 import ActiveCards from './ActiveCards';
 import CatchMachine from './CatchMachine';
+import ClassBonus from './ClassBonus';
+import FullscreenButton from './FullscreenButton';
 import Corrections from './Corrections';
 import CountdownTimer from './CountdownTimer';
 import FishPanel from './FishPanel';
@@ -34,6 +36,7 @@ export default function BoardPage() {
   const widgets: Widget[] = [
     { id: 'corrections', title: '要訂正', node: <Corrections info={info} /> },
     { id: 'cards', title: '使用中的卡片', node: <ActiveCards classId={classId} cards={info.activeCards ?? []} /> },
+    { id: 'bonus', title: '全班加分', node: <ClassBonus classId={classId} seats={info.seats} /> },
     { id: 'catch', title: '捕魚機', half: true, node: <CatchMachine classId={classId} students={students} /> },
     { id: 'timer', title: '倒數計時', half: true, node: <CountdownTimer /> },
     {
@@ -55,6 +58,7 @@ export default function BoardPage() {
       <header className="no-print flex items-center gap-4 bg-ivory border border-line rounded-2xl px-5 py-3">
         <div className="font-bold text-xl whitespace-nowrap">{info.name}</div>
         <div className="flex-1 text-lg text-earth truncate flex items-center gap-2"><Icon name="announcement" />{info.announcement}</div>
+        <FullscreenButton />
       </header>
 
       <div className="flex-1 grid grid-cols-[1fr_320px] gap-4">

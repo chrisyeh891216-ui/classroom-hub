@@ -106,6 +106,8 @@ export interface ClassInfo {
   announcement: string;
   lastResetDate: string;
   lastSalaryWeek: string;
+  /** 有職務的學生每週自動入帳的俸祿 */
+  weeklySalary?: number;
   personalPool: PrizeItem[];
   classPool: PrizeItem[];
   /** 這個班有哪些座號（由老師匯入的名冊決定） */

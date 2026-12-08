@@ -3,7 +3,7 @@ import { onSnapshot } from 'firebase/firestore';
 import type { ClassInfo, DailyCheck, PrivateRoster, Student } from '../types';
 import { todayStr } from '../services/fishEngine';
 import { checkRef, classRef, privateRosterRef, studentRef, studentsCol } from '../services/refs';
-import { ensureDailyReset } from '../services/classService';
+import { ensureDailyReset, ensureWeeklySalary } from '../services/classService';
 
 /**
  * 訂閱班級資料。讀不到（不存在、不是自己的班、刪除中）一律視為 missing，
@@ -17,7 +17,10 @@ export function useClassInfo(classId: string | undefined, dailyReset = false) {
     if (!classId) return;
     setInfo(null);
     setMissing(false);
-    if (dailyReset) ensureDailyReset(classId).catch(() => undefined);
+    if (dailyReset) {
+      ensureDailyReset(classId).catch(() => undefined);
+      ensureWeeklySalary(classId).catch(() => undefined);
+    }
     return onSnapshot(
       classRef(classId),
       (snap) => {

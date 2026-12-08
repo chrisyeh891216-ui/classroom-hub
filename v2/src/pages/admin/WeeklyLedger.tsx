@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { getDocs, limit, orderBy, query } from 'firebase/firestore';
 import { Button, Card } from '../../components/ui';
-import { payWeeklySalary, updateClass } from '../../services/classService';
+import { updateClass } from '../../services/classService';
+import { WEEKLY_SALARY } from '../../constants';
 import { weekStr } from '../../services/fishEngine';
 import { txCol } from '../../services/refs';
 import { adjustMany } from '../../services/studentService';
@@ -11,6 +12,7 @@ import Icon from '../../components/Icon';
 
 export default function WeeklyLedger({ classId, info, students, run }: AdminProps) {
   const [subject, setSubject] = useState(info.subjects[0] ?? '');
+  const [salary, setSalary] = useState(info.weeklySalary ?? WEEKLY_SALARY);
   const [scores, setScores] = useState<Record<number, number>>({});
   const [newSub, setNewSub] = useState('');
   const [txs, setTxs] = useState<Transaction[] | null>(null);
@@ -41,8 +43,14 @@ export default function WeeklyLedger({ classId, info, students, run }: AdminProp
     <div className="grid lg:grid-cols-2 gap-5">
       <Card className="p-5 space-y-4">
         <h2 className="font-bold text-lg flex items-center gap-2"><Icon name="money-bag" />每週職務俸祿</h2>
-        <p className="text-sm text-ink/70">本週 {weekStr()}，上次發放 {info.lastSalaryWeek || '（尚未）'}。擔任幹部者每人 +3 分，每週限一次。</p>
-        <Button onClick={() => run(() => payWeeklySalary(classId, students).then(loadTx), '俸祿已發放')}>發放本週俸祿</Button>
+        <p className="text-sm text-ink/70">擔任幹部的學生每週自動入帳（老師端開啟時檢查，同一週只發一次）。本週 {weekStr()}，最近一次發放 {info.lastSalaryWeek || '（尚未）'}。</p>
+        <div className="flex items-center gap-2 text-sm">
+          每週俸祿
+          <input type="number" min={0} max={50} value={salary} onChange={(e) => setSalary(Math.max(0, Number(e.target.value) || 0))}
+            className="w-16 border border-line rounded-lg px-2 py-1 bg-paper" /> 分
+          <Button variant="secondary" disabled={salary === (info.weeklySalary ?? WEEKLY_SALARY)}
+            onClick={() => run(() => updateClass(classId, { weeklySalary: salary }), '俸祿設定已更新')}>儲存</Button>
+        </div>
 
         <h2 className="font-bold text-lg pt-3 flex items-center gap-2"><Icon name="gradebook" />科任老師每週評量分</h2>
         <div className="flex flex-wrap gap-2">

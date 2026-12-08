@@ -14,9 +14,11 @@ import Backpack from './Backpack';
 import QuizZone from './QuizZone';
 import CheckerDesk from './CheckerDesk';
 import EggPicker from './EggPicker';
+import RoleDesk, { ROLE_DUTY } from './RoleDesk';
+import { roleOf } from '../../constants';
 import Icon, { type IconName } from '../../components/Icon';
 
-type Tab = 'fish' | 'lottery' | 'backpack' | 'quiz' | 'checker';
+type Tab = 'fish' | 'lottery' | 'backpack' | 'quiz' | 'checker' | 'duty';
 
 /**
  * 學生掃 QR 進來：不需 Google 帳號。選座號＋輸入 PIN 後建立登入紀錄，
@@ -120,6 +122,7 @@ function StudentHome({ classId, seat, tab, setTab, logout }: {
     { id: 'backpack', label: '背包', icon: 'backpack' },
     { id: 'quiz', label: '練習', icon: 'practice' },
     ...(isChecker ? [{ id: 'checker' as Tab, label: '檢核員', icon: 'check' as IconName }] : []),
+    ...(ROLE_DUTY[student.roleId] ? [{ id: 'duty' as Tab, label: roleOf(student.roleId).name, icon: (student.roleId === 'sports' ? 'trophy' : 'gradebook') as IconName }] : []),
   ];
 
   return (
@@ -142,6 +145,7 @@ function StudentHome({ classId, seat, tab, setTab, logout }: {
         {tab === 'backpack' && <Backpack classId={classId} s={student} />}
         {tab === 'quiz' && <QuizZone classId={classId} ownerUid={info.ownerUid} s={student} grade={info.grade ?? 5} />}
         {tab === 'checker' && isChecker && <CheckerDesk classId={classId} seat={seat} />}
+        {tab === 'duty' && ROLE_DUTY[student.roleId] && <RoleDesk classId={classId} seat={seat} roleId={student.roleId} />}
       </Card>
     </div>
   );

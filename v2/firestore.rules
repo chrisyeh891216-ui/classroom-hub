@@ -24,6 +24,16 @@ service cloud.firestore {
     function isSeat(classId, seat) { return inClass(classId) && sess().seat == seat; }
     function isChecker(classId) { return inClass(classId) && int(sess().seat) in classDoc(classId).checkers; }
 
+    // 幹部職務：學藝勾作業、體育勾運動
+    function myStudent(classId) { return get(/databases/$(database)/documents/classes/$(classId)/students/$(sess().seat)).data; }
+    function dutyField(classId) {
+      return myStudent(classId).roleId == 'academic' ? 'homework' : (myStudent(classId).roleId == 'sports' ? 'exercise' : '');
+    }
+    function hasDuty(classId) { return inClass(classId) && dutyField(classId) != ''; }
+    function changedKeys() {
+      return resource == null ? request.resource.data.keys() : request.resource.data.diff(resource.data).affectedKeys();
+    }
+
     function onlyKeys(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
     function pointsDelta() { return request.resource.data.currentPoints - resource.data.currentPoints; }
 
@@ -78,12 +88,15 @@ service cloud.firestore {
               'fishColor', 'careCounts', 'equippedArmor', 'equippedSword', 'equippedTool', 'backpack',
               'quizCount', 'honorPoints']))
           || (inClass(classId) && onlyKeys(['currentPoints']) && math.abs(pointsDelta()) <= 25)
-          || (isChecker(classId) && onlyKeys(['currentPoints', 'dailyHealth', 'backpack']));
+          || (isChecker(classId) && onlyKeys(['currentPoints', 'dailyHealth', 'backpack']))
+          || (hasDuty(classId) && onlyKeys(['currentPoints', 'dailyHealth']) && math.abs(pointsDelta()) <= 1
+              && math.abs(request.resource.data.dailyHealth - resource.data.dailyHealth) <= 1);
       }
 
       match /dailyChecks/{date} {
         allow read: if isOwner(classId) || inClass(classId);
-        allow write: if isOwner(classId) || isChecker(classId);
+        allow write: if isOwner(classId) || isChecker(classId)
+          || (hasDuty(classId) && changedKeys().hasOnly([dutyField(classId)]));
       }
 
       // 流水帳：只能新增，不能修改；只有老師能讀與刪
