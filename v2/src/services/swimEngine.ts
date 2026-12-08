@@ -80,8 +80,3 @@ export function step(f: Swimmer, dt: number, b: Bounds, target?: { x: number; y:
   const face: 1 | -1 = c > 0.15 ? 1 : c < -0.15 ? -1 : f.face;
   return { ...f, x, y, angle: wrapAngle(angle), turn, face };
 }
-
-/** 飼料落下的水平位置（%），大白板動畫與搶食目標共用 */
-export function pelletLeftPct(i: number): number {
-  return 8 + ((i * 37) % 84);
-}

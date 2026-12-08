@@ -73,8 +73,10 @@ export interface Group {
 export interface FeedEvent {
   type: 'feed';
   id: string;
-  order: number[];
-  winners: number[];
+  /** 搶到這顆點心的座號；沒有符合資格的魚時為 null */
+  seat: number | null;
+  /** 點心落下的水平位置（魚缸寬度的比例 0~1） */
+  x: number;
 }
 
 export interface CatchEvent {

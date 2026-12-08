@@ -44,12 +44,29 @@ textarea {
 }
 .bubble { animation: bubble 9s linear infinite; }
 
-@keyframes pellet {
-  0% { transform: translateY(-40px); opacity: 0; }
-  15% { opacity: 1; }
-  100% { transform: translateY(260px); opacity: 0.2; }
+/* 下沉中的點心左右輕輕擺動 */
+@keyframes snackSway {
+  0%, 100% { transform: rotate(-12deg) translateX(-3px); }
+  50% { transform: rotate(12deg) translateX(3px); }
 }
-.pellet { animation: pellet 2.2s ease-in forwards; }
+.snack-sway { animation: snackSway 1.6s ease-in-out infinite; }
+
+/* 魚咬一口：壓扁再彈回，咬兩下 */
+@keyframes chomp {
+  0%, 50%, 100% { transform: scale(1, 1); }
+  20%, 70% { transform: scale(1.18, 0.82); }
+  35%, 85% { transform: scale(0.92, 1.1); }
+}
+.chomp { animation: chomp 520ms var(--ease-out); }
+
+/* 吃到點心浮起的標籤 */
+@keyframes bitePop {
+  0% { transform: translateY(6px) scale(0.9); opacity: 0; }
+  15% { transform: translateY(0) scale(1); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateY(-28px); opacity: 0; }
+}
+.bite-pop { animation: bitePop 1.6s var(--ease-out) forwards; }
 
 @keyframes netDrop {
   0% { transform: translateY(-110%); }
@@ -116,7 +133,8 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .bob, .egg-rock, .bubble, .wiggle, .blink, .reveal-glow, .animate-pulse { animation: none; }
   .panel-in, .toast-in, .reveal-in { animation: fadeOnly 200ms ease; }
-  .net-drop, .net-break, .pellet { animation-duration: 1ms; }
+  .net-drop, .net-break, .chomp, .bite-pop { animation-duration: 1ms; }
+  .snack-sway { animation: none; }
   .flip-inner { transition: none; }
   .press:active { transform: none; }
 }

@@ -17,6 +17,12 @@ const tile = 'bg-ivory border border-line rounded-xl py-3 font-bold text-ink pre
 export default function MobileToolsPanel({ classId, info, students, run }: Props) {
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState(info.announcement);
+  const [lastFeed, setLastFeed] = useState('');
+  const feed = () =>
+    run(async () => {
+      const ev = await triggerFeed(classId, students);
+      setLastFeed(ev.seat === null ? '沒有魚來搶（魚卵不會吃，要孵化成魚苗以上）' : `${ev.seat} 號吃到點心 +1`);
+    });
 
   return (
     <div className="mt-6 bg-paper border border-line rounded-xl">
@@ -26,15 +32,11 @@ export default function MobileToolsPanel({ classId, info, students, run }: Props
       {open && (
         <div className="px-4 pb-5 space-y-5">
           <div>
-            <p className="text-sm text-ink/60 mb-2">餵魚（點心丟進白板魚缸，魚越大、今天任務做越多越搶得到）</p>
-            <div className="grid grid-cols-3 gap-3">
-              {[1, 3, 5].map((n) => (
-                <button key={n} className={tile}
-                  onClick={() => run(() => triggerFeed(classId, students, n), `丟了 ${n} 個點心`)}>
-                  <span className="flex items-center justify-center gap-1.5"><Sprite src="items/snack.png" scale={2} />丟 {n} 個</span>
-                </button>
-              ))}
-            </div>
+            <p className="text-sm text-ink/60 mb-2">餵魚（按一下丟一顆點心進白板魚缸，魚越大、今天任務做越多越搶得到；吃到的魚直接拿到點心）</p>
+            <button className={`${tile} w-full`} onClick={feed}>
+              <span className="flex items-center justify-center gap-1.5"><Sprite src="items/snack.png" scale={2} />丟一顆點心</span>
+            </button>
+            {lastFeed && <p className="text-sm text-earth mt-2 text-center">{lastFeed}</p>}
           </div>
 
           <div>

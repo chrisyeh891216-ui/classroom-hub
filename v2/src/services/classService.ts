@@ -22,7 +22,7 @@ import {
   roleOf,
   WEEKLY_SALARY,
 } from '../constants';
-import type { ClassInfo, DailyCheck, LiveEvent, PrivateRoster, Student } from '../types';
+import type { ClassInfo, DailyCheck, FeedEvent, LiveEvent, PrivateRoster, Student } from '../types';
 import type { RosterRow } from './excelService';
 import { escapeRate, feedOrder, todayStr, weekStr } from './fishEngine';
 import { checkRef, classRef, privateRosterRef, studentRef, teacherRef, txCol, uid } from './refs';
@@ -156,14 +156,12 @@ export function updateClass(classId: string, patch: Partial<ClassInfo>) {
   return updateDoc(classRef(classId), patch);
 }
 
-export async function triggerFeed(classId: string, students: Student[], pellets: number): Promise<LiveEvent> {
-  const order = feedOrder(students);
-  const winners = order.slice(0, pellets);
-  const ev: LiveEvent = { type: 'feed', id: uid(), order, winners };
+/** 丟一顆點心進大白板魚缸：當下就決定誰搶到並入帳，大白板再播放那條魚游過去吃掉的動畫 */
+export async function triggerFeed(classId: string, students: Student[]): Promise<FeedEvent> {
+  const seat = feedOrder(students)[0] ?? null;
+  const ev: FeedEvent = { type: 'feed', id: uid(), seat, x: 0.1 + Math.random() * 0.75 };
   await updateDoc(classRef(classId), { liveEvent: ev });
-  if (winners.length > 0) {
-    await adjustMany(classId, winners.map((seat) => ({ seat, snacks: 1 })), 'feed', '餵魚搶食獲得點心', 'teacher');
-  }
+  if (seat !== null) await adjustMany(classId, [{ seat, snacks: 1 }], 'feed', '餵魚搶食吃到點心', 'teacher');
   return ev;
 }
 

@@ -1,16 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PixelFish from '../../components/PixelFish';
 import Sprite from '../../components/Sprite';
 import { shownTool } from '../../services/fishEngine';
-import { pelletLeftPct, spawn, step, type Bounds, type Swimmer } from '../../services/swimEngine';
-import type { CheckField, DailyCheck, Student } from '../../types';
+import { spawn, step, type Bounds, type Swimmer } from '../../services/swimEngine';
+import type { CheckField, DailyCheck, FeedEvent, Student } from '../../types';
 
 interface Props {
   students: Student[];
   check: DailyCheck;
   highlight: number[];
-  /** 搶食中的座號（依搶到順序），會游向對應的飼料 */
-  chase: number[];
+  /** 最新一次丟點心；載入後出現的新事件才會播放 */
+  feed: FeedEvent | null;
   onPick: (s: Student) => void;
 }
 
@@ -21,6 +21,30 @@ function rand(seat: number, salt: number): number {
   const x = Math.sin(seat * 97.13 + salt * 13.7) * 10000;
   return x - Math.floor(x);
 }
+
+/** 落在魚缸裡的點心：x、y 是點心中心在魚缸內的像素位置 */
+interface Drop {
+  id: string;
+  seat: number | null;
+  x: number;
+  y: number;
+  born: number;
+}
+
+/** 吃到點心時浮起的「+1 點心」 */
+interface Bite {
+  id: string;
+  seat: number;
+  x: number;
+  y: number;
+}
+
+const SINK_SPEED = 45;
+const FISH_W = 90;
+const FISH_H = 50;
+const SNACK = 32;
+/** 搶到的魚超過這麼久還沒咬到（例如系統關閉動態），就直接算吃到 */
+const EAT_DEADLINE = 9000;
 
 const FIELDS: CheckField[] = ['homework', 'correction', 'exercise'];
 
@@ -42,14 +66,49 @@ function Tag({ s }: { s: Student }) {
 }
 
 /** 班級魚缸主舞台：魚卵沉在沙地上；孵化後的魚自由漫游、可互相重疊，搶食時衝向飼料 */
-export default function FishTank({ students, check, highlight, chase, onPick }: Props) {
+export default function FishTank({ students, check, highlight, feed, onPick }: Props) {
   const eggs = students.filter((s) => s.fishStage === 0);
   const fish = students.filter((s) => s.fishStage > 0);
   const boxRef = useRef<HTMLDivElement>(null);
   const nodes = useRef(new Map<number, { body: HTMLElement; face: HTMLElement }>());
   const state = useRef(new Map<number, Swimmer>());
-  const chaseRef = useRef(chase);
-  chaseRef.current = chase;
+  const drops = useRef(new Map<string, Drop>());
+  const dropNodes = useRef(new Map<string, HTMLElement>());
+  const [dropIds, setDropIds] = useState<string[]>([]);
+  const [bites, setBites] = useState<Bite[]>([]);
+  const seenFeed = useRef<string | null | undefined>(undefined);
+
+  // 新的丟點心事件：在魚缸頂端放一顆點心（剛打開大白板時的舊事件不播）
+  useEffect(() => {
+    if (seenFeed.current === undefined) {
+      seenFeed.current = feed?.id ?? null;
+      return;
+    }
+    if (!feed || feed.id === seenFeed.current) return;
+    seenFeed.current = feed.id;
+    const width = boxRef.current?.clientWidth ?? 800;
+    drops.current.set(feed.id, { id: feed.id, seat: feed.seat, x: feed.x * width, y: -SNACK, born: performance.now() });
+    setDropIds((ids) => [...ids, feed.id]);
+  }, [feed]);
+
+  const removeDrop = (id: string) => {
+    drops.current.delete(id);
+    setDropIds((ids) => ids.filter((x) => x !== id));
+  };
+
+  const eat = (d: Drop) => {
+    removeDrop(d.id);
+    if (d.seat === null) return;
+    const bite = { id: d.id, seat: d.seat, x: d.x, y: d.y };
+    setBites((b) => [...b, bite]);
+    window.setTimeout(() => setBites((b) => b.filter((x) => x.id !== bite.id)), 1600);
+    const mouth = nodes.current.get(d.seat)?.body.querySelector<HTMLElement>('[data-chomp]');
+    if (mouth) {
+      mouth.classList.remove('chomp');
+      void mouth.offsetWidth;
+      mouth.classList.add('chomp');
+    }
+  };
   const stageKey = fish.map((s) => `${s.seat}:${s.fishStage}`).join(',');
 
   useEffect(() => {
@@ -64,11 +123,23 @@ export default function FishTank({ students, check, highlight, chase, onPick }: 
       const box = boxRef.current;
       if (box) {
         const b: Bounds = { width: box.clientWidth, top: box.clientHeight * 0.06, bottom: box.clientHeight - 150 };
+        const floor = box.clientHeight - 40;
+        // 點心慢慢下沉：有魚搶的點心停在魚游得到的深度，沒魚搶的沉到沙地後消失
+        drops.current.forEach((d) => {
+          const stop = d.seat === null ? floor : b.bottom + FISH_H / 2;
+          d.y = Math.min(stop, d.y + SINK_SPEED * dt);
+          const node = dropNodes.current.get(d.id);
+          if (node) node.style.transform = `translate(${d.x - SNACK / 2}px, ${d.y - SNACK / 2}px)`;
+          if (d.seat === null && now - d.born > EAT_DEADLINE) removeDrop(d.id);
+          else if (d.seat !== null && (now - d.born > EAT_DEADLINE || !stages.has(d.seat))) eat(d);
+        });
         stages.forEach((stage, seat) => {
           const prev = state.current.get(seat) ?? spawn(seat, stage, b);
-          const k = chaseRef.current.indexOf(seat);
-          const target = k >= 0 ? { x: (pelletLeftPct(k) / 100) * b.width, y: b.top + 40 } : undefined;
+          // 搶到點心的魚衝向自己那顆點心，嘴巴碰到就吃掉
+          const mine = [...drops.current.values()].find((d) => d.seat === seat);
+          const target = mine ? { x: mine.x - FISH_W / 2, y: mine.y - FISH_H / 2 } : undefined;
           const next = still ? prev : step(prev, dt, b, target);
+          if (mine && Math.hypot(next.x + FISH_W / 2 - mine.x, next.y + FISH_H / 2 - mine.y) < 28) eat(mine);
           state.current.set(seat, next);
           const n = nodes.current.get(seat);
           if (n) {
@@ -109,11 +180,13 @@ export default function FishTank({ students, check, highlight, chase, onPick }: 
       {fish.map((s) => (
         <button key={s.seat} ref={bind(s.seat)} onClick={() => onPick(s)}
           className="absolute left-0 top-0 flex flex-col items-center will-change-transform"
-          style={{ zIndex: highlight.includes(s.seat) || chase.includes(s.seat) ? 15 : 5 + s.fishStage }}>
+          style={{ zIndex: highlight.includes(s.seat) ? 15 : 5 + s.fishStage }}>
           <div data-face className={highlight.includes(s.seat) ? 'drop-shadow-[0_0_6px_#FDFBF7]' : ''}>
             <div className="bob" style={{ animationDelay: `-${rand(s.seat, 7) * 3}s` }}>
-              <PixelFish species={s.fishSpecies} color={s.fishColor} stage={s.fishStage}
-                armor={s.equippedArmor} sword={s.equippedSword} roleId={shownTool(s)} />
+              <div data-chomp>
+                <PixelFish species={s.fishSpecies} color={s.fishColor} stage={s.fishStage}
+                  armor={s.equippedArmor} sword={s.equippedSword} roleId={shownTool(s)} />
+              </div>
             </div>
           </div>
           <Tag s={s} />
@@ -132,6 +205,21 @@ export default function FishTank({ students, check, highlight, chase, onPick }: 
           <Tag s={s} />
           <HealthCells s={s} check={check} />
         </button>
+      ))}
+
+      {dropIds.map((id) => (
+        <span key={id} ref={(el) => { if (el) dropNodes.current.set(id, el); else dropNodes.current.delete(id); }}
+          className="absolute left-0 top-0 z-[14] pointer-events-none will-change-transform" style={{ transform: 'translateY(-40px)' }}>
+          <span className="snack-sway block"><Sprite src="items/snack.png" scale={2} alt="點心" /></span>
+        </span>
+      ))}
+
+      {bites.map((b) => (
+        <div key={b.id} className="bite-pop absolute z-[16] pointer-events-none" style={{ left: b.x, top: b.y }}>
+          <div className="-translate-x-1/2 -translate-y-full flex items-center gap-1 bg-ivory/95 border border-line rounded-full px-2.5 py-0.5 text-sm font-bold text-earth whitespace-nowrap shadow">
+            <Sprite src="items/snack.png" scale={1} />{b.seat} 號 +1 點心
+          </div>
+        </div>
       ))}
     </div>
   );
