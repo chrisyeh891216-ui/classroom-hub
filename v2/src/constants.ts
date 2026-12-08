@@ -45,20 +45,24 @@ export interface Role {
   bonus: number;
   tool: string;
   sprite: string;
+  /** 法具戴在哪：head 戴在頭上（王冠、帽子、頭帶），hand 握在胸鰭 */
+  slot: 'head' | 'hand';
+  /** 戴在頭上的法具，圖案底部在 16 格中的第幾列（用來剛好貼在頭頂） */
+  rest?: number;
 }
 
 export const ROLES: Role[] = [
-  { id: '', name: '無', bonus: 0, tool: '', sprite: '' },
-  { id: 'leader', name: '班長', bonus: 3, tool: '權杖', sprite: 'tools/leader.png' },
-  { id: 'viceLeader', name: '副班長', bonus: 3, tool: '令旗', sprite: 'tools/viceLeader.png' },
-  { id: 'discipline', name: '風紀', bonus: 2, tool: '明鏡', sprite: 'tools/discipline.png' },
-  { id: 'academic', name: '學藝', bonus: 2, tool: '毛筆', sprite: 'tools/academic.png' },
-  { id: 'hygiene', name: '衛生', bonus: 2, tool: '掃帚', sprite: 'tools/hygiene.png' },
-  { id: 'treasurer', name: '總務', bonus: 2, tool: '算盤', sprite: 'tools/treasurer.png' },
-  { id: 'sports', name: '體育', bonus: 1, tool: '哨子', sprite: 'tools/sports.png' },
-  { id: 'tutor', name: '小老師', bonus: 1, tool: '書卷', sprite: 'tools/tutor.png' },
-  { id: 'lunch', name: '午餐長', bonus: 1, tool: '飯糰', sprite: 'items/snack.png' },
-  { id: 'duty', name: '值日生長', bonus: 1, tool: '令旗', sprite: 'tools/viceLeader.png' },
+  { id: '', name: '無', bonus: 0, tool: '', sprite: '', slot: 'hand' },
+  { id: 'leader', name: '班長', bonus: 3, tool: '王冠', sprite: 'roles/leader.png', slot: 'head', rest: 14 },
+  { id: 'viceLeader', name: '副班長', bonus: 3, tool: '令旗', sprite: 'roles/viceLeader.png', slot: 'hand' },
+  { id: 'discipline', name: '風紀', bonus: 2, tool: '風紀旗', sprite: 'roles/discipline.png', slot: 'hand' },
+  { id: 'academic', name: '學藝', bonus: 2, tool: '毛筆', sprite: 'roles/academic.png', slot: 'hand' },
+  { id: 'hygiene', name: '衛生', bonus: 2, tool: '掃帚', sprite: 'roles/hygiene.png', slot: 'hand' },
+  { id: 'treasurer', name: '總務', bonus: 2, tool: '算盤', sprite: 'roles/treasurer.png', slot: 'hand' },
+  { id: 'sports', name: '體育', bonus: 1, tool: '運動頭帶', sprite: 'roles/sports.png', slot: 'head', rest: 16 },
+  { id: 'tutor', name: '小老師', bonus: 1, tool: '書卷', sprite: 'roles/tutor.png', slot: 'hand' },
+  { id: 'lunch', name: '午餐長', bonus: 1, tool: '廚師帽', sprite: 'roles/lunch.png', slot: 'head', rest: 14 },
+  { id: 'duty', name: '值日生長', bonus: 1, tool: '值日板', sprite: 'roles/duty.png', slot: 'hand' },
 ];
 
 export function roleOf(id: string): Role {

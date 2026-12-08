@@ -15,8 +15,15 @@ const FIELD: Record<Equipable, 'equippedArmor' | 'equippedSword' | 'equippedTool
 };
 
 function icon(it: BackpackItem, s: Student): string {
-  if (it.kind === 'tool') return roleOf(s.roleId).sprite || 'tools/leader.png';
+  if (it.kind === 'tool') return roleOf(s.roleId).sprite;
   return { armor: 'gear/armor.png', sword: 'gear/sword.png', card: 'items/card.png' }[it.kind];
+}
+
+/** 幹部法具的名稱跟著目前的職務設定顯示 */
+function label(it: BackpackItem, s: Student): string {
+  if (it.kind !== 'tool') return it.name;
+  const role = roleOf(s.roleId);
+  return `${role.name}・${role.tool}`;
 }
 
 function isOn(it: BackpackItem, s: Student): boolean {
@@ -37,17 +44,17 @@ export default function Backpack({ classId, s }: { classId: string; s: Student }
           <button key={i} disabled={!it} onClick={() => it && setSel(it)}
             className="aspect-square rounded-lg border-2 bg-paper flex flex-col items-center justify-center relative"
             style={{ borderColor: it ? RARITY_COLOR[it.rarity] : '#E5DFD3' }}>
-            {it && <Sprite src={icon(it, s)} scale={3} alt={it.name} />}
+            {it && <Sprite src={icon(it, s)} scale={3} alt={label(it, s)} />}
             {it && isOn(it, s) && <span className="absolute top-0.5 right-1 text-[10px] text-earth font-bold">裝備中</span>}
           </button>
         ))}
       </div>
 
-      <Modal open={!!sel} onClose={() => setSel(null)} title={sel?.name ?? ''}>
+      <Modal open={!!sel} onClose={() => setSel(null)} title={sel ? label(sel, s) : ''}>
         {sel && (
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <Sprite src={icon(sel, s)} scale={4} alt={sel.name} />
+              <Sprite src={icon(sel, s)} scale={4} alt={label(sel, s)} />
               <div className="text-sm" style={{ color: RARITY_COLOR[sel.rarity] }}>【{RARITY_LABEL[sel.rarity]}】</div>
             </div>
             {sel.kind === 'card' ? (
