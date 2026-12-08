@@ -35,10 +35,14 @@ export default function StudentPage() {
   const [err, setErr] = useState('');
   const [tab, setTab] = useState<Tab>('fish');
 
+  // 一打開就先取得匿名身分，等身分穩定後才讓學生點魚，避免剛登入時讀班級被擋
   // 重新整理時：同一台平板若已通過驗證，沿用原本的座號
   useEffect(() => {
     if (!ready) return;
-    if (!user) return setRestoring(false);
+    if (!user) {
+      ensureStudentAuth().catch(() => setRestoring(false));
+      return;
+    }
     getDoc(sessionRef(user.uid))
       .then((snap) => {
         const sess = snap.data() as StudentSession | undefined;
@@ -116,10 +120,10 @@ function StudentHome({ classId, seat, tab, setTab, logout }: {
         <div className="font-bold text-lg">{student.seat} 號</div>
         <Button variant="secondary" onClick={logout}>登出</Button>
       </header>
-      <nav className="flex gap-2 mb-4 overflow-x-auto">
+      <nav className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-4">
         {tabs.map((t) => (
           <button key={t.id} onClick={() => setTab(t.id)}
-            className={`px-4 py-2 rounded-full border whitespace-nowrap flex items-center gap-1.5 ${tab === t.id ? 'bg-earth text-ivory border-earth' : 'bg-ivory border-line'}`}>
+            className={`min-w-0 px-2 py-2 rounded-xl border whitespace-nowrap flex flex-col items-center justify-center gap-1 text-sm press ${tab === t.id ? 'bg-earth text-ivory border-earth' : 'bg-ivory border-line'}`}>
             {t.icon === 'fish' ? <Sprite src="fish/fry.png" w={16} h={12} scale={2} /> : <Icon name={t.icon} />}{t.label}
           </button>
         ))}

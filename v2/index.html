@@ -16,9 +16,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // 網站更新後，瀏覽器可能還留著舊的首頁、去抓已經不存在的程式檔，畫面就會一片空白。
+      // 偵測到程式檔載入失敗時，自動重新整理一次抓最新版。
+      window.addEventListener('error', function (e) {
+        var t = e.target;
+        if (!t || t.tagName !== 'SCRIPT' || String(t.src).indexOf('/assets/') < 0) return;
+        if (sessionStorage.getItem('hub-reloaded')) return;
+        sessionStorage.setItem('hub-reloaded', '1');
+        location.reload();
+      }, true);
+      window.addEventListener('load', function () { sessionStorage.removeItem('hub-reloaded'); });
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <p style="font-family:serif;color:#3E3A35;text-align:center;margin-top:30vh">魚缸載入中…</p>
+      <p id="boot-hint" style="display:none;font-family:serif;color:#8C7355;text-align:center">
+        如果一直停在這裡，請按鍵盤 Ctrl＋Shift＋R（Mac 是 Cmd＋Shift＋R）重新整理。
+      </p>
+      <script>setTimeout(function () { var h = document.getElementById('boot-hint'); if (h) h.style.display = 'block'; }, 8000);</script>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
