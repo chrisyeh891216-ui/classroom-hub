@@ -126,7 +126,8 @@ export default function FishTank({ students, check, highlight, chase, onPick }: 
           className={`absolute flex flex-col items-center ${highlight.includes(s.seat) ? 'z-20' : 'z-10'}`}
           style={{ bottom: i % 2 ? 4 : 18, left: `${1 + (i * 94) / Math.max(1, eggs.length)}%` }}>
           <div className="egg-rock" style={{ animationDelay: `-${rand(s.seat, 8) * 4}s` }}>
-            <PixelFish species="" color={s.fishColor} stage={0} />
+            <PixelFish species="" color={s.fishColor} stage={0}
+              armor={s.equippedArmor} sword={s.equippedSword} roleId={shownTool(s)} />
           </div>
           <Tag s={s} />
           <HealthCells s={s} check={check} />
