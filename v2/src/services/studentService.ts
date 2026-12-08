@@ -105,7 +105,7 @@ export function bumpQuizCount(classId: string, seat: number) {
   return updateDoc(studentRef(classId, seat), { quizCount: increment(1) });
 }
 
-/** 指派幹部：移除舊的幹部法具、把新職務的法具放進背包（由學生自己決定要不要裝備） */
+/** 指派幹部：移除舊的幹部法具、把新職務的法具放進背包並直接裝備在魚身上（學生可在背包卸下） */
 export async function setRole(classId: string, seat: number, roleId: string): Promise<void> {
   const ref = studentRef(classId, seat);
   await runTransaction(db, async (tx) => {
@@ -119,6 +119,6 @@ export async function setRole(classId: string, seat: number, roleId: string): Pr
       if (idx < 0) throw new Error(`${seat} 號背包已滿，放不下幹部法具`);
       bp[idx] = { uid: `tool-${role.id}-${Date.now()}`, name: `${role.name}・${role.tool}`, kind: 'tool', rarity: 'epic', at: Date.now() };
     }
-    tx.update(ref, { roleId, backpack: bp, equippedTool: false });
+    tx.update(ref, { roleId, backpack: bp, equippedTool: role.bonus > 0 });
   });
 }

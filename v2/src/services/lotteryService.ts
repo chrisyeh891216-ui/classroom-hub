@@ -54,6 +54,8 @@ export async function personalDraw(classId: string, seat: number): Promise<Prize
       const bp = [...s.backpack];
       bp[emptyIdx] = item;
       patch.backpack = bp;
+      if (prize.kind === 'armor') patch.equippedArmor = true;
+      if (prize.kind === 'sword') patch.equippedSword = true;
     }
     tx.update(sRef, patch);
     if (everyone) {
