@@ -27,29 +27,30 @@ export default function RolesGroups({ classId, info, students, run }: AdminProps
     run(() => updateClass(classId, { groups }));
   };
 
+  const homeroom = info.mode === 'homeroom';
   const groupOf = (seat: number) => info.groups.findIndex((g) => g.seats.includes(seat));
 
   return (
     <div className="grid lg:grid-cols-2 gap-5">
       <Card className="p-5">
-        <h2 className="font-bold text-lg mb-1 flex items-center gap-2"><Icon name="crown" />幹部與檢核員</h2>
-        <p className="text-sm text-ink/60 mb-3">幹部自動綁定法具（健康加成）。檢核員最多 2 位（目前 {info.checkers.length}/2）。</p>
+        <h2 className="font-bold text-lg mb-1 flex items-center gap-2"><Icon name="crown" />{homeroom ? '幹部與檢核員' : '學生分組'}</h2>
+        {homeroom && <p className="text-sm text-ink/60 mb-3">幹部自動綁定法具（健康加成）。檢核員最多 2 位（目前 {info.checkers.length}/2）。</p>}
         <table className="w-full text-sm">
-          <thead className="text-left text-ink/60"><tr><th>座號</th><th>姓名</th><th>幹部</th><th>檢核員</th><th>小組</th></tr></thead>
+          <thead className="text-left text-ink/60"><tr><th>座號</th><th>姓名</th>{homeroom && <><th>幹部</th><th>檢核員</th></>}<th>小組</th></tr></thead>
           <tbody>
             {students.map((s) => (
               <tr key={s.seat} className="border-t border-line">
                 <td className="py-1 font-bold">{s.seat}</td>
                 <td>{s.name}</td>
-                <td>
+                {homeroom && <td>
                   <select value={s.roleId} onChange={(e) => run(() => setRole(classId, s.seat, e.target.value))}
                     className="border border-line rounded px-1 py-0.5 bg-paper">
                     {ROLES.map((r) => <option key={r.id} value={r.id}>{r.name}{r.bonus ? `（${r.tool} +${r.bonus}）` : ''}</option>)}
                   </select>
-                </td>
-                <td>
+                </td>}
+                {homeroom && <td>
                   <input type="checkbox" checked={info.checkers.includes(s.seat)} onChange={() => toggleChecker(s.seat)} />
-                </td>
+                </td>}
                 <td>
                   <select value={groupOf(s.seat)} onChange={(e) => moveSeat(s.seat, Number(e.target.value))}
                     className="border border-line rounded px-1 py-0.5 bg-paper">

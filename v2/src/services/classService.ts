@@ -23,7 +23,7 @@ import {
   roleOf,
   WEEKLY_SALARY,
 } from '../constants';
-import type { ClassInfo, ClassLobby, DailyCheck, FeedEvent, LiveEvent, PrivateRoster, Student } from '../types';
+import type { ClassInfo, ClassLobby, ClassMode, DailyCheck, FeedEvent, LiveEvent, PrivateRoster, Student } from '../types';
 import type { RosterRow } from './excelService';
 import { escapeRate, pickFeeder, todayStr, weekStr } from './fishEngine';
 import { checkRef, classRef, lobbyRef, privateRosterRef, studentRef, teacherRef, txCol, uid } from './refs';
@@ -61,6 +61,7 @@ export async function repairClass(classId: string): Promise<void> {
   const studentSnap = await getDocs(collection(db, 'classes', classId, 'students'));
   const seats = studentSnap.docs.map((d) => Number(d.id)).filter((n) => n > 0).sort((a, b) => a - b);
   const defaults: Partial<ClassInfo> = {
+    mode: 'homeroom',
     seats,
     announcement: '歡迎來到班級魚缸！',
     lastSalaryWeek: '',
@@ -96,6 +97,7 @@ export async function repairClass(classId: string): Promise<void> {
 export interface MyClass {
   id: string;
   name: string;
+  mode: ClassMode;
 }
 
 /** 第一次登入時建立私人教師工作區；已經存在就不動，避免覆寫舊資料 */
@@ -109,7 +111,7 @@ export async function listMyClasses(ownerUid: string): Promise<MyClass[]> {
   const snap = await getDocs(query(collection(db, 'classes'), where('ownerUid', '==', ownerUid)));
   return snap.docs
     .filter((d) => !(d.data() as ClassInfo).deleting)
-    .map((d) => ({ id: d.id, name: (d.data() as ClassInfo).name }))
+    .map((d) => ({ id: d.id, name: (d.data() as ClassInfo).name, mode: (d.data() as ClassInfo).mode }))
     .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
 }
 
@@ -117,7 +119,7 @@ export async function listMyClasses(ownerUid: string): Promise<MyClass[]> {
  * 建立班級：依老師上傳的名冊（座號＋姓名）建立對應數量的魚卵。
  * 系統自動產生唯一的 classId，同名班級也互不影響；PIN 留空的預設 0000。
  */
-export async function createClass(name: string, ownerUid: string, rows: RosterRow[]): Promise<string> {
+export async function createClass(name: string, ownerUid: string, rows: RosterRow[], mode: ClassMode): Promise<string> {
   if (!name.trim()) throw new Error('請輸入班級名稱');
   if (!rows.length) throw new Error('請先上傳學生名冊 Excel');
   const classId = doc(collection(db, 'classes')).id;
@@ -126,6 +128,7 @@ export async function createClass(name: string, ownerUid: string, rows: RosterRo
   const info: ClassInfo = {
     name: name.trim(),
     ownerUid,
+    mode,
     announcement: '歡迎來到班級魚缸！',
     lastResetDate: todayStr(),
     lastSalaryWeek: '',
@@ -151,7 +154,8 @@ export async function createClass(name: string, ownerUid: string, rows: RosterRo
   students.forEach((s) => batch.set(studentRef(classId, s.seat), s));
   batch.set(lobbyRef(classId), lobbyOf(students));
   await batch.commit();
-  for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
+  // 科任班不用幹部，名冊裡的幹部欄位略過
+  if (mode === 'homeroom') for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
   return classId;
 }
 
@@ -288,7 +292,8 @@ export function saveRoster(classId: string, names: Record<string, string>, pins:
 }
 
 /** 依 Excel 名冊一次寫入姓名、PIN、幹部；名冊裡新出現的座號會新增魚卵 */
-export async function applyRoster(classId: string, seats: number[], rows: RosterRow[]): Promise<void> {
+export async function applyRoster(classId: string, info: Pick<ClassInfo, 'seats' | 'mode'>, rows: RosterRow[]): Promise<void> {
+  const { seats } = info;
   const added = rows.map((r) => r.seat).filter((n) => !seats.includes(n));
   if (added.length) {
     const batch = writeBatch(db);
@@ -301,7 +306,7 @@ export async function applyRoster(classId: string, seats: number[], rows: Roster
     rows.filter((r) => r.pin || added.includes(r.seat)).map((r) => [r.seat, r.pin ?? '0000']),
   );
   await saveRoster(classId, names, pins);
-  for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
+  if (info.mode === 'homeroom') for (const r of rows) if (r.roleId) await setRole(classId, r.seat, r.roleId);
 }
 
 /**

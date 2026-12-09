@@ -15,10 +15,11 @@ import CorrectionMode from './mobile/CorrectionMode';
 import DailyTaskMode from './mobile/DailyTaskMode';
 import SeatGrid from './mobile/SeatGrid';
 
-type Mode = 'task' | 'checker' | 'correction' | 'plus' | 'minus' | 'role' | 'pin' | 'bank';
+type Mode = 'task' | 'perform' | 'checker' | 'correction' | 'plus' | 'minus' | 'role' | 'pin' | 'bank';
 
 const GRID: { id: Mode | 'catch'; label: string }[] = [
   { id: 'task', label: '每日任務' },
+  { id: 'perform', label: '課堂表現' },
   { id: 'checker', label: '檢核員' },
   { id: 'correction', label: '訂正' },
   { id: 'catch', label: '捕魚抽問' },
@@ -29,9 +30,13 @@ const GRID: { id: Mode | 'catch'; label: string }[] = [
   { id: 'bank', label: '題庫' },
 ];
 
+/** 科任班只留上課用的功能：沒有每日任務、檢核員、訂正、幹部 */
+const HOMEROOM_ONLY: (Mode | 'catch')[] = ['task', 'checker', 'correction', 'role'];
+
 /** 各模式選取色（沿用原版配色） */
 const ACTIVE: Record<Mode, string> = {
   task: 'bg-[#3E8B6B] border-[#3E8B6B]',
+  perform: 'bg-[#3E8B6B] border-[#3E8B6B]',
   checker: 'bg-earth border-earth',
   correction: 'bg-[#A0786A] border-[#A0786A]',
   plus: 'bg-[#6E7B63] border-[#6E7B63]',
@@ -55,8 +60,10 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
   useLobbySync(classId, students);
   const check = useDailyCheck(classId);
   const { msg, show, run } = useToast();
-  const [mode, setMode] = useState<Mode>('task');
-  const [undo, setUndo] = useState<{ seat: number; delta: number } | null>(null);
+  const subject = info.mode === 'subject';
+  const grid = GRID.filter((g) => (subject ? !HOMEROOM_ONLY.includes(g.id) : g.id !== 'perform'));
+  const [mode, setMode] = useState<Mode>(subject ? 'perform' : 'task');
+  const [undo, setUndo] = useState<{ seat: number; delta: number; health?: number } | null>(null);
   const [editing, setEditing] = useState<Student | null>(null);
   const [newPin, setNewPin] = useState('');
 
@@ -73,6 +80,10 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
       const checkers = has ? info.checkers.filter((x) => x !== s.seat) : [...info.checkers, s.seat];
       return run(() => updateClass(classId, { checkers }));
     }
+    if (mode === 'perform') {
+      setUndo({ seat: s.seat, delta: 1, health: 1 });
+      return run(() => adjust(classId, s.seat, { points: 1, health: 1 }, 'perform', '課堂表現 +1', 'teacher'), `${s.seat} 號表現 +1`);
+    }
     if (mode === 'plus' || mode === 'minus') {
       const d = mode === 'plus' ? 1 : -1;
       setUndo({ seat: s.seat, delta: d });
@@ -86,7 +97,7 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
     if (!undo) return;
     const u = undo;
     setUndo(null);
-    run(() => adjust(classId, u.seat, { points: -u.delta }, 'undo', '復原上一筆', 'teacher'), `已復原 ${u.seat} 號`);
+    run(() => adjust(classId, u.seat, { points: -u.delta, health: -(u.health ?? 0) }, 'undo', '復原上一筆', 'teacher'), `已復原 ${u.seat} 號`);
   };
 
   const isOn = (s: Student) => (mode === 'checker' ? info.checkers.includes(s.seat) : mode === 'role' ? roleOf(s.roleId).bonus > 0 : false);
@@ -94,6 +105,7 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
     mode === 'role' && roleOf(s.roleId).bonus > 0 ? roleOf(s.roleId).name
     : mode === 'checker' && info.checkers.includes(s.seat) ? '檢核員'
     : mode === 'plus' || mode === 'minus' ? `${s.name}・${s.currentPoints}`
+    : mode === 'perform' ? `${s.name}・表現 ${s.dailyHealth}`
     : s.name;
 
   return (
@@ -105,7 +117,7 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
 
       <p className="text-ink/50 mb-2">功能</p>
       <div className="grid grid-cols-3 gap-3">
-        {GRID.map((g) => (
+        {grid.map((g) => (
           <button key={g.id} onClick={() => tapGrid(g.id)}
             className={`rounded-xl border-2 py-4 text-lg font-bold press ${mode === g.id ? `${ACTIVE[g.id as Mode]} text-ivory` : 'bg-ivory border-line text-ink'}`}>
             {g.label}{g.id === 'correction' && `（${pendingCount(info.corrections)}）`}
@@ -121,7 +133,8 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
         {mode === 'bank' && <QuestionExcelPanel ownerUid={info.ownerUid} run={run} show={show} />}
         {!['task', 'correction', 'bank'].includes(mode) && (
           <>
-            {undo && (mode === 'plus' || mode === 'minus') && (
+            {mode === 'perform' && <p className="text-sm text-ink/60 mb-2">點座號＝這節課表現好：積分 +1、今天的健康 +1（每天午夜歸零）。</p>}
+            {undo && (mode === 'plus' || mode === 'minus' || mode === 'perform') && (
               <div className="flex justify-end mb-3">
                 <Button variant="secondary" onClick={doUndo}>↩ 復原上一筆</Button>
               </div>

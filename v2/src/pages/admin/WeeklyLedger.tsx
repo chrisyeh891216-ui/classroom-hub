@@ -42,6 +42,8 @@ export default function WeeklyLedger({ classId, info, students, run }: AdminProp
   return (
     <div className="grid lg:grid-cols-2 gap-5">
       <Card className="p-5 space-y-4">
+        {info.mode === 'homeroom' && (
+          <>
         <h2 className="font-bold text-lg flex items-center gap-2"><Icon name="money-bag" />每週職務俸祿</h2>
         <p className="text-sm text-ink/70">擔任幹部的學生每週自動入帳（老師端開啟時檢查，同一週只發一次）。本週 {weekStr()}，最近一次發放 {info.lastSalaryWeek || '（尚未）'}。</p>
         <div className="flex items-center gap-2 text-sm">
@@ -52,7 +54,9 @@ export default function WeeklyLedger({ classId, info, students, run }: AdminProp
             onClick={() => run(() => updateClass(classId, { weeklySalary: salary }), '俸祿設定已更新')}>儲存</Button>
         </div>
 
-        <h2 className="font-bold text-lg pt-3 flex items-center gap-2"><Icon name="gradebook" />科任老師每週評量分</h2>
+          </>
+        )}
+        <h2 className="font-bold text-lg pt-3 flex items-center gap-2"><Icon name="gradebook" />{info.mode === 'subject' ? '每週評量分' : '科任老師每週評量分'}</h2>
         <div className="flex flex-wrap gap-2">
           {info.subjects.map((s) => (
             <span key={s} className="flex items-center">

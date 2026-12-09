@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Card } from '../components/ui';
 import PixelFish from '../components/PixelFish';
 import HelpGuide from '../components/HelpGuide';
+import type { ClassMode } from '../types';
 import { createClass, ensureWorkspace, listMyClasses, type MyClass } from '../services/classService';
 import { downloadRosterTemplate, parseRoster, type RosterRow } from '../services/excelService';
 import { signInWithGooglePopup, signOutUser, useAuth } from '../hooks/useAuth';
@@ -128,11 +129,13 @@ function Workspace({ uid, email }: { uid: string; email: string }) {
     if (id) localStorage.setItem(lastKey(uid), id);
   };
 
+  const [mode, setMode] = useState<ClassMode>('homeroom');
+
   const create = async () => {
     setMsg('建立中…');
     try {
-      const id = await createClass(name, uid, rows);
-      setClasses((list) => [...(list ?? []), { id, name: name.trim() }]);
+      const id = await createClass(name, uid, rows, mode);
+      setClasses((list) => [...(list ?? []), { id, name: name.trim(), mode }]);
       choose(id);
       setCreating(false);
       setName('');
@@ -166,7 +169,7 @@ function Workspace({ uid, email }: { uid: string; email: string }) {
             <select value={current} onChange={(e) => choose(e.target.value)}
               className="flex-1 border border-line rounded-lg px-3 py-2 bg-paper">
               {!selected && <option value="">請選擇班級</option>}
-              {mine.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              {mine.map((c) => <option key={c.id} value={c.id}>{c.name}{c.mode === 'subject' ? '（科任）' : ''}</option>)}
             </select>
           )}
           <button className="text-sm text-earth underline shrink-0" onClick={() => setCreating((v) => !v)}>
@@ -175,7 +178,17 @@ function Workspace({ uid, email }: { uid: string; email: string }) {
         </div>
         {creating && (
           <div className="space-y-3 pt-3 border-t border-line">
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="班級名稱（例：115學年度 503班）"
+            <div className="grid grid-cols-2 gap-2">
+              {([['homeroom', '導師班', '完整班級經營'], ['subject', '科任班', '只留上課用的功能']] as const).map(([m, label, desc]) => (
+                <button key={m} onClick={() => setMode(m)}
+                  className={`rounded-lg border-2 py-2 px-3 text-left press ${mode === m ? 'border-earth bg-earth text-ivory' : 'border-line bg-paper'}`}>
+                  <div className="font-bold">{label}</div>
+                  <div className={`text-xs ${mode === m ? 'text-ivory/80' : 'text-ink/50'}`}>{desc}</div>
+                </button>
+              ))}
+            </div>
+            <input value={name} onChange={(e) => setName(e.target.value)}
+              placeholder={mode === 'subject' ? '班級名稱（例：501 英語）' : '班級名稱（例：115學年度 503班）'}
               className="w-full border border-line rounded-lg px-3 py-2 bg-paper" />
             <div className="grid grid-cols-2 gap-2">
               <button className="bg-ivory border border-line rounded-lg py-2" onClick={() => downloadRosterTemplate().catch(() => setMsg('下載失敗'))}>
@@ -186,7 +199,10 @@ function Workspace({ uid, email }: { uid: string; email: string }) {
               </button>
               <input ref={fileRef} type="file" accept=".xlsx" className="hidden" onChange={(e) => readRoster(e.target.files?.[0])} />
             </div>
-            <p className="text-xs text-ink/50">名冊欄位：座號、姓名（必填），PIN、幹部（可留空）。有幾位學生就會產生幾顆魚卵。</p>
+            <p className="text-xs text-ink/50">
+              名冊欄位：座號、姓名（必填），PIN、幹部（可留空）。有幾位學生就會產生幾顆魚卵。
+              {mode === 'subject' && ' 科任班沒有每日任務、幹部、週俸與檢核員，健康值改由「課堂表現」加。'}
+            </p>
             {rows.length > 0 && (
               <div className="flex flex-wrap gap-1 text-xs">
                 {rows.map((r) => <span key={r.seat} className="bg-paper border border-line rounded px-1.5 py-0.5">{r.seat} {r.name}</span>)}

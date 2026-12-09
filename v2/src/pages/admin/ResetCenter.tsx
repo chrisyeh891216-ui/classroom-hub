@@ -50,7 +50,7 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
       const { rows, errors } = await parseRoster(file);
       if (errors.length) throw new Error(errors.slice(0, 3).join('；'));
       if (!rows.length) throw new Error('檔案裡沒有學生資料，請對照範本格式');
-      await applyRoster(classId, info.seats, rows);
+      await applyRoster(classId, info, rows);
       setNames({});
       setPins({});
       show(`已匯入 ${rows.length} 位學生`);
@@ -98,10 +98,12 @@ export default function ResetCenter({ classId, info, students, run, show }: Admi
 
         <Card className="p-5 space-y-3">
           <h2 className="font-bold text-lg text-[#A0584A] flex items-center gap-2"><Icon name="warning" />資料重設</h2>
-          <Button variant="danger" className="w-full"
-            onClick={() => confirmTwice('清除今日所有打勾，並扣回今日因打勾獲得的積分與健康值？') && run(() => resetToday(classId), '今日打勾已清除')}>
-            清除今日打勾並扣回點數
-          </Button>
+          {info.mode === 'homeroom' && (
+            <Button variant="danger" className="w-full"
+              onClick={() => confirmTwice('清除今日所有打勾，並扣回今日因打勾獲得的積分與健康值？') && run(() => resetToday(classId), '今日打勾已清除')}>
+              清除今日打勾並扣回點數
+            </Button>
+          )}
           <Button variant="danger" className="w-full"
             onClick={() => confirmTwice('將全班「目前積分」全部歸零？') && run(() => zeroAllPoints(classId, info.seats), '全班積分已歸零')}>
             歸零全班目前積分

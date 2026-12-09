@@ -33,8 +33,10 @@ export default function BoardPage() {
   const studentUrl = `${window.location.origin}${window.location.pathname}#/student/${encodeURIComponent(classId)}`;
   const live = picked ? students.find((s) => s.seat === picked.seat) ?? picked : null;
 
+  const subject = info.mode === 'subject';
   const widgets: Widget[] = [
-    { id: 'corrections', title: '要訂正', node: <Corrections info={info} /> },
+    // 科任班沒有訂正名單
+    ...(subject ? [] : [{ id: 'corrections', title: '要訂正', node: <Corrections info={info} /> }]),
     { id: 'cards', title: '使用中的卡片', node: <ActiveCards classId={classId} cards={info.activeCards} /> },
     { id: 'bonus', title: '全班加分', node: <ClassBonus classId={classId} seats={info.seats} /> },
     { id: 'classDraw', title: '全班抽獎', node: <ClassDraw classId={classId} info={info} students={students} /> },
@@ -64,7 +66,7 @@ export default function BoardPage() {
 
       <div className="flex-1 grid grid-cols-[minmax(0,1fr)_minmax(320px,30%)] gap-4">
         <div className="relative no-print">
-          <FishTank students={students} check={check} highlight={highlight} feed={info.liveEvent?.type === 'feed' ? info.liveEvent : null} onPick={setPicked} />
+          <FishTank students={students} check={check} subject={subject} highlight={highlight} feed={info.liveEvent?.type === 'feed' ? info.liveEvent : null} onPick={setPicked} />
           <LiveStage event={info.liveEvent} students={students} onHighlight={onHighlight} />
         </div>
         <aside>

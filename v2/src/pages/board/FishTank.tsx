@@ -7,6 +7,8 @@ import type { CheckField, DailyCheck, FeedEvent, Student } from '../../types';
 
 interface Props {
   students: Student[];
+  /** 科任班：小燈顯示今天的課堂表現次數（最多 3 格），不是作業／訂正／運動 */
+  subject: boolean;
   check: DailyCheck;
   highlight: number[];
   /** 最新一次丟點心；載入後出現的新事件才會播放 */
@@ -51,8 +53,8 @@ const NOTICE_DELAY = 1200;
 const FIELDS: CheckField[] = ['homework', 'correction', 'exercise'];
 
 /** 今日三格健康（作業／訂正／運動）：三格全滿是綠色，沒滿的已完成格是橘色，未完成是灰色 */
-function HealthCells({ s, check }: { s: Student; check: DailyCheck }) {
-  const done = FIELDS.filter((f) => check[f][s.seat]).length;
+function HealthCells({ s, check, subject }: { s: Student; check: DailyCheck; subject: boolean }) {
+  const done = subject ? Math.min(FIELDS.length, s.dailyHealth) : FIELDS.filter((f) => check[f][s.seat]).length;
   const on = done === FIELDS.length ? '#3E8B6B' : '#D98A3D';
   return (
     <div className="flex gap-[3px] mt-0.5">
@@ -68,7 +70,7 @@ function Tag({ s }: { s: Student }) {
 }
 
 /** 班級魚缸主舞台：魚卵沉在沙地上；孵化後的魚自由漫游、可互相重疊，搶食時衝向飼料 */
-export default function FishTank({ students, check, highlight, feed, onPick }: Props) {
+export default function FishTank({ students, check, subject, highlight, feed, onPick }: Props) {
   const eggs = students.filter((s) => s.fishStage === 0);
   const fish = students.filter((s) => s.fishStage > 0);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -216,7 +218,7 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
             </div>
           </div>
           <Tag s={s} />
-          <HealthCells s={s} check={check} />
+          <HealthCells s={s} check={check} subject={subject} />
         </button>
       ))}
 
@@ -229,7 +231,7 @@ export default function FishTank({ students, check, highlight, feed, onPick }: P
               armor={s.equippedArmor} sword={s.equippedSword} roleId={shownTool(s)} />
           </div>
           <Tag s={s} />
-          <HealthCells s={s} check={check} />
+          <HealthCells s={s} check={check} subject={subject} />
         </button>
       ))}
 

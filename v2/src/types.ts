@@ -111,9 +111,13 @@ export interface StudentSession {
   pin: string;
 }
 
+/** 導師班：完整班級經營；科任班：只留上課會用到的（課堂表現、加分、抽獎、捕魚抽問、題庫） */
+export type ClassMode = 'homeroom' | 'subject';
+
 export interface ClassInfo {
   name: string;
   ownerUid: string;
+  mode: ClassMode;
   announcement: string;
   lastResetDate: string;
   lastSalaryWeek: string;

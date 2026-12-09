@@ -49,7 +49,7 @@ function AdminBody({ classId, info }: { classId: string; info: ClassInfo }) {
         </div>
       </header>
       <nav className="flex flex-wrap gap-2 mb-5">
-        {TABS.map((t) => (
+        {TABS.map((t) => ({ ...t, label: info.mode === 'subject' && t.id === 'roles' ? '分組' : t.label })).map((t) => (
           <button key={t.id} onClick={() => setParams({ tab: t.id })}
             className={`px-4 py-2 rounded-full border ${tab === t.id ? 'bg-earth text-ivory border-earth' : 'bg-ivory border-line'}`}>
             {t.label}
