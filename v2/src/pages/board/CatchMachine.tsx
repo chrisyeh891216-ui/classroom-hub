@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CATCH_TOTAL_MS } from './LiveStage';
 import Sprite from '../../components/Sprite';
 import { triggerCatch } from '../../services/classService';
 import type { Student } from '../../types';
@@ -12,7 +13,7 @@ export default function CatchMachine({ classId, students }: { classId: string; s
     try {
       await triggerCatch(classId, students);
     } finally {
-      window.setTimeout(() => setBusy(false), 12000);
+      window.setTimeout(() => setBusy(false), CATCH_TOTAL_MS);
     }
   };
   return (

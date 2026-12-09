@@ -13,6 +13,10 @@ interface Props {
   onHighlight: (seats: number[]) => void;
 }
 
+/** 漁網落下的時間，以及結果（被捕獲／掙脫）停留 2 秒後消失 */
+export const NET_MS = 2600;
+export const CATCH_TOTAL_MS = NET_MS + 2000;
+
 type Phase = 'idle' | 'net' | 'result';
 
 /** 捕魚抽問的大螢幕動畫層（只播放載入後的新事件） */
@@ -34,8 +38,8 @@ export default function LiveStage({ event, students, onHighlight }: Props) {
     const timers: number[] = [];
     setPhase('net');
     onHighlight([event.seat]);
-    timers.push(window.setTimeout(() => setPhase('result'), 2600));
-    timers.push(window.setTimeout(() => { setPhase('idle'); onHighlight([]); }, 12000));
+    timers.push(window.setTimeout(() => setPhase('result'), NET_MS));
+    timers.push(window.setTimeout(() => { setPhase('idle'); onHighlight([]); }, CATCH_TOTAL_MS));
     return () => timers.forEach((t) => window.clearTimeout(t));
     // 只在事件 id 改變時重跑，避免班級文件其他欄位更新時中斷動畫
     // eslint-disable-next-line react-hooks/exhaustive-deps
