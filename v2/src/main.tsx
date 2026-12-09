@@ -14,3 +14,6 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     </ErrorBoundary>
   </React.StrictMode>,
 );
+
+// 程式成功啟動：清掉「載入太久自動重整」的紀錄，下次載入太久時才會再自動重整
+sessionStorage.removeItem('hub-boot-retry');

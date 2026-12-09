@@ -77,9 +77,6 @@
           }
           document.getElementById('boot-hint').style.display = 'block';
         }, 8000);
-        window.addEventListener('load', function () {
-          setTimeout(function () { if (!document.getElementById('boot-hint')) sessionStorage.removeItem('hub-boot-retry'); }, 1000);
-        });
       </script>
     </div>
     <script type="module" src="/src/main.tsx"></script>
