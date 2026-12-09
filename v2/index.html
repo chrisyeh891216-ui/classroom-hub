@@ -63,7 +63,24 @@
         <p class="fishing-text">正在把魚釣進魚缸…</p>
         <p id="boot-hint" class="fishing-hint">如果一直停在這裡，請按鍵盤 Ctrl＋Shift＋R（Mac 是 Cmd＋Shift＋R）重新整理。</p>
       </div>
-      <script>setTimeout(function () { var h = document.getElementById('boot-hint'); if (h) h.style.display = 'block'; }, 8000);</script>
+      <script>
+        // 8 秒還停在這個畫面（程式沒載起來）就自動重新整理一次，並帶上時間避免拿到舊的快取；
+        // 已經自動重整過還是不行，才顯示手動重新整理的提示，避免網路很慢時一直重整
+        setTimeout(function () {
+          if (!document.getElementById('boot-hint')) return;
+          if (!sessionStorage.getItem('hub-boot-retry')) {
+            sessionStorage.setItem('hub-boot-retry', '1');
+            var url = new URL(location.href);
+            url.searchParams.set('r', Date.now().toString(36));
+            location.replace(url.toString());
+            return;
+          }
+          document.getElementById('boot-hint').style.display = 'block';
+        }, 8000);
+        window.addEventListener('load', function () {
+          setTimeout(function () { if (!document.getElementById('boot-hint')) sessionStorage.removeItem('hub-boot-retry'); }, 1000);
+        });
+      </script>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
