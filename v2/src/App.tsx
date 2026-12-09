@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import RequireTeacher from './components/RequireTeacher';
+import FishingLoader from './components/FishingLoader';
 import EntryHome from './pages/EntryHome';
 
 // 各端分開載入：學生平板只下載學生頁，大白板只下載大白板
@@ -13,7 +14,7 @@ const GuidePage = lazy(() => import('./pages/guide/GuidePage'));
 export default function App() {
   return (
     <HashRouter>
-      <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-ink/60">魚缸載入中…</div>}>
+      <Suspense fallback={<FishingLoader />}>
       <Routes>
         <Route path="/" element={<EntryHome />} />
         <Route path="/board/:classId" element={<RequireTeacher><BoardPage /></RequireTeacher>} />

@@ -7,6 +7,7 @@ import { createClass, ensureWorkspace, listMyClasses, type MyClass } from '../se
 import { downloadRosterTemplate, parseRoster, type RosterRow } from '../services/excelService';
 import { signInWithGooglePopup, signOutUser, useAuth } from '../hooks/useAuth';
 import GoogleSignInButton from '../components/GoogleSignInButton';
+import FishingLoader from '../components/FishingLoader';
 import Sprite from '../components/Sprite';
 
 const lastKey = (uid: string) => `hub-last-class-${uid}`;
@@ -78,7 +79,7 @@ function LoginPage() {
 /** 首頁：沒登入只有登入頁；登入後是「目前帳號＋班級下拉選單＋四張卡片」 */
 export default function EntryHome() {
   const { user, ready, isTeacher } = useAuth();
-  if (!ready) return <div className="min-h-screen flex items-center justify-center text-ink/60">確認登入中…</div>;
+  if (!ready) return <FishingLoader text="確認登入中…" />;
   if (!isTeacher || !user) return <LoginPage />;
   // 以帳號當 key：換帳號時整個工作區重建，不會殘留上一位老師的班級
   return <Workspace key={user.uid} uid={user.uid} email={user.email ?? ''} />;

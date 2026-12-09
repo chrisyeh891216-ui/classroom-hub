@@ -35,13 +35,34 @@
       });
       window.addEventListener('load', function () { setTimeout(function () { sessionStorage.removeItem('hub-reloaded'); }, 30000); });
     </script>
+    <style>
+      /* 載入中的釣魚動畫：首頁還沒載入程式前就會出現，程式裡的載入畫面也共用這組樣式 */
+      .fishing { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-family: 'Noto Serif TC', serif; color: #3E3A35; background: #F5F2EB; }
+      .fishing-pond { position: relative; width: 220px; height: 150px; }
+      .fishing-water { position: absolute; left: 0; right: 0; top: 58px; bottom: 0; border-radius: 14px; background: linear-gradient(#C9DAD6, #93B3B1); overflow: hidden; }
+      .fishing-line { position: absolute; left: 109px; top: 0; width: 2px; height: 62px; background: #3E3A35; transform-origin: top; animation: fishingLine 3.6s ease-in-out infinite; }
+      .fishing-bobber { position: absolute; left: 102px; top: 52px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #3E3A35; background: linear-gradient(#C0553F 50%, #FDFBF7 50%); animation: fishingBob 3.6s ease-in-out infinite; }
+      .fishing-ripple { position: absolute; left: 92px; top: 60px; width: 36px; height: 8px; border: 2px solid rgba(253,251,247,0.8); border-radius: 50%; opacity: 0; animation: fishingRipple 3.6s ease-out infinite; }
+      .fishing-fish { position: absolute; top: 96px; left: 0; width: 66px; height: 42px; image-rendering: pixelated; animation: fishingSwim 3.6s ease-in-out infinite; }
+      .fishing-text { font-size: 18px; letter-spacing: 0.1em; }
+      .fishing-hint { display: none; font-size: 14px; color: #8C7355; text-align: center; max-width: 320px; }
+      @keyframes fishingBob { 0%, 100% { transform: translateY(0); } 20%, 60% { transform: translateY(-4px); } 40% { transform: translateY(2px); } 74% { transform: translateY(14px); } 80% { transform: translateY(0); } }
+      @keyframes fishingLine { 0%, 70%, 82%, 100% { transform: scaleY(1); } 74% { transform: scaleY(1.22); } }
+      @keyframes fishingRipple { 0%, 70% { opacity: 0; transform: scale(0.6); } 76% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+      @keyframes fishingSwim { 0% { transform: translateX(10px) scaleX(1); } 45% { transform: translateX(150px) scaleX(1); } 50% { transform: translateX(150px) scaleX(-1); } 68% { transform: translateX(80px) translateY(-18px) scaleX(-1); } 74% { transform: translateX(80px) translateY(-22px) scaleX(-1); } 95% { transform: translateX(10px) scaleX(-1); } 100% { transform: translateX(10px) scaleX(1); } }
+    </style>
   </head>
   <body>
     <div id="root">
-      <p style="font-family:serif;color:#3E3A35;text-align:center;margin-top:30vh">魚缸載入中…</p>
-      <p id="boot-hint" style="display:none;font-family:serif;color:#8C7355;text-align:center">
-        如果一直停在這裡，請按鍵盤 Ctrl＋Shift＋R（Mac 是 Cmd＋Shift＋R）重新整理。
-      </p>
+      <div class="fishing">
+        <div class="fishing-pond">
+          <div class="fishing-water"></div>
+          <span class="fishing-line"></span><span class="fishing-ripple"></span><span class="fishing-bobber"></span>
+          <img class="fishing-fish" src="./pixel/fish/small-sand.png" alt="" />
+        </div>
+        <p class="fishing-text">正在把魚釣進魚缸…</p>
+        <p id="boot-hint" class="fishing-hint">如果一直停在這裡，請按鍵盤 Ctrl＋Shift＋R（Mac 是 Cmd＋Shift＋R）重新整理。</p>
+      </div>
       <script>setTimeout(function () { var h = document.getElementById('boot-hint'); if (h) h.style.display = 'block'; }, 8000);</script>
     </div>
     <script type="module" src="/src/main.tsx"></script>

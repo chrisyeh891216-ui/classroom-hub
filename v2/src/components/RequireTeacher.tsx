@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
+import FishingLoader from './FishingLoader';
 import { useAuth } from '../hooks/useAuth';
 
 /**
@@ -9,7 +10,7 @@ import { useAuth } from '../hooks/useAuth';
  */
 export default function RequireTeacher({ children }: { children: ReactNode }) {
   const { user, ready, isTeacher } = useAuth();
-  if (!ready) return <div className="min-h-screen flex items-center justify-center text-ink/60">確認登入中…</div>;
+  if (!ready) return <FishingLoader text="確認登入中…" />;
   if (!isTeacher || !user) return <Navigate to="/" replace />;
   return <div key={user.uid}>{children}</div>;
 }

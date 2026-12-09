@@ -17,6 +17,7 @@ import CheckerDesk from './CheckerDesk';
 import EggPicker from './EggPicker';
 import RoleDesk, { ROLE_DUTY } from './RoleDesk';
 import { roleOf } from '../../constants';
+import FishingLoader from '../../components/FishingLoader';
 import Icon, { type IconName } from '../../components/Icon';
 
 type Tab = 'fish' | 'lottery' | 'backpack' | 'quiz' | 'checker' | 'duty';
@@ -75,7 +76,7 @@ export default function StudentPage() {
     setTab('fish');
   };
 
-  if (!ready || restoring) return <div className="min-h-screen flex items-center justify-center text-ink/60">連線中…</div>;
+  if (!ready || restoring) return <FishingLoader />;
 
   if (seat === null) {
     return <FishLobby classId={classId} choosing={choosing} setChoosing={(n) => { setChoosing(n); setPin(''); setErr(''); }}
@@ -146,7 +147,7 @@ function FishLobby({ classId, choosing, setChoosing, pin, setPin, err, onSubmit 
   pin: string; setPin: (v: string) => void; err: string; onSubmit: (e: FormEvent) => void;
 }) {
   const lobby = useLobby(classId);
-  if (lobby === undefined) return <div className="min-h-screen flex items-center justify-center text-ink/60">連線中…</div>;
+  if (lobby === undefined) return <FishingLoader />;
   if (lobby === null) return <ClassStatus missing />;
   const seats = Object.keys(lobby.fish).map(Number).sort((a, b) => a - b);
 
