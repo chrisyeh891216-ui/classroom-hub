@@ -1,1442 +1,2918 @@
 [
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "「A」的小寫是？",
-    "options": [
-      "e",
-      "o",
-      "d",
-      "a"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "「b」的大寫是？",
-    "options": [
-      "D",
-      "P",
-      "B",
-      "R"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "「g」的大寫是？",
-    "options": [
-      "Q",
-      "C",
-      "J",
-      "G"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "字母順序：A, B, ___, D",
-    "options": [
-      "E",
-      "C",
-      "G",
-      "F"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "字母順序：L, M, ___, O",
-    "options": [
-      "P",
-      "K",
-      "Q",
-      "N"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "哪個字的開頭音和 cat 一樣？",
-    "options": [
-      "cup",
-      "dog",
-      "pig",
-      "sun"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "red 的中文是？",
-    "options": [
-      "黃色",
-      "藍色",
-      "綠色",
-      "紅色"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "「藍色」的英文是？",
-    "options": [
-      "blue",
-      "black",
-      "brown",
-      "green"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "three 是數字幾？",
-    "options": [
-      "2",
-      "3",
-      "5",
-      "8"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "「7」的英文是？",
-    "options": [
-      "seven",
-      "six",
-      "nine",
-      "ten"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "dog 的中文是？",
-    "options": [
-      "貓",
-      "狗",
-      "鳥",
-      "魚"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "「貓」的英文是？",
-    "options": [
-      "cow",
-      "cat",
-      "duck",
-      "pig"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "mother 的中文是？",
-    "options": [
-      "爸爸",
-      "媽媽",
-      "姊姊",
-      "奶奶"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "「爸爸」的英文是？",
-    "options": [
-      "brother",
-      "sister",
-      "father",
-      "mother"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "早上見到老師，要說什麼？",
-    "options": [
-      "Good morning.",
-      "Good night.",
-      "Goodbye.",
-      "Thank you."
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "別人說 Thank you. 你可以回答？",
-    "options": [
-      "Hello.",
-      "Good night.",
-      "You're welcome.",
-      "Good morning."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "book 的中文是？",
-    "options": [
-      "書",
-      "筆",
-      "桌子",
-      "書包"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "「鉛筆」的英文是？",
-    "options": [
-      "ruler",
-      "eraser",
-      "bag",
-      "pencil"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "放學和同學分開時，要說什麼？",
-    "options": [
-      "Hello.",
-      "Good morning.",
-      "Goodbye.",
-      "Thank you."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 1,
-    "text": "哪一組大寫和小寫配對正確？",
-    "options": [
-      "B d",
-      "P q",
-      "D d",
-      "M n"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "哪一個字是 b 開頭？",
-    "options": [
-      "doll",
-      "ball",
-      "pen",
-      "top"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "字母順序：R, S, T, ___",
-    "options": [
-      "V",
-      "U",
-      "W",
-      "Q"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "「h」的大寫是？",
-    "options": [
-      "N",
-      "K",
-      "H",
-      "F"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "哪個字的開頭音和 sun 一樣？",
-    "options": [
-      "zoo",
-      "fan",
-      "ten",
-      "six"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "「綠色」的英文是？",
-    "options": [
-      "yellow",
-      "gray",
-      "pink",
-      "green"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "香蕉熟了通常是什麼顏色？",
-    "options": [
-      "yellow",
-      "blue",
-      "purple",
-      "pink"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "five 加 three 等於？",
-    "options": [
-      "six",
-      "eight",
-      "nine",
-      "seven"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "「10」的英文是？",
-    "options": [
-      "two",
-      "nine",
-      "ten",
-      "four"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "four 加 two 等於？",
-    "options": [
-      "six",
-      "five",
-      "seven",
-      "eight"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "哪一種動物會飛？",
-    "options": [
-      "fish",
-      "bird",
-      "pig",
-      "dog"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "elephant 的中文是？",
-    "options": [
-      "老虎",
-      "猴子",
-      "大象",
-      "熊"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "「猴子」的英文是？",
-    "options": [
-      "monkey",
-      "lion",
-      "tiger",
-      "bear"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "sister 的中文是？",
-    "options": [
-      "哥哥或弟弟",
-      "爺爺",
-      "阿姨",
-      "姊姊或妹妹"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "「爺爺」的英文是？",
-    "options": [
-      "grandmother",
-      "uncle",
-      "brother",
-      "grandfather"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "A: Hello! I'm Amy.  B: ___",
-    "options": [
-      "Good night.",
-      "Goodbye, Amy.",
-      "Thank you.",
-      "Hi, I'm Ben."
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "A: What's your name?  B: ___",
-    "options": [
-      "I'm fine.",
-      "I'm seven.",
-      "My name is Leo.",
-      "It's a dog."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "A: How are you?  B: ___",
-    "options": [
-      "I'm Tom.",
-      "Yes, I am.",
-      "I'm fine, thank you.",
-      "It's red."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "老師說 Stand up. 你要做什麼？",
-    "options": [
-      "坐下",
-      "站起來",
-      "舉手",
-      "安靜"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "Sit down. 的意思是？",
-    "options": [
-      "坐下",
-      "站起來",
-      "打開書",
-      "看黑板"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 2,
-    "text": "eraser 的中文是？",
-    "options": [
-      "橡皮擦",
-      "尺",
-      "鉛筆盒",
-      "剪刀"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "哪個字有短母音 a 的音（像 bag）？",
-    "options": [
-      "cake",
-      "cat",
-      "kite",
-      "bee"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "哪個字的母音和 pig 一樣？",
-    "options": [
-      "bike",
-      "cake",
-      "six",
-      "home"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "哪個字的母音和 hot 一樣？",
-    "options": [
-      "dog",
-      "nose",
-      "cute",
-      "bed"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "哪個字的母音和 bed 一樣？",
-    "options": [
-      "ten",
-      "bee",
-      "cup",
-      "kite"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "哪個字的母音和 bus 一樣？",
-    "options": [
-      "cube",
-      "home",
-      "bag",
-      "sun"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "「15」的英文是？",
-    "options": [
-      "fifteen",
-      "fifty",
-      "five",
-      "fourteen"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "twelve 是數字幾？",
-    "options": [
-      "20",
-      "12",
-      "11",
-      "2"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "ten 加 nine 等於？",
-    "options": [
-      "ninety",
-      "eighteen",
-      "nine",
-      "nineteen"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "A: What's this?  B: ___ an apple.",
-    "options": [
-      "It",
-      "It's",
-      "They're",
-      "This"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "選出正確的句子（這是一顆蛋）：",
-    "options": [
-      "It's a egg.",
-      "It a egg.",
-      "It's an egg.",
-      "Its an egg."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "A: How old are you?  B: ___",
-    "options": [
-      "I'm fine.",
-      "I'm Ann.",
-      "I'm nine.",
-      "It's nine."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "A: What color is it?  B: ___",
-    "options": [
-      "It's a pen.",
-      "Yes, it is.",
-      "I like it.",
-      "It's purple."
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "grape 的中文是？",
-    "options": [
-      "芭樂",
-      "草莓",
-      "葡萄",
-      "西瓜"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "「西瓜」的英文是？",
-    "options": [
-      "lemon",
-      "orange",
-      "peach",
-      "watermelon"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "We see with our ___.（我們用什麼看？）",
-    "options": [
-      "ears",
-      "eyes",
-      "legs",
-      "hands"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "「手」的英文是？",
-    "options": [
-      "head",
-      "foot",
-      "hand",
-      "leg"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "I have two ___.（我有兩個耳朵）",
-    "options": [
-      "ear",
-      "ears",
-      "eyes",
-      "noses"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "A: Is it a cat?  B: ___, it's a dog.",
-    "options": [
-      "No, it isn't",
-      "Yes, it is",
-      "No, it is",
-      "Yes, it isn't"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "選出正確的句子（我有三本書）：",
-    "options": [
-      "I have three books.",
-      "I have three book.",
-      "I has three books.",
-      "I have a books."
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 3,
-    "text": "Touch your ___.（摸你的鼻子）",
-    "options": [
-      "mouth",
-      "face",
-      "ear",
-      "nose"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "「45」的英文是？",
-    "options": [
-      "fifty-four",
-      "forty-five",
-      "fourteen",
-      "four-five"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "thirty 加 sixty 等於？",
-    "options": [
-      "nineteen",
-      "ninety",
-      "eighty",
-      "seventy"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "Today is Monday. Tomorrow is ___.",
-    "options": [
-      "Thursday",
-      "Sunday",
-      "Tuesday",
-      "Wednesday"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "「星期六」的英文是？",
-    "options": [
-      "Saturday",
-      "Sunday",
-      "Thursday",
-      "Friday"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "A: How's the weather?  B: ___（下雨）",
-    "options": [
-      "It's rainy.",
-      "It's sunny.",
-      "It's windy.",
-      "It's cloudy."
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "天氣很熱，可以怎麼說？",
-    "options": [
-      "It's hot.",
-      "It's cold.",
-      "It's cool.",
-      "It's snowy."
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "A: What time is it?  B: ___（7:30）",
-    "options": [
-      "It's seven thirteen.",
-      "It's three seventy.",
-      "It's seven thirty.",
-      "It's thirty seven."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "「8:00」英文怎麼說？",
-    "options": [
-      "It's eight clock.",
-      "It's o'clock eight.",
-      "It's eight o'clock.",
-      "It's eighty o'clock."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "A: Do you like noodles?  B: No, I ___.",
-    "options": [
-      "do",
-      "am not",
-      "can't",
-      "don't"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "選出正確的句子：",
-    "options": [
-      "I likes dogs.",
-      "I like dog's.",
-      "I liking dogs.",
-      "I like dogs."
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "A: Can you swim?  B: Yes, I ___.",
-    "options": [
-      "can't",
-      "can",
-      "do",
-      "am"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "「我不會騎腳踏車。」英文怎麼說？",
-    "options": [
-      "I can ride a bike.",
-      "I can't ride a bike.",
-      "I don't can ride a bike.",
-      "I can't riding a bike."
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "哪一個是運動？",
-    "options": [
-      "hamburger",
-      "Tuesday",
-      "basketball",
-      "rainy"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "「漢堡」的英文是？",
-    "options": [
-      "hot dog",
-      "hamburger",
-      "sandwich",
-      "noodles"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "哪個字有 sh 的音？",
-    "options": [
-      "fish",
-      "chick",
-      "three",
-      "cat"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "哪個字有 ch 的音？",
-    "options": [
-      "mouth",
-      "shoe",
-      "think",
-      "lunch"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "哪個字有 th 的音？",
-    "options": [
-      "tree",
-      "free",
-      "sheep",
-      "three"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "哪個字的母音和 cake 一樣（a_e）？",
-    "options": [
-      "game",
-      "cat",
-      "hat",
-      "cap"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "A: What do you like?  B: ___",
-    "options": [
-      "Yes, I do.",
-      "I'm fine.",
-      "I like milk.",
-      "It's milk."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 4,
-    "text": "A: What day is it today?  B: ___",
-    "options": [
-      "It's sunny.",
-      "It's ten o'clock.",
-      "It's a cat.",
-      "It's Friday."
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "The first month of the year is ___.",
-    "options": [
-      "June",
-      "July",
-      "February",
-      "January"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "「十二月」的英文是？",
-    "options": [
-      "November",
-      "October",
-      "September",
-      "December"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "「八月」的英文是？",
-    "options": [
-      "August",
-      "October",
-      "April",
-      "March"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "「第三」的英文是？",
-    "options": [
-      "third",
-      "three",
-      "thirty",
-      "thirteenth"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "My birthday is on May ___.（5日）",
-    "options": [
-      "five",
-      "fifth",
-      "fiveth",
-      "fifteen"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "在醫院幫病人看病的人是？",
-    "options": [
-      "farmer",
-      "cook",
-      "doctor",
-      "driver"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "A: What does your mother do?  B: ___",
-    "options": [
-      "She's fine.",
-      "She's forty.",
-      "She's a nurse.",
-      "She likes nurses."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "「郵局」的英文是？",
-    "options": [
-      "police station",
-      "hospital",
-      "bookstore",
-      "post office"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "想買書，要去哪裡？",
-    "options": [
-      "zoo",
-      "hospital",
-      "bookstore",
-      "park"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "Look! The boy ___ basketball.",
-    "options": [
-      "is playing",
-      "play",
-      "plays",
-      "are playing"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "A: What are you doing?  B: ___",
-    "options": [
-      "I'm reading a book.",
-      "I read a book.",
-      "I'm read a book.",
-      "I reading a book."
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "They ___ singing now.",
-    "options": [
-      "is",
-      "are",
-      "am",
-      "be"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "There ___ two cats on the bed.",
-    "options": [
-      "is",
-      "am",
-      "are",
-      "be"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "選出正確的句子：",
-    "options": [
-      "There are a park near my home.",
-      "There is a park near my home.",
-      "There is two parks near my home.",
-      "There are park near my home."
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "___ are my shoes.（這些）",
-    "options": [
-      "These",
-      "This",
-      "That",
-      "It"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "Look at ___ bird in the tree.（那隻）",
-    "options": [
-      "those",
-      "these",
-      "this",
-      "that"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "A: Is that your cap?  B: ___",
-    "options": [
-      "Yes, they are.",
-      "No, it is.",
-      "Yes, it is.",
-      "Yes, I am."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "哪個字的母音和 bike 一樣（i_e）？",
-    "options": [
-      "fish",
-      "big",
-      "sit",
-      "five"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "哪個字的 ow 和 cow 的音一樣？",
-    "options": [
-      "snow",
-      "how",
-      "slow",
-      "yellow"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 5,
-    "text": "哪個字的母音和 tree 一樣？",
-    "options": [
-      "ship",
-      "sheep",
-      "bed",
-      "bag"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "Yesterday I ___ to the zoo.",
-    "options": [
-      "go",
-      "goes",
-      "going",
-      "went"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "Last Sunday we ___ at home.",
-    "options": [
-      "was",
-      "were",
-      "are",
-      "is"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "She ___ a cake last night.",
-    "options": [
-      "makes",
-      "made",
-      "make",
-      "making"
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "A: Did you watch TV yesterday?  B: No, I ___.",
-    "options": [
-      "didn't",
-      "don't",
-      "wasn't",
-      "can't"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "I ___ tired yesterday.",
-    "options": [
-      "were",
-      "am",
-      "was",
-      "is"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "They ___ soccer after school yesterday.",
-    "options": [
-      "play",
-      "plays",
-      "playing",
-      "played"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "eat 的過去式是？",
-    "options": [
-      "ate",
-      "eated",
-      "eats",
-      "eaten"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "Tomorrow I ___ visit my grandma.",
-    "options": [
-      "was",
-      "did",
-      "will",
-      "am"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "We are going to ___ a movie this weekend.",
-    "options": [
-      "saw",
-      "seeing",
-      "see",
-      "sees"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "A: What are you going to do tomorrow?  B: ___",
-    "options": [
-      "I flew a kite.",
-      "I fly a kite yesterday.",
-      "I'm flying a kite yesterday.",
-      "I'm going to fly a kite."
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "An elephant is ___ than a dog.",
-    "options": [
-      "big",
-      "biggest",
-      "more big",
-      "bigger"
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "Tom is 150 cm. Ken is 140 cm. Tom is ___ than Ken.",
-    "options": [
-      "shorter",
-      "tall",
-      "taller",
-      "more tall"
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "This book is ___ than that one.（更有趣）",
-    "options": [
-      "more interesting",
-      "interestinger",
-      "most interesting",
-      "interesting"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "I ___ walk to school.（總是）",
-    "options": [
-      "always",
-      "never",
-      "sometimes",
-      "usually"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "選出正確的句子：",
-    "options": [
-      "He gets usually up at six.",
-      "He usually gets up at six.",
-      "He usually get up at six.",
-      "Usually he get up at six."
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "A: How often do you go swimming?  B: ___",
-    "options": [
-      "At the pool.",
-      "With my dad.",
-      "Yes, I do.",
-      "Twice a week."
-    ],
-    "answer": 3
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "Go straight and turn ___.（左轉）",
-    "options": [
-      "left",
-      "right",
-      "front",
-      "back"
-    ],
-    "answer": 0
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "A: Where is the library?  B: ___",
-    "options": [
-      "It's ten o'clock.",
-      "It's next to the park.",
-      "It's a big book.",
-      "It was fun."
-    ],
-    "answer": 1
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "A: How was your trip?  B: ___",
-    "options": [
-      "It's on Monday.",
-      "I'm going.",
-      "It was great.",
-      "By bus."
-    ],
-    "answer": 2
-  },
-  {
-    "subject": "英語",
-    "grade": 6,
-    "text": "buy 的過去式是？",
-    "options": [
-      "buyed",
-      "bought",
-      "brought",
-      "buys"
-    ],
-    "answer": 1
-  }
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「A」的小寫是？",
+  "options": [
+   "e",
+   "o",
+   "d",
+   "a"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「b」的大寫是？",
+  "options": [
+   "D",
+   "P",
+   "B",
+   "R"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「g」的大寫是？",
+  "options": [
+   "Q",
+   "C",
+   "J",
+   "G"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "字母順序：A, B, ___, D",
+  "options": [
+   "E",
+   "C",
+   "G",
+   "F"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "字母順序：L, M, ___, O",
+  "options": [
+   "P",
+   "K",
+   "Q",
+   "N"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "哪個字的開頭音和 cat 一樣？",
+  "options": [
+   "cup",
+   "dog",
+   "pig",
+   "sun"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "red 的中文是？",
+  "options": [
+   "黃色",
+   "藍色",
+   "綠色",
+   "紅色"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「藍色」的英文是？",
+  "options": [
+   "blue",
+   "black",
+   "brown",
+   "green"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "three 是數字幾？",
+  "options": [
+   "2",
+   "3",
+   "5",
+   "8"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「7」的英文是？",
+  "options": [
+   "seven",
+   "six",
+   "nine",
+   "ten"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "dog 的中文是？",
+  "options": [
+   "貓",
+   "狗",
+   "鳥",
+   "魚"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「貓」的英文是？",
+  "options": [
+   "cow",
+   "cat",
+   "duck",
+   "pig"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "mother 的中文是？",
+  "options": [
+   "爸爸",
+   "媽媽",
+   "姊姊",
+   "奶奶"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「爸爸」的英文是？",
+  "options": [
+   "brother",
+   "sister",
+   "father",
+   "mother"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "早上見到老師，要說什麼？",
+  "options": [
+   "Good morning.",
+   "Good night.",
+   "Goodbye.",
+   "Thank you."
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "別人說 Thank you. 你可以回答？",
+  "options": [
+   "Hello.",
+   "Good night.",
+   "You're welcome.",
+   "Good morning."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "book 的中文是？",
+  "options": [
+   "書",
+   "筆",
+   "桌子",
+   "書包"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「鉛筆」的英文是？",
+  "options": [
+   "ruler",
+   "eraser",
+   "bag",
+   "pencil"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "放學和同學分開時，要說什麼？",
+  "options": [
+   "Hello.",
+   "Good morning.",
+   "Goodbye.",
+   "Thank you."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "哪一組大寫和小寫配對正確？",
+  "options": [
+   "B d",
+   "P q",
+   "D d",
+   "M n"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「C」的小寫是？",
+  "options": [
+   "c",
+   "o",
+   "e",
+   "s"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「m」的大寫是？",
+  "options": [
+   "N",
+   "W",
+   "H",
+   "M"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "字母順序：E, F, ___, H",
+  "options": [
+   "J",
+   "K",
+   "I",
+   "G"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "字母順序：W, X, ___, Z",
+  "options": [
+   "V",
+   "Y",
+   "U",
+   "T"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "哪個字的開頭音和 fish 一樣？",
+  "options": [
+   "pen",
+   "map",
+   "fan",
+   "bus"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "哪個字的開頭音和 milk 一樣？",
+  "options": [
+   "nose",
+   "moon",
+   "sun",
+   "ten"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "yellow 的中文是？",
+  "options": [
+   "紅色",
+   "黃色",
+   "白色",
+   "紫色"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「黑色」的英文是？",
+  "options": [
+   "white",
+   "blue",
+   "brown",
+   "black"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「4」的英文是？",
+  "options": [
+   "four",
+   "five",
+   "nine",
+   "two"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "nine 是數字幾？",
+  "options": [
+   "9",
+   "5",
+   "6",
+   "1"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "bird 的中文是？",
+  "options": [
+   "魚",
+   "鳥",
+   "豬",
+   "鴨子"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「魚」的英文是？",
+  "options": [
+   "frog",
+   "duck",
+   "pig",
+   "fish"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "brother 的中文是？",
+  "options": [
+   "哥哥或弟弟",
+   "爸爸",
+   "姊姊或妹妹",
+   "爺爺"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「奶奶或外婆」的英文是？",
+  "options": [
+   "grandfather",
+   "mother",
+   "grandmother",
+   "sister"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "ball 的中文是？",
+  "options": [
+   "球",
+   "娃娃",
+   "風箏",
+   "車子"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "「娃娃」的英文是？",
+  "options": [
+   "ball",
+   "kite",
+   "doll",
+   "car"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "晚上睡覺前，對家人說什麼？",
+  "options": [
+   "Good morning.",
+   "Hello.",
+   "Thank you.",
+   "Good night."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "想跟同學說「你好」，可以說？",
+  "options": [
+   "Goodbye.",
+   "Hello.",
+   "Good night.",
+   "Thank you."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "老師說 Open your book. 你要做什麼？",
+  "options": [
+   "闔上書",
+   "坐下",
+   "打開書",
+   "站起來"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 1,
+  "text": "哪一個是顏色？",
+  "options": [
+   "pen",
+   "pig",
+   "pink",
+   "ten"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "哪一個字是 b 開頭？",
+  "options": [
+   "doll",
+   "ball",
+   "pen",
+   "top"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "字母順序：R, S, T, ___",
+  "options": [
+   "V",
+   "U",
+   "W",
+   "Q"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "「h」的大寫是？",
+  "options": [
+   "N",
+   "K",
+   "H",
+   "F"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "哪個字的開頭音和 sun 一樣？",
+  "options": [
+   "zoo",
+   "fan",
+   "ten",
+   "six"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "「綠色」的英文是？",
+  "options": [
+   "yellow",
+   "gray",
+   "pink",
+   "green"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "香蕉熟了通常是什麼顏色？",
+  "options": [
+   "yellow",
+   "blue",
+   "purple",
+   "pink"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "five 加 three 等於？",
+  "options": [
+   "six",
+   "eight",
+   "nine",
+   "seven"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "「10」的英文是？",
+  "options": [
+   "two",
+   "nine",
+   "ten",
+   "four"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "four 加 two 等於？",
+  "options": [
+   "six",
+   "five",
+   "seven",
+   "eight"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "哪一種動物會飛？",
+  "options": [
+   "fish",
+   "bird",
+   "pig",
+   "dog"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "elephant 的中文是？",
+  "options": [
+   "老虎",
+   "猴子",
+   "大象",
+   "熊"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "「猴子」的英文是？",
+  "options": [
+   "monkey",
+   "lion",
+   "tiger",
+   "bear"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "sister 的中文是？",
+  "options": [
+   "哥哥或弟弟",
+   "爺爺",
+   "阿姨",
+   "姊姊或妹妹"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "「爺爺」的英文是？",
+  "options": [
+   "grandmother",
+   "uncle",
+   "brother",
+   "grandfather"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "A: Hello! I'm Amy.  B: ___",
+  "options": [
+   "Good night.",
+   "Goodbye, Amy.",
+   "Thank you.",
+   "Hi, I'm Ben."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "A: What's your name?  B: ___",
+  "options": [
+   "I'm fine.",
+   "I'm seven.",
+   "My name is Leo.",
+   "It's a dog."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "A: How are you?  B: ___",
+  "options": [
+   "I'm Tom.",
+   "Yes, I am.",
+   "I'm fine, thank you.",
+   "It's red."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "老師說 Stand up. 你要做什麼？",
+  "options": [
+   "坐下",
+   "站起來",
+   "舉手",
+   "安靜"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "Sit down. 的意思是？",
+  "options": [
+   "坐下",
+   "站起來",
+   "打開書",
+   "看黑板"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "eraser 的中文是？",
+  "options": [
+   "橡皮擦",
+   "尺",
+   "鉛筆盒",
+   "剪刀"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "哪一個字是 r 開頭？",
+  "options": [
+   "bed",
+   "leg",
+   "red",
+   "hen"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "字母順序：H, I, ___, K",
+  "options": [
+   "L",
+   "G",
+   "J",
+   "M"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "「q」的大寫是？",
+  "options": [
+   "O",
+   "G",
+   "P",
+   "Q"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "哪個字的開頭音和 pig 一樣？",
+  "options": [
+   "big",
+   "pen",
+   "dog",
+   "ten"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "哪個字的開頭音和 hat 一樣？",
+  "options": [
+   "cat",
+   "ant",
+   "top",
+   "hot"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "「白色」的英文是？",
+  "options": [
+   "black",
+   "red",
+   "purple",
+   "white"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "晴天的天空通常是什麼顏色？",
+  "options": [
+   "blue",
+   "brown",
+   "black",
+   "pink"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "purple 的中文是？",
+  "options": [
+   "粉紅色",
+   "灰色",
+   "紫色",
+   "咖啡色"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "ten 減 two 等於？",
+  "options": [
+   "eight",
+   "seven",
+   "six",
+   "two"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "哪一個數字比 six 大？",
+  "options": [
+   "seven",
+   "five",
+   "three",
+   "one"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "哪一種動物住在水裡？",
+  "options": [
+   "cat",
+   "cow",
+   "fish",
+   "horse"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "tiger 的中文是？",
+  "options": [
+   "獅子",
+   "老虎",
+   "大象",
+   "熊"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "「兔子」的英文是？",
+  "options": [
+   "frog",
+   "bear",
+   "rabbit",
+   "duck"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "uncle 的中文是？",
+  "options": [
+   "阿姨",
+   "叔叔或舅舅",
+   "爺爺",
+   "哥哥"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "This is my ___.（這是我的媽媽）",
+  "options": [
+   "father",
+   "brother",
+   "sister",
+   "mother"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "A: Goodbye!  B: ___",
+  "options": [
+   "See you.",
+   "Hello.",
+   "Good morning.",
+   "I'm fine."
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "A: Nice to meet you.  B: ___",
+  "options": [
+   "I'm eight.",
+   "Nice to meet you, too.",
+   "Good night.",
+   "It's a pen."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "老師說 Raise your hand. 你要做什麼？",
+  "options": [
+   "拍手",
+   "舉手",
+   "坐下",
+   "站起來"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "Close your book. 的意思是？",
+  "options": [
+   "打開書",
+   "拿出鉛筆",
+   "擦黑板",
+   "闔上書"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 2,
+  "text": "「風箏」的英文是？",
+  "options": [
+   "kite",
+   "car",
+   "ball",
+   "doll"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字有短母音 a 的音（像 bag）？",
+  "options": [
+   "cake",
+   "cat",
+   "kite",
+   "bee"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字的母音和 pig 一樣？",
+  "options": [
+   "bike",
+   "cake",
+   "six",
+   "home"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字的母音和 hot 一樣？",
+  "options": [
+   "dog",
+   "nose",
+   "cute",
+   "bed"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字的母音和 bed 一樣？",
+  "options": [
+   "ten",
+   "bee",
+   "cup",
+   "kite"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字的母音和 bus 一樣？",
+  "options": [
+   "cube",
+   "home",
+   "bag",
+   "sun"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "「15」的英文是？",
+  "options": [
+   "fifteen",
+   "fifty",
+   "five",
+   "fourteen"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "twelve 是數字幾？",
+  "options": [
+   "20",
+   "12",
+   "11",
+   "2"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "ten 加 nine 等於？",
+  "options": [
+   "ninety",
+   "eighteen",
+   "nine",
+   "nineteen"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "A: What's this?  B: ___ an apple.",
+  "options": [
+   "It",
+   "It's",
+   "They're",
+   "This"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "選出正確的句子（這是一顆蛋）：",
+  "options": [
+   "It's a egg.",
+   "It a egg.",
+   "It's an egg.",
+   "Its an egg."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "A: How old are you?  B: ___",
+  "options": [
+   "I'm fine.",
+   "I'm Ann.",
+   "I'm nine.",
+   "It's nine."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "A: What color is it?  B: ___",
+  "options": [
+   "It's a pen.",
+   "Yes, it is.",
+   "I like it.",
+   "It's purple."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "grape 的中文是？",
+  "options": [
+   "芭樂",
+   "草莓",
+   "葡萄",
+   "西瓜"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "「西瓜」的英文是？",
+  "options": [
+   "lemon",
+   "orange",
+   "peach",
+   "watermelon"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "We see with our ___.（我們用什麼看？）",
+  "options": [
+   "ears",
+   "eyes",
+   "legs",
+   "hands"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "「手」的英文是？",
+  "options": [
+   "head",
+   "foot",
+   "hand",
+   "leg"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "I have two ___.（我有兩個耳朵）",
+  "options": [
+   "ear",
+   "ears",
+   "eyes",
+   "noses"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "A: Is it a cat?  B: ___, it's a dog.",
+  "options": [
+   "No, it isn't",
+   "Yes, it is",
+   "No, it is",
+   "Yes, it isn't"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "選出正確的句子（我有三本書）：",
+  "options": [
+   "I have three books.",
+   "I have three book.",
+   "I has three books.",
+   "I have a books."
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "Touch your ___.（摸你的鼻子）",
+  "options": [
+   "mouth",
+   "face",
+   "ear",
+   "nose"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字的母音和 map 一樣？",
+  "options": [
+   "hot",
+   "bed",
+   "cup",
+   "hat"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字的母音和 sit 一樣？",
+  "options": [
+   "fish",
+   "five",
+   "feet",
+   "fun"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字的母音和 box 一樣？",
+  "options": [
+   "bike",
+   "cup",
+   "fox",
+   "net"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字的母音和 cup 一樣？",
+  "options": [
+   "desk",
+   "duck",
+   "dog",
+   "cake"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪個字的母音和 leg 一樣？",
+  "options": [
+   "dog",
+   "desk",
+   "duck",
+   "dig"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "「13」的英文是？",
+  "options": [
+   "thirteen",
+   "thirty",
+   "three",
+   "twelve"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "eighteen 是數字幾？",
+  "options": [
+   "18",
+   "80",
+   "8",
+   "81"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "twenty 減 five 等於？",
+  "options": [
+   "fifteen",
+   "fifty",
+   "twenty-five",
+   "fourteen"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "「11」的英文是？",
+  "options": [
+   "twelve",
+   "eleven",
+   "seven",
+   "seventeen"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "「香蕉」的英文是？",
+  "options": [
+   "apple",
+   "lemon",
+   "orange",
+   "banana"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "lemon 的中文是？",
+  "options": [
+   "柳橙",
+   "蘋果",
+   "葡萄",
+   "檸檬"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "A: What's this?  B: It's ___ orange.",
+  "options": [
+   "a",
+   "an",
+   "two",
+   "is"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "A: Is it a ruler?  B: ___, it is.（是的）",
+  "options": [
+   "No",
+   "Not",
+   "Yes",
+   "Is"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "A: Is it a pencil?  B: No, it isn't. ___（是一支筆）",
+  "options": [
+   "It's an pen.",
+   "It's a pen.",
+   "It a pen.",
+   "Is it a pen."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "Clap your ___.（拍拍手）",
+  "options": [
+   "feet",
+   "eyes",
+   "ears",
+   "hands"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "mouth 的中文是？",
+  "options": [
+   "嘴巴",
+   "眼睛",
+   "鼻子",
+   "耳朵"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "I have ten ___.（我有十根手指）",
+  "options": [
+   "finger",
+   "hand",
+   "eyes",
+   "fingers"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "「機器人」的英文是？",
+  "options": [
+   "doll",
+   "kite",
+   "robot",
+   "yo-yo"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "哪一個不是水果？",
+  "options": [
+   "apple",
+   "banana",
+   "bear",
+   "lemon"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 3,
+  "text": "A: How many apples?  B: ___（十二個）",
+  "options": [
+   "Twenty apples.",
+   "Two apples.",
+   "Twelve apples.",
+   "Eleven apples."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "「45」的英文是？",
+  "options": [
+   "fifty-four",
+   "forty-five",
+   "fourteen",
+   "four-five"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "thirty 加 sixty 等於？",
+  "options": [
+   "nineteen",
+   "ninety",
+   "eighty",
+   "seventy"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "Today is Monday. Tomorrow is ___.",
+  "options": [
+   "Thursday",
+   "Sunday",
+   "Tuesday",
+   "Wednesday"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "「星期六」的英文是？",
+  "options": [
+   "Saturday",
+   "Sunday",
+   "Thursday",
+   "Friday"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: How's the weather?  B: ___（下雨）",
+  "options": [
+   "It's rainy.",
+   "It's sunny.",
+   "It's windy.",
+   "It's cloudy."
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "天氣很熱，可以怎麼說？",
+  "options": [
+   "It's hot.",
+   "It's cold.",
+   "It's cool.",
+   "It's snowy."
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: What time is it?  B: ___（7:30）",
+  "options": [
+   "It's seven thirteen.",
+   "It's three seventy.",
+   "It's seven thirty.",
+   "It's thirty seven."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "「8:00」英文怎麼說？",
+  "options": [
+   "It's eight clock.",
+   "It's o'clock eight.",
+   "It's eight o'clock.",
+   "It's eighty o'clock."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: Do you like noodles?  B: No, I ___.",
+  "options": [
+   "do",
+   "am not",
+   "can't",
+   "don't"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "選出正確的句子：",
+  "options": [
+   "I likes dogs.",
+   "I like dog's.",
+   "I liking dogs.",
+   "I like dogs."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: Can you swim?  B: Yes, I ___.",
+  "options": [
+   "can't",
+   "can",
+   "do",
+   "am"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "「我不會騎腳踏車。」英文怎麼說？",
+  "options": [
+   "I can ride a bike.",
+   "I can't ride a bike.",
+   "I don't can ride a bike.",
+   "I can't riding a bike."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "哪一個是運動？",
+  "options": [
+   "hamburger",
+   "Tuesday",
+   "basketball",
+   "rainy"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "「漢堡」的英文是？",
+  "options": [
+   "hot dog",
+   "hamburger",
+   "sandwich",
+   "noodles"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "哪個字有 sh 的音？",
+  "options": [
+   "fish",
+   "chick",
+   "three",
+   "cat"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "哪個字有 ch 的音？",
+  "options": [
+   "mouth",
+   "shoe",
+   "think",
+   "lunch"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "哪個字有 th 的音？",
+  "options": [
+   "tree",
+   "free",
+   "sheep",
+   "three"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "哪個字的母音和 cake 一樣（a_e）？",
+  "options": [
+   "game",
+   "cat",
+   "hat",
+   "cap"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: What do you like?  B: ___",
+  "options": [
+   "Yes, I do.",
+   "I'm fine.",
+   "I like milk.",
+   "It's milk."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: What day is it today?  B: ___",
+  "options": [
+   "It's sunny.",
+   "It's ten o'clock.",
+   "It's a cat.",
+   "It's Friday."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "「72」的英文是？",
+  "options": [
+   "twenty-seven",
+   "seventy-two",
+   "seventy",
+   "seventeen"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "「100」的英文是？",
+  "options": [
+   "ten ten",
+   "one ten",
+   "one hundred",
+   "ten hundred"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "fifty 減 twenty 等於？",
+  "options": [
+   "thirteen",
+   "seventy",
+   "forty",
+   "thirty"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "Today is Friday. Yesterday was ___.",
+  "options": [
+   "Thursday",
+   "Saturday",
+   "Wednesday",
+   "Sunday"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "「星期三」的英文是？",
+  "options": [
+   "Wednesday",
+   "Tuesday",
+   "Thursday",
+   "Monday"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "下雪了，可以怎麼說？",
+  "options": [
+   "It's sunny.",
+   "It's snowy.",
+   "It's hot.",
+   "It's windy."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: How's the weather?  B: ___（風很大）",
+  "options": [
+   "It's rainy.",
+   "It's windy.",
+   "It's cloudy.",
+   "It's warm."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: What time is it?  B: ___（9:15）",
+  "options": [
+   "It's nine fifty.",
+   "It's nine fifteen.",
+   "It's fifteen nine.",
+   "It's nineteen five."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "It's twelve o'clock. 是幾點？",
+  "options": [
+   "2:00",
+   "11:00",
+   "12:30",
+   "12:00"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: ___ you like soccer?  B: Yes, I do.",
+  "options": [
+   "Are",
+   "Do",
+   "Can",
+   "Is"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "I can ___ fast.（我會跑得很快）",
+  "options": [
+   "run",
+   "runs",
+   "running",
+   "ran"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "「足球」的英文是？",
+  "options": [
+   "baseball",
+   "tennis",
+   "soccer",
+   "basketball"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "rice 的中文是？",
+  "options": [
+   "麵條",
+   "麵包",
+   "米飯",
+   "湯"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "I'm thirsty. I want some ___.",
+  "options": [
+   "bread",
+   "rice",
+   "cake",
+   "water"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "哪個字的結尾是 th 的音？",
+  "options": [
+   "fish",
+   "lunch",
+   "sing",
+   "mouth"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "哪個字的開頭音和 shop 一樣？",
+  "options": [
+   "chair",
+   "sit",
+   "shirt",
+   "thin"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "哪個字的 a 和其他三個發音不一樣？",
+  "options": [
+   "cat",
+   "name",
+   "face",
+   "gate"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "哪個字和 cake 押韻？",
+  "options": [
+   "cat",
+   "cook",
+   "kick",
+   "make"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "A: What do you want?  B: ___",
+  "options": [
+   "Yes, I do.",
+   "It's Sunday.",
+   "I want a hot dog.",
+   "I can swim."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 4,
+  "text": "There are seven ___ in a week.",
+  "options": [
+   "days",
+   "weeks",
+   "hours",
+   "years"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "The first month of the year is ___.",
+  "options": [
+   "June",
+   "July",
+   "February",
+   "January"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "「十二月」的英文是？",
+  "options": [
+   "November",
+   "October",
+   "September",
+   "December"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "「八月」的英文是？",
+  "options": [
+   "August",
+   "October",
+   "April",
+   "March"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "「第三」的英文是？",
+  "options": [
+   "third",
+   "three",
+   "thirty",
+   "thirteenth"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "My birthday is on May ___.（5日）",
+  "options": [
+   "five",
+   "fifth",
+   "fiveth",
+   "fifteen"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "在醫院幫病人看病的人是？",
+  "options": [
+   "farmer",
+   "cook",
+   "doctor",
+   "driver"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: What does your mother do?  B: ___",
+  "options": [
+   "She's fine.",
+   "She's forty.",
+   "She's a nurse.",
+   "She likes nurses."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "「郵局」的英文是？",
+  "options": [
+   "police station",
+   "hospital",
+   "bookstore",
+   "post office"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "想買書，要去哪裡？",
+  "options": [
+   "zoo",
+   "hospital",
+   "bookstore",
+   "park"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "Look! The boy ___ basketball.",
+  "options": [
+   "is playing",
+   "play",
+   "plays",
+   "are playing"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: What are you doing?  B: ___",
+  "options": [
+   "I'm reading a book.",
+   "I read a book.",
+   "I'm read a book.",
+   "I reading a book."
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "They ___ singing now.",
+  "options": [
+   "is",
+   "are",
+   "am",
+   "be"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "There ___ two cats on the bed.",
+  "options": [
+   "is",
+   "am",
+   "are",
+   "be"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "選出正確的句子：",
+  "options": [
+   "There are a park near my home.",
+   "There is a park near my home.",
+   "There is two parks near my home.",
+   "There are park near my home."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "___ are my shoes.（這些）",
+  "options": [
+   "These",
+   "This",
+   "That",
+   "It"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "Look at ___ bird in the tree.（那隻）",
+  "options": [
+   "those",
+   "these",
+   "this",
+   "that"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: Is that your cap?  B: ___",
+  "options": [
+   "Yes, they are.",
+   "No, it is.",
+   "Yes, it is.",
+   "Yes, I am."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "哪個字的母音和 bike 一樣（i_e）？",
+  "options": [
+   "fish",
+   "big",
+   "sit",
+   "five"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "哪個字的 ow 和 cow 的音一樣？",
+  "options": [
+   "snow",
+   "how",
+   "slow",
+   "yellow"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "哪個字的母音和 tree 一樣？",
+  "options": [
+   "ship",
+   "sheep",
+   "bed",
+   "bag"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: Does she like tea?  B: ___（是的）",
+  "options": [
+   "Yes, she does.",
+   "Yes, she is.",
+   "Yes, she do.",
+   "No, she doesn't."
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "___ he like cola?",
+  "options": [
+   "Are",
+   "Do",
+   "Does",
+   "Is"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "「He like milk.」的正確寫法是？",
+  "options": [
+   "He is like milk.",
+   "He liking milk.",
+   "He like milks.",
+   "He likes milk."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "How many ___ (orange) do you need?",
+  "options": [
+   "oranges",
+   "an orange",
+   "orange",
+   "orangees"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: How many books do you have?  B: ___（三本）",
+  "options": [
+   "I have three book.",
+   "I am three books.",
+   "I have three books.",
+   "I has three books."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "Sunday 的下一天是？",
+  "options": [
+   "Saturday",
+   "Friday",
+   "Monday",
+   "Tuesday"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: What time do you go to bed?  B: ___（九點半）",
+  "options": [
+   "I go to bed at ten thirty.",
+   "I go to bed at nine thirty.",
+   "I go to bed on nine thirty.",
+   "I go to bed at nine thirteen."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "「晴朗的」天氣，英文是？",
+  "options": [
+   "windy",
+   "rainy",
+   "sunny",
+   "cloudy"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: How's the weather today?  B: ___（下雨）",
+  "options": [
+   "It's sunny.",
+   "It's snowy.",
+   "It's windy.",
+   "It's rainy."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "「自然科」的英文是？",
+  "options": [
+   "science",
+   "social studies",
+   "music",
+   "math"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: What's his favorite subject?  B: ___（音樂）",
+  "options": [
+   "His favorite subject is math.",
+   "Her favorite subject is music.",
+   "His favorite subject is music.",
+   "He favorite subject is music."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "I'm going ___ the bookstore.",
+  "options": [
+   "at",
+   "to",
+   "on",
+   "in"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: Where are you going?  B: ___（圖書館）",
+  "options": [
+   "I'm going to the library.",
+   "I'm going to the park.",
+   "I'm going to the bookstore.",
+   "I'm going at the library."
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "We can go there ___ foot.",
+  "options": [
+   "in",
+   "on",
+   "at",
+   "by"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "I go to school ___ bus.",
+  "options": [
+   "in",
+   "by",
+   "at",
+   "with"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "How much ___ the shoes?",
+  "options": [
+   "is",
+   "be",
+   "am",
+   "are"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "350 的英文是？",
+  "options": [
+   "thirty-five",
+   "three hundred and fifty",
+   "three thousand and fifty",
+   "three hundred and fifteen"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "This is ___ (Amy) bag.",
+  "options": [
+   "Amy",
+   "Amys'",
+   "Amys",
+   "Amy's"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "Whose shoes ___ they?",
+  "options": [
+   "is",
+   "am",
+   "do",
+   "are"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "She is ___ (sleep).",
+  "options": [
+   "sleeping",
+   "sleeps",
+   "sleep",
+   "sleepping"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "A: What's wrong?  B: ___（牙痛）",
+  "options": [
+   "I have a stomachache.",
+   "I have a headache.",
+   "I have a toothache.",
+   "I am a toothache."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "cake、rain、play 中的 a，都發什麼音？",
+  "options": [
+   "和 car 的 ar 一樣",
+   "長母音 /e/（和字母 A 的名稱同音）",
+   "短母音 /æ/（和 cat 的 a 一樣）",
+   "和 ball 的 a 一樣"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 5,
+  "text": "sheep、chair、ship 中，哪兩個字的開頭發音相同？",
+  "options": [
+   "sheep 和 ship",
+   "sheep 和 chair",
+   "三個字都相同",
+   "chair 和 ship"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "Yesterday I ___ to the zoo.",
+  "options": [
+   "go",
+   "goes",
+   "going",
+   "went"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "Last Sunday we ___ at home.",
+  "options": [
+   "was",
+   "were",
+   "are",
+   "is"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "She ___ a cake last night.",
+  "options": [
+   "makes",
+   "made",
+   "make",
+   "making"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: Did you watch TV yesterday?  B: No, I ___.",
+  "options": [
+   "didn't",
+   "don't",
+   "wasn't",
+   "can't"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "I ___ tired yesterday.",
+  "options": [
+   "were",
+   "am",
+   "was",
+   "is"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "They ___ soccer after school yesterday.",
+  "options": [
+   "play",
+   "plays",
+   "playing",
+   "played"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "eat 的過去式是？",
+  "options": [
+   "ate",
+   "eated",
+   "eats",
+   "eaten"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "Tomorrow I ___ visit my grandma.",
+  "options": [
+   "was",
+   "did",
+   "will",
+   "am"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "We are going to ___ a movie this weekend.",
+  "options": [
+   "saw",
+   "seeing",
+   "see",
+   "sees"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: What are you going to do tomorrow?  B: ___",
+  "options": [
+   "I flew a kite.",
+   "I fly a kite yesterday.",
+   "I'm flying a kite yesterday.",
+   "I'm going to fly a kite."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "An elephant is ___ than a dog.",
+  "options": [
+   "big",
+   "biggest",
+   "more big",
+   "bigger"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "Tom is 150 cm. Ken is 140 cm. Tom is ___ than Ken.",
+  "options": [
+   "shorter",
+   "tall",
+   "taller",
+   "more tall"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "This book is ___ than that one.（更有趣）",
+  "options": [
+   "more interesting",
+   "interestinger",
+   "most interesting",
+   "interesting"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "I ___ walk to school.（總是）",
+  "options": [
+   "always",
+   "never",
+   "sometimes",
+   "usually"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "選出正確的句子：",
+  "options": [
+   "He gets usually up at six.",
+   "He usually gets up at six.",
+   "He usually get up at six.",
+   "Usually he get up at six."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: How often do you go swimming?  B: ___",
+  "options": [
+   "At the pool.",
+   "With my dad.",
+   "Yes, I do.",
+   "Twice a week."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "Go straight and turn ___.（左轉）",
+  "options": [
+   "left",
+   "right",
+   "front",
+   "back"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: Where is the library?  B: ___",
+  "options": [
+   "It's ten o'clock.",
+   "It's next to the park.",
+   "It's a big book.",
+   "It was fun."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: How was your trip?  B: ___",
+  "options": [
+   "It's on Monday.",
+   "I'm going.",
+   "It was great.",
+   "By bus."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "buy 的過去式是？",
+  "options": [
+   "buyed",
+   "bought",
+   "brought",
+   "buys"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "come 的過去式是？",
+  "options": [
+   "comed",
+   "comes",
+   "came",
+   "coming"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "He ___ his homework last night.",
+  "options": [
+   "does",
+   "did",
+   "do",
+   "doing"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "We ___ hamburgers for lunch yesterday.",
+  "options": [
+   "have",
+   "had",
+   "has",
+   "having"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: Were you at home last night?  B: ___",
+  "options": [
+   "Yes, I were.",
+   "Yes, I did.",
+   "Yes, I am.",
+   "Yes, I was."
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: Did she clean her room?  B: Yes, she ___.",
+  "options": [
+   "does",
+   "was",
+   "did",
+   "is"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "I ___ my grandpa next Saturday.",
+  "options": [
+   "will visit",
+   "visited",
+   "visits",
+   "visiting"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: Will it rain tomorrow?  B: ___",
+  "options": [
+   "No, it isn't.",
+   "No, it didn't.",
+   "No, it won't.",
+   "No, it doesn't."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "They ___ going to play basketball this afternoon.",
+  "options": [
+   "is",
+   "am",
+   "are",
+   "be"
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "Summer is ___ than spring.",
+  "options": [
+   "hoter",
+   "hotter",
+   "hot",
+   "hottest"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "Ben is 12. Tim is 11. Sam is 10. Ben is the ___.",
+  "options": [
+   "older",
+   "old",
+   "most old",
+   "oldest"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "This box is ___ than that one.（更重）",
+  "options": [
+   "heavyer",
+   "more heavy",
+   "heaviest",
+   "heavier"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "This game is the ___ of all.（最受歡迎的）",
+  "options": [
+   "more popular",
+   "most popular",
+   "popularest",
+   "popular"
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "I ___ eat breakfast. I don't like it.（從不）",
+  "options": [
+   "never",
+   "always",
+   "usually",
+   "often"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "My dad ___ busy on Mondays.（總是）",
+  "options": [
+   "is always",
+   "always is",
+   "always",
+   "is usually"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: How can I get to the post office?  B: ___",
+  "options": [
+   "It's at ten o'clock.",
+   "I'm going to the post office.",
+   "Go straight and turn right.",
+   "Yes, you can."
+  ],
+  "answer": 2
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "The bank is ___ the school and the park.（在…之間）",
+  "options": [
+   "next",
+   "behind",
+   "across",
+   "between"
+  ],
+  "answer": 3
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "The bookstore is ___ the hospital.（在…對面）",
+  "options": [
+   "across from",
+   "next",
+   "between",
+   "in"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: What's wrong?  B: ___",
+  "options": [
+   "I'm going to school.",
+   "I have a headache.",
+   "I had fun.",
+   "It's on the desk."
+  ],
+  "answer": 1
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: I have a fever.  B: ___",
+  "options": [
+   "You should see a doctor.",
+   "That's great!",
+   "You're welcome.",
+   "Happy birthday!"
+  ],
+  "answer": 0
+ },
+ {
+  "subject": "英語",
+  "grade": 6,
+  "text": "A: What will you do this summer vacation?  B: ___",
+  "options": [
+   "I visited Japan.",
+   "I visit Japan last year.",
+   "I'm visiting Japan yesterday.",
+   "I'm going to visit Japan."
+  ],
+  "answer": 3
+ }
 ]
