@@ -17,7 +17,8 @@ export default function QuestionBank({ info, run, show }: AdminProps) {
   const [answer, setAnswer] = useState(0);
 
   const refresh = () => setPanelKey((k) => k + 1);
-  const list = all.filter((q) => q.subject === subject && q.grade === grade);
+  // 老師自己的題目排前面，內建題庫接在後面
+  const list = all.filter((q) => q.subject === subject && q.grade === grade).sort((a, b) => Number(!!a.builtin) - Number(!!b.builtin));
 
   const addOne = () =>
     run(async () => {
@@ -68,8 +69,12 @@ export default function QuestionBank({ info, run, show }: AdminProps) {
             <li key={q.id} className="bg-paper border border-line rounded-lg p-3 text-sm">
               <div className="flex justify-between gap-2">
                 <b>{i + 1}. {q.text}</b>
-                <button className="text-[#A0584A] shrink-0"
-                  onClick={() => run(async () => { await deleteQuestion(owner, q.id); refresh(); }, '已刪除')}>刪除</button>
+                {q.builtin ? (
+                  <span className="text-ink/40 shrink-0">內建</span>
+                ) : (
+                  <button className="text-[#A0584A] shrink-0"
+                    onClick={() => run(async () => { await deleteQuestion(owner, q.id); refresh(); }, '已刪除')}>刪除</button>
+                )}
               </div>
               <div className="text-ink/70 mt-1">
                 {q.options.map((o, k) => (

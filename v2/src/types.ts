@@ -170,4 +170,6 @@ export interface Question {
   text: string;
   options: string[];
   answer: number;
+  /** 內建題庫的題目（隨網站發布，不能刪） */
+  builtin?: boolean;
 }
