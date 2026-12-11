@@ -228,6 +228,7 @@ export async function triggerFeed(classId: string, students: Student[]): Promise
 }
 
 export async function triggerCatch(classId: string, students: Student[]): Promise<LiveEvent> {
+  if (students.length === 0) throw new Error('班上還沒有學生');
   const target = students[Math.floor(Math.random() * students.length)];
   const rate = escapeRate(target);
   const ev: LiveEvent = { type: 'catch', id: uid(), seat: target.seat, rate, escaped: Math.random() * 100 < rate };

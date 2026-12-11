@@ -14,7 +14,7 @@ interface Props {
 }
 
 /** 漁網落下的時間，以及結果（被捕獲／掙脫）停留 2 秒後消失 */
-export const NET_MS = 2600;
+const NET_MS = 2600;
 export const CATCH_TOTAL_MS = NET_MS + 2000;
 
 type Phase = 'idle' | 'net' | 'result';

@@ -89,7 +89,7 @@ const EMPTY: DailyCheck = { homework: {}, correction: {}, exercise: {} };
  * 今天的日期，過了午夜會自動換成新的一天。
  * 大白板、手機常常開著過夜，不跟著換日的話，隔天還會顯示昨天的打勾、健康值也不會歸零。
  */
-export function useToday() {
+function useToday() {
   const [today, setToday] = useState(todayStr());
   useEffect(() => {
     const t = window.setInterval(() => setToday(todayStr()), 60 * 1000);
