@@ -4,6 +4,7 @@ import { Button, Toast } from '../../components/ui';
 import { useToast } from '../../hooks/useToast';
 import { loadSubjectQuestions, pickRandom } from '../../services/checkService';
 import { adjust, bumpQuizCount } from '../../services/studentService';
+import { recordAttempt } from '../../services/itemAnalysis';
 import type { Question, Student } from '../../types';
 import Icon from '../../components/Icon';
 
@@ -46,6 +47,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
     const correct = step.qs.filter((q, k) => chosen[k] === q.answer).length;
     setStep({ ...step, at: 'result', chosen });
     const perfect = correct === step.qs.length;
+    void recordAttempt(classId, s.seat, step.subject, step.grade, step.qs, chosen);
     run(async () => {
       if (perfect) {
         await adjust(classId, s.seat, { snacks: QUIZ_REWARD }, 'quiz', `自主練習 ${step.grade}年級${step.subject} 全對`, `seat-${s.seat}`);

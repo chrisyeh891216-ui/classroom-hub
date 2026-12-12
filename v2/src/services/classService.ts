@@ -175,6 +175,7 @@ export async function deleteClass(classId: string, onProgress: (msg: string) => 
     ['students', '學生與魚'],
     ['dailyChecks', '每日打勾'],
     ['transactions', '流水帳與抽獎紀錄'],
+    ['quizAttempts', '練習作答紀錄'],
     ['private', '名冊與 PIN'],
     ['public', '選魚大廳'],
   ];

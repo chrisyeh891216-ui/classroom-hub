@@ -3,10 +3,11 @@ import { GRADES, QUIZ_SUBJECTS } from '../../constants';
 import QuestionExcelPanel from '../../components/QuestionExcelPanel';
 import { Button, Card } from '../../components/ui';
 import { addQuestion, deleteQuestion } from '../../services/checkService';
-import type { Question } from '../../types';
+import { analyzeItems, loadAttempts, type ItemStat } from '../../services/itemAnalysis';
+import type { Question, QuizAttempt } from '../../types';
 import type { AdminProps } from './adminTypes';
 
-export default function QuestionBank({ info, run, show }: AdminProps) {
+export default function QuestionBank({ classId, info, run, show }: AdminProps) {
   const owner = info.ownerUid;
   const [all, setAll] = useState<Question[]>([]);
   const [panelKey, setPanelKey] = useState(0);
@@ -15,10 +16,14 @@ export default function QuestionBank({ info, run, show }: AdminProps) {
   const [text, setText] = useState('');
   const [opts, setOpts] = useState(['', '', '', '']);
   const [answer, setAnswer] = useState(0);
+  const [attempts, setAttempts] = useState<QuizAttempt[] | null>(null);
 
   const refresh = () => setPanelKey((k) => k + 1);
   // 老師自己的題目排前面，內建題庫接在後面
   const list = all.filter((q) => q.subject === subject && q.grade === grade).sort((a, b) => Number(!!a.builtin) - Number(!!b.builtin));
+
+  const stats: Map<string, ItemStat> = new Map((attempts ? analyzeItems(attempts, subject, grade) : []).map((x) => [x.id, x]));
+  const loadStats = () => run(async () => setAttempts(await loadAttempts(classId)), undefined);
 
   const addOne = () =>
     run(async () => {
@@ -63,7 +68,15 @@ export default function QuestionBank({ info, run, show }: AdminProps) {
       </div>
 
       <Card className="p-5">
-        <h2 className="font-bold text-lg mb-3">【{grade}年・{subject}】題庫（{list.length}）</h2>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h2 className="font-bold text-lg">【{grade}年・{subject}】題庫（{list.length}）</h2>
+          <Button variant="secondary" onClick={loadStats}>{attempts ? '重新整理作答分析' : '看作答分析'}</Button>
+        </div>
+        {attempts && (
+          <p className="text-xs text-ink/60 mb-2">
+            依學生練習紀錄計算：答對率太低（&lt;20%）或太高（&gt;95%）、鑑別度低於 0.2 的題目以紅字標示，可以考慮修改。鑑別度要至少 10 人次作答才會顯示。
+          </p>
+        )}
         <ol className="space-y-2 max-h-[720px] overflow-auto">
           {list.map((q, i) => (
             <li key={q.id} className="bg-paper border border-line rounded-lg p-3 text-sm">
@@ -81,10 +94,23 @@ export default function QuestionBank({ info, run, show }: AdminProps) {
                   <span key={k} className={`mr-3 ${k === q.answer ? 'text-[#6F9592] font-bold' : ''}`}>{'ABCD'[k]}. {o}</span>
                 ))}
               </div>
+              {q.level && <div className="text-xs text-ink/50 mt-1">{['基礎', '學力檢測', '挑戰'][q.level - 1]}・{q.unit}・{q.code}</div>}
+              <StatLine st={stats.get(q.id)} shown={!!attempts} />
             </li>
           ))}
         </ol>
       </Card>
+    </div>
+  );
+}
+
+function StatLine({ st, shown }: { st?: ItemStat; shown: boolean }) {
+  if (!shown) return null;
+  if (!st) return <div className="text-xs text-ink/40 mt-1">還沒有學生作答</div>;
+  const weak = st.p < 0.2 || st.p > 0.95 || (st.r !== null && st.r < 0.2);
+  return (
+    <div className={`text-xs mt-1 ${weak ? 'text-[#A0584A]' : 'text-ink/60'}`}>
+      作答 {st.n} 次・答對率 {Math.round(st.p * 100)}%・鑑別度 {st.r === null ? '—' : st.r.toFixed(2)}・各選項 {st.picks.map((n, k) => `${'ABCD'[k]}${n}`).join(' ')}
     </div>
   );
 }

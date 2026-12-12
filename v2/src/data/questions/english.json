@@ -1,19 +1,27 @@
 [
  {
+  "id": "en1-001",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
   "text": "「A」的小寫是？",
   "options": [
    "e",
    "o",
-   "d",
-   "a"
+   "a",
+   "d"
   ],
-  "answer": 3
+  "answer": 2
  },
  {
+  "id": "en1-002",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
   "text": "「b」的大寫是？",
   "options": [
    "D",
@@ -24,44 +32,60 @@
   "answer": 2
  },
  {
+  "id": "en1-003",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
   "text": "「g」的大寫是？",
   "options": [
    "Q",
    "C",
-   "J",
-   "G"
+   "G",
+   "J"
   ],
-  "answer": 3
+  "answer": 2
  },
  {
+  "id": "en1-004",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 1,
   "text": "字母順序：A, B, ___, D",
   "options": [
    "E",
-   "C",
    "G",
+   "C",
    "F"
   ],
-  "answer": 1
+  "answer": 2
  },
  {
+  "id": "en1-005",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 1,
   "text": "字母順序：L, M, ___, O",
   "options": [
-   "P",
+   "N",
    "K",
    "Q",
-   "N"
+   "P"
   ],
-  "answer": 3
+  "answer": 0
  },
  {
+  "id": "en1-006",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
   "text": "哪個字的開頭音和 cat 一樣？",
   "options": [
    "cup",
@@ -72,44 +96,60 @@
   "answer": 0
  },
  {
+  "id": "en1-007",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
   "text": "red 的中文是？",
   "options": [
    "黃色",
    "藍色",
-   "綠色",
-   "紅色"
+   "紅色",
+   "綠色"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-008",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
+  "text": "「藍色」的英文是？",
+  "options": [
+   "green",
+   "black",
+   "brown",
+   "blue"
   ],
   "answer": 3
  },
  {
+  "id": "en1-009",
   "subject": "英語",
   "grade": 1,
-  "text": "「藍色」的英文是？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
+  "text": "three 是數字幾？",
   "options": [
-   "blue",
-   "black",
-   "brown",
-   "green"
+   "3",
+   "2",
+   "5",
+   "8"
   ],
   "answer": 0
  },
  {
+  "id": "en1-010",
   "subject": "英語",
   "grade": 1,
-  "text": "three 是數字幾？",
-  "options": [
-   "2",
-   "3",
-   "5",
-   "8"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
   "text": "「7」的英文是？",
   "options": [
    "seven",
@@ -120,20 +160,28 @@
   "answer": 0
  },
  {
+  "id": "en1-011",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
   "text": "dog 的中文是？",
   "options": [
    "貓",
-   "狗",
+   "魚",
    "鳥",
-   "魚"
+   "狗"
   ],
-  "answer": 1
+  "answer": 3
  },
  {
+  "id": "en1-012",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
   "text": "「貓」的英文是？",
   "options": [
    "cow",
@@ -144,92 +192,124 @@
   "answer": 1
  },
  {
+  "id": "en1-013",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 1,
   "text": "mother 的中文是？",
   "options": [
    "爸爸",
-   "媽媽",
+   "奶奶",
    "姊姊",
-   "奶奶"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "「爸爸」的英文是？",
-  "options": [
-   "brother",
-   "sister",
-   "father",
-   "mother"
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "早上見到老師，要說什麼？",
-  "options": [
-   "Good morning.",
-   "Good night.",
-   "Goodbye.",
-   "Thank you."
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "別人說 Thank you. 你可以回答？",
-  "options": [
-   "Hello.",
-   "Good night.",
-   "You're welcome.",
-   "Good morning."
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "book 的中文是？",
-  "options": [
-   "書",
-   "筆",
-   "桌子",
-   "書包"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "「鉛筆」的英文是？",
-  "options": [
-   "ruler",
-   "eraser",
-   "bag",
-   "pencil"
+   "媽媽"
   ],
   "answer": 3
  },
  {
+  "id": "en1-014",
   "subject": "英語",
   "grade": 1,
-  "text": "放學和同學分開時，要說什麼？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 1,
+  "text": "「爸爸」的英文是？",
   "options": [
-   "Hello.",
+   "father",
+   "sister",
+   "brother",
+   "mother"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-015",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語",
+  "level": 1,
+  "text": "早上見到老師，要說什麼？",
+  "options": [
+   "Good night.",
    "Good morning.",
    "Goodbye.",
    "Thank you."
   ],
-  "answer": 2
+  "answer": 1
  },
  {
+  "id": "en1-016",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語",
+  "level": 1,
+  "text": "別人說 Thank you. 你可以回答？",
+  "options": [
+   "You're welcome.",
+   "Good night.",
+   "Hello.",
+   "Good morning."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-017",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "文具",
+  "level": 1,
+  "text": "book 的中文是？",
+  "options": [
+   "筆",
+   "書",
+   "桌子",
+   "書包"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-018",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "文具",
+  "level": 1,
+  "text": "「鉛筆」的英文是？",
+  "options": [
+   "pencil",
+   "eraser",
+   "bag",
+   "ruler"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-019",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語",
+  "level": 1,
+  "text": "放學和同學分開時，要說什麼？",
+  "options": [
+   "Hello.",
+   "Goodbye.",
+   "Good morning.",
+   "Thank you."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-020",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
   "text": "哪一組大寫和小寫配對正確？",
   "options": [
    "B d",
@@ -240,104 +320,140 @@
   "answer": 2
  },
  {
+  "id": "en1-021",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
   "text": "「C」的小寫是？",
   "options": [
-   "c",
-   "o",
    "e",
+   "o",
+   "c",
    "s"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "「m」的大寫是？",
-  "options": [
-   "N",
-   "W",
-   "H",
-   "M"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "字母順序：E, F, ___, H",
-  "options": [
-   "J",
-   "K",
-   "I",
-   "G"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "字母順序：W, X, ___, Z",
-  "options": [
-   "V",
-   "Y",
-   "U",
-   "T"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "哪個字的開頭音和 fish 一樣？",
-  "options": [
-   "pen",
-   "map",
-   "fan",
-   "bus"
   ],
   "answer": 2
  },
  {
+  "id": "en1-022",
   "subject": "英語",
   "grade": 1,
-  "text": "哪個字的開頭音和 milk 一樣？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
+  "text": "「m」的大寫是？",
   "options": [
-   "nose",
-   "moon",
-   "sun",
-   "ten"
+   "M",
+   "W",
+   "H",
+   "N"
   ],
-  "answer": 1
+  "answer": 0
  },
  {
+  "id": "en1-023",
   "subject": "英語",
   "grade": 1,
-  "text": "yellow 的中文是？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 1,
+  "text": "字母順序：E, F, ___, H",
   "options": [
-   "紅色",
-   "黃色",
-   "白色",
-   "紫色"
+   "J",
+   "K",
+   "G",
+   "I"
   ],
-  "answer": 1
+  "answer": 2
  },
  {
+  "id": "en1-024",
   "subject": "英語",
   "grade": 1,
-  "text": "「黑色」的英文是？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 1,
+  "text": "字母順序：W, X, ___, Z",
   "options": [
-   "white",
-   "blue",
-   "brown",
-   "black"
+   "V",
+   "T",
+   "U",
+   "Y"
   ],
   "answer": 3
  },
  {
+  "id": "en1-025",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
+  "text": "哪個字的開頭音和 fish 一樣？",
+  "options": [
+   "pen",
+   "fan",
+   "map",
+   "bus"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-026",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
+  "text": "哪個字的開頭音和 milk 一樣？",
+  "options": [
+   "moon",
+   "nose",
+   "sun",
+   "ten"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-027",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
+  "text": "yellow 的中文是？",
+  "options": [
+   "紅色",
+   "紫色",
+   "白色",
+   "黃色"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-028",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
+  "text": "「黑色」的英文是？",
+  "options": [
+   "white",
+   "black",
+   "brown",
+   "blue"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-029",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
   "text": "「4」的英文是？",
   "options": [
    "four",
@@ -348,8 +464,12 @@
   "answer": 0
  },
  {
+  "id": "en1-030",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
   "text": "nine 是數字幾？",
   "options": [
    "9",
@@ -360,128 +480,1084 @@
   "answer": 0
  },
  {
+  "id": "en1-031",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
   "text": "bird 的中文是？",
   "options": [
    "魚",
-   "鳥",
+   "鴨子",
    "豬",
-   "鴨子"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "「魚」的英文是？",
-  "options": [
-   "frog",
-   "duck",
-   "pig",
-   "fish"
+   "鳥"
   ],
   "answer": 3
  },
  {
+  "id": "en1-032",
   "subject": "英語",
   "grade": 1,
-  "text": "brother 的中文是？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
+  "text": "「魚」的英文是？",
   "options": [
-   "哥哥或弟弟",
-   "爸爸",
-   "姊姊或妹妹",
-   "爺爺"
+   "frog",
+   "fish",
+   "pig",
+   "duck"
   ],
-  "answer": 0
+  "answer": 1
  },
  {
+  "id": "en1-033",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 1,
+  "text": "brother 的中文是？",
+  "options": [
+   "爺爺",
+   "爸爸",
+   "姊姊或妹妹",
+   "哥哥或弟弟"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-034",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 1,
   "text": "「奶奶或外婆」的英文是？",
   "options": [
    "grandfather",
    "mother",
-   "grandmother",
-   "sister"
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "ball 的中文是？",
-  "options": [
-   "球",
-   "娃娃",
-   "風箏",
-   "車子"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "「娃娃」的英文是？",
-  "options": [
-   "ball",
-   "kite",
-   "doll",
-   "car"
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 1,
-  "text": "晚上睡覺前，對家人說什麼？",
-  "options": [
-   "Good morning.",
-   "Hello.",
-   "Thank you.",
-   "Good night."
+   "sister",
+   "grandmother"
   ],
   "answer": 3
  },
  {
+  "id": "en1-035",
   "subject": "英語",
   "grade": 1,
-  "text": "想跟同學說「你好」，可以說？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "玩具",
+  "level": 1,
+  "text": "ball 的中文是？",
   "options": [
-   "Goodbye.",
-   "Hello.",
-   "Good night.",
-   "Thank you."
+   "車子",
+   "娃娃",
+   "風箏",
+   "球"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-036",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "玩具",
+  "level": 1,
+  "text": "「娃娃」的英文是？",
+  "options": [
+   "ball",
+   "doll",
+   "kite",
+   "car"
   ],
   "answer": 1
  },
  {
+  "id": "en1-037",
   "subject": "英語",
   "grade": 1,
-  "text": "老師說 Open your book. 你要做什麼？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語",
+  "level": 1,
+  "text": "晚上睡覺前，對家人說什麼？",
   "options": [
-   "闔上書",
-   "坐下",
-   "打開書",
-   "站起來"
+   "Good morning.",
+   "Good night.",
+   "Thank you.",
+   "Hello."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-038",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語",
+  "level": 1,
+  "text": "想跟同學說「你好」，可以說？",
+  "options": [
+   "Goodbye.",
+   "Good night.",
+   "Hello.",
+   "Thank you."
   ],
   "answer": 2
  },
  {
+  "id": "en1-039",
   "subject": "英語",
   "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說 Open your book. 你要做什麼？",
+  "options": [
+   "打開書",
+   "坐下",
+   "闔上書",
+   "站起來"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-040",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
   "text": "哪一個是顏色？",
   "options": [
    "pen",
-   "pig",
    "pink",
+   "pig",
+   "ten"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-041",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 1,
+  "text": "字母順序中，K 的下一個字母是？",
+  "options": [
+   "M",
+   "J",
+   "L",
+   "H"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-042",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 1,
+  "text": "字母順序中，排在 S 前面一個的字母是？",
+  "options": [
+   "T",
+   "R",
+   "Q",
+   "U"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-043",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
+  "text": "「Q」的小寫是？",
+  "options": [
+   "p",
+   "g",
+   "d",
+   "q"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-044",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
+  "text": "哪個字的開頭音和 bag 一樣？",
+  "options": [
+   "dog",
+   "bed",
+   "van",
+   "pen"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-045",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
+  "text": "哪個字的開頭音和 nose 一樣？",
+  "options": [
+   "leg",
+   "moon",
+   "nine",
+   "map"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-046",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 2,
+  "text": "紅色和黃色的顏料混在一起，會變成什麼顏色？",
+  "options": [
+   "green",
+   "purple",
+   "orange",
+   "brown"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-047",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "two 加 three 等於？",
+  "options": [
+   "four",
+   "six",
+   "five",
+   "seven"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-048",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 2,
+  "text": "dog 的第一個字母，大寫怎麼寫？",
+  "options": [
+   "D",
+   "P",
+   "G",
+   "B"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-049",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 2,
+  "text": "找規律：a, c, e, ___（每次跳過一個字母）",
+  "options": [
+   "g",
+   "f",
+   "h",
+   "d"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-050",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 2,
+  "text": "哪一種動物的英文，開頭音和 pen 一樣？",
+  "options": [
+   "dog",
+   "pig",
+   "cat",
+   "fish"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-051",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 2,
+  "text": "哪一個顏色的英文，第一個字母是 g？",
+  "options": [
+   "紅色",
+   "綠色",
+   "藍色",
+   "黃色"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-052",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 2,
+  "text": "把 D、B、C、A 照字母順序排好，排在第三個的是哪一個字母？",
+  "options": [
+   "C",
+   "D",
+   "A",
+   "B"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-053",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
+  "text": "好朋友的英文名字唸作「班」，拼字是 b、e、n 三個字母。把他的名字寫在名牌上，下列哪一個寫法正確？",
+  "options": [
+   "Bne",
+   "Ben",
+   "ben",
+   "Den"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-054",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 2,
+  "text": "下列哪一種動物的英文，開頭音和 duck 一樣？",
+  "options": [
+   "狗",
+   "豬",
+   "貓",
+   "魚"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-055",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
+  "text": "下列哪一樣東西的顏色，通常是 green？",
+  "options": [
+   "牛奶",
+   "樹葉",
+   "白雪",
+   "烏鴉"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-056",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
+  "text": "老師說：Show me something black. 下列哪一樣東西最適合拿給老師看？",
+  "options": [
+   "白色的紙",
+   "黑色的筆",
+   "紅色的球",
+   "黃色的帽子"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-057",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "桌上有 seven 支鉛筆，拿走 three 支，還剩幾支？",
+  "options": [
+   "ten",
+   "three",
+   "four",
+   "five"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-058",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
+  "text": "我們的臉上有幾個 eyes？用英文回答。",
+  "options": [
+   "one",
+   "ten",
+   "two",
+   "three"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-059",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
+  "text": "一隻 dog 有幾條腿？用英文回答。",
+  "options": [
+   "two",
+   "six",
+   "eight",
+   "four"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-060",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
+  "text": "下列哪一個字的開頭音，和 frog（青蛙）一樣？",
+  "options": [
+   "fish",
+   "duck",
+   "pig",
+   "cat"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-061",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 2,
+  "text": "爸爸的爸爸，英文要叫他什麼？",
+  "options": [
+   "grandfather",
+   "father",
+   "brother",
+   "grandmother"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-062",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 2,
+  "text": "Tom 指著照片說：This is my sister. 照片裡的人最可能是誰？",
+  "options": [
+   "Tom 的哥哥",
+   "Tom 的爸爸",
+   "Tom 的爺爺",
+   "Tom 的姊姊"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-063",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語",
+  "level": 1,
+  "text": "下午兩點在走廊遇到老師，可以說哪一句？",
+  "options": [
+   "Good night.",
+   "Good morning.",
+   "Good afternoon.",
+   "Good evening."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-064",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語、禮貌用語",
+  "level": 2,
+  "text": "同學的鉛筆掉了，你幫忙撿起來。同學最可能對你說什麼？",
+  "options": [
+   "Thank you.",
+   "Good night.",
+   "I'm sorry.",
+   "Goodbye."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-065",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語、禮貌用語",
+  "level": 1,
+  "text": "你不小心踩到同學的腳，應該說什麼？",
+  "options": [
+   "Thank you.",
+   "Good morning.",
+   "I'm sorry.",
+   "You're welcome."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-066",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說 Be quiet. 你應該怎麼做？",
+  "options": [
+   "大聲唱歌",
+   "安靜下來",
+   "站起來",
+   "打開書本"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-067",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說 Line up. 小朋友要做什麼？",
+  "options": [
+   "舉起手",
+   "坐下來",
+   "拍拍手",
+   "排好隊"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-068",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "玩具",
+  "level": 2,
+  "text": "哪一樣玩具，最適合在有風的日子到戶外玩？",
+  "options": [
+   "doll",
+   "kite",
+   "robot",
+   "car"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-069",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 2,
+  "text": "哪一個字母的大寫和小寫形狀一樣，只是大小不同？",
+  "options": [
+   "A",
+   "G",
+   "B",
+   "O"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-070",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "cat 這個字有幾個字母？用英文回答。",
+  "options": [
+   "two",
+   "three",
+   "four",
+   "one"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-071",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 2,
+  "text": "Amy 說：I like pink. 下列哪一樣東西，Amy 最可能喜歡？",
+  "options": [
+   "粉紅色的裙子",
+   "綠色的雨傘",
+   "黑色的鞋子",
+   "藍色的帽子"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-072",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "下列哪一個數字比 five 小？",
+  "options": [
+   "six",
+   "three",
+   "eight",
+   "nine"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-073",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
+  "text": "一隻手有幾根手指？用英文回答。",
+  "options": [
+   "four",
+   "six",
+   "ten",
+   "five"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-074",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 2,
+  "text": "A: What color is it?  B: It's red. B 說的東西最可能是哪一個？",
+  "options": [
+   "香蕉",
+   "蘋果",
+   "天空",
+   "樹葉"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-075",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
+  "text": "下列哪一個字，和其他三個「不」同類？",
+  "options": [
+   "red",
+   "dog",
+   "green",
+   "blue"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-076",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 2,
+  "text": "找規律：Z, Y, X, ___",
+  "options": [
+   "A",
+   "V",
+   "W",
+   "U"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-077",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 2,
+  "text": "找規律：A, a, B, b, C, ___",
+  "options": [
+   "c",
+   "D",
+   "d",
+   "C"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-078",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 2,
+  "text": "下列哪一個字的開頭音，和其他三個「不」一樣？",
+  "options": [
+   "car",
+   "cat",
+   "sun",
+   "cup"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-079",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字尾音",
+  "level": 2,
+  "text": "下列哪一個字和 cat 押韻（結尾的音一樣）？",
+  "options": [
+   "cup",
+   "dog",
+   "hat",
+   "can"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-080",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字尾音",
+  "level": 2,
+  "text": "下列哪一個字的結尾音，和其他三個「不」一樣？",
+  "options": [
+   "ten",
+   "hen",
+   "pen",
+   "pig"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-081",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "文具",
+  "level": 2,
+  "text": "把 n、e、p 三個字母重新排成一個英文字，是什麼東西？",
+  "options": [
+   "筆",
+   "書",
+   "尺",
+   "書包"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-082",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 2,
+  "text": "把 hat 的第一個字母換成 c，會變成哪一種東西？",
+  "options": [
+   "狗",
+   "帽子",
+   "杯子",
+   "貓"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-083",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "找規律：one, three, five, ___",
+  "options": [
+   "six",
+   "four",
+   "nine",
+   "seven"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-084",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "five 減掉 one，再加上 two，等於多少？",
+  "options": [
+   "seven",
+   "eight",
+   "six",
+   "four"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-085",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 3,
+  "text": "下列哪一個字，從最後一個字母倒過來拼，還是同一個字？",
+  "options": [
+   "dog",
+   "pig",
+   "cat",
+   "mom"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-086",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 3,
+  "text": "找規律：A, z, B, y, C, ___",
+  "options": [
+   "x",
+   "w",
+   "D",
+   "c"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-087",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 3,
+  "text": "Amy、Ben、Cathy、Dan 四個人，各拿一顆不同顏色的球：red、blue、green、yellow。Amy 的球是 yellow。Ben 的球不是 red，也不是 green。Cathy 的球不是 red。Dan 的球是什麼顏色？",
+  "options": [
+   "yellow",
+   "green",
+   "blue",
+   "red"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-088",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 3,
+  "text": "下列哪一個英文數字，拼字的字母個數正好等於它代表的數？",
+  "options": [
+   "nine",
+   "five",
+   "four",
    "ten"
   ],
   "answer": 2
  },
  {
+  "id": "en1-089",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "拼字規律",
+  "level": 3,
+  "text": "cat → ___ → hot，每次只換一個字母，而且每一步都是英文字。中間要填哪一個字？",
+  "options": [
+   "hat",
+   "pot",
+   "cap",
+   "bat"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-090",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 3,
+  "text": "Ben 有 two sisters。他的每一個 sister 都只有 one brother。Ben 家一共有幾個小孩？用英文回答。",
+  "options": [
+   "four",
+   "five",
+   "two",
+   "three"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-091",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "猜數字：我比 four 大、比 nine 小，我的英文只有三個字母。我是哪一個數字？",
+  "options": [
+   "six",
+   "ten",
+   "seven",
+   "two"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en1-092",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 2,
+  "text": "把下列哪一個大寫字母轉半圈（上下顛倒）後，看起來還是同一個字母？",
+  "options": [
+   "A",
+   "H",
+   "T",
+   "M"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en1-093",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 3,
+  "text": "找規律：red, blue, red, blue, blue, red, blue, blue, blue, red ……照這樣排下去，這個 red 之後會連續出現幾個 blue？",
+  "options": [
+   "two",
+   "five",
+   "three",
+   "four"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-094",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 2,
+  "text": "下列哪一個英文字，每一個字母在字母表上都排在 m 的前面？",
+  "options": [
+   "cat",
+   "dog",
+   "bag",
+   "pen"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en1-095",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
+  "text": "Amy 有 three 枝 pencils，Ben 比 Amy 多 two 枝。Ben 有幾枝 pencils？用英文回答。",
+  "options": [
+   "six",
+   "one",
+   "four",
+   "five"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-096",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說：Stand up, please. Then raise your hand. 你要做哪兩個動作？",
+  "options": [
+   "先坐下，再舉手",
+   "先站起來，再拍手",
+   "先舉手，再坐下",
+   "先站起來，再舉手"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en1-097",
+  "subject": "英語",
+  "grade": 1,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色、動物",
+  "level": 1,
+  "text": "Ben 說：I have a cat. It is black and white. 下列哪一隻最可能是 Ben 的寵物？",
+  "options": [
+   "全身黑色的貓",
+   "黑白相間的狗",
+   "黑白相間的貓",
+   "全身白色的貓"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-001",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
   "text": "哪一個字是 b 開頭？",
   "options": [
    "doll",
@@ -492,20 +1568,28 @@
   "answer": 1
  },
  {
+  "id": "en2-002",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 1,
   "text": "字母順序：R, S, T, ___",
   "options": [
    "V",
-   "U",
+   "Q",
    "W",
-   "Q"
+   "U"
   ],
-  "answer": 1
+  "answer": 3
  },
  {
+  "id": "en2-003",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
   "text": "「h」的大寫是？",
   "options": [
    "N",
@@ -516,8 +1600,12 @@
   "answer": 2
  },
  {
+  "id": "en2-004",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
   "text": "哪個字的開頭音和 sun 一樣？",
   "options": [
    "zoo",
@@ -528,32 +1616,44 @@
   "answer": 3
  },
  {
+  "id": "en2-005",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
   "text": "「綠色」的英文是？",
   "options": [
-   "yellow",
+   "green",
    "gray",
    "pink",
-   "green"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "香蕉熟了通常是什麼顏色？",
-  "options": [
-   "yellow",
-   "blue",
-   "purple",
-   "pink"
+   "yellow"
   ],
   "answer": 0
  },
  {
+  "id": "en2-006",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
+  "text": "香蕉熟了通常是什麼顏色？",
+  "options": [
+   "pink",
+   "blue",
+   "purple",
+   "yellow"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-007",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
   "text": "five 加 three 等於？",
   "options": [
    "six",
@@ -564,8 +1664,12 @@
   "answer": 1
  },
  {
+  "id": "en2-008",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
   "text": "「10」的英文是？",
   "options": [
    "two",
@@ -576,32 +1680,44 @@
   "answer": 2
  },
  {
+  "id": "en2-009",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
   "text": "four 加 two 等於？",
   "options": [
-   "six",
    "five",
+   "six",
    "seven",
    "eight"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "哪一種動物會飛？",
-  "options": [
-   "fish",
-   "bird",
-   "pig",
-   "dog"
   ],
   "answer": 1
  },
  {
+  "id": "en2-010",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
+  "text": "哪一種動物會飛？",
+  "options": [
+   "fish",
+   "dog",
+   "pig",
+   "bird"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-011",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
   "text": "elephant 的中文是？",
   "options": [
    "老虎",
@@ -612,56 +1728,76 @@
   "answer": 2
  },
  {
+  "id": "en2-012",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
   "text": "「猴子」的英文是？",
   "options": [
-   "monkey",
-   "lion",
    "tiger",
+   "lion",
+   "monkey",
    "bear"
   ],
-  "answer": 0
+  "answer": 2
  },
  {
+  "id": "en2-013",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 1,
   "text": "sister 的中文是？",
   "options": [
    "哥哥或弟弟",
-   "爺爺",
+   "姊姊或妹妹",
    "阿姨",
-   "姊姊或妹妹"
+   "爺爺"
   ],
-  "answer": 3
+  "answer": 1
  },
  {
+  "id": "en2-014",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 1,
   "text": "「爺爺」的英文是？",
   "options": [
    "grandmother",
-   "uncle",
+   "grandfather",
    "brother",
-   "grandfather"
+   "uncle"
   ],
-  "answer": 3
+  "answer": 1
  },
  {
+  "id": "en2-015",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "自我介紹",
+  "level": 1,
   "text": "A: Hello! I'm Amy.  B: ___",
   "options": [
    "Good night.",
-   "Goodbye, Amy.",
+   "Hi, I'm Ben.",
    "Thank you.",
-   "Hi, I'm Ben."
+   "Goodbye, Amy."
   ],
-  "answer": 3
+  "answer": 1
  },
  {
+  "id": "en2-016",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "自我介紹",
+  "level": 1,
   "text": "A: What's your name?  B: ___",
   "options": [
    "I'm fine.",
@@ -672,32 +1808,44 @@
   "answer": 2
  },
  {
+  "id": "en2-017",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語",
+  "level": 1,
   "text": "A: How are you?  B: ___",
   "options": [
    "I'm Tom.",
-   "Yes, I am.",
-   "I'm fine, thank you.",
-   "It's red."
+   "I'm seven.",
+   "It's red.",
+   "I'm fine."
   ],
-  "answer": 2
+  "answer": 3
  },
  {
+  "id": "en2-018",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
   "text": "老師說 Stand up. 你要做什麼？",
   "options": [
-   "坐下",
    "站起來",
-   "舉手",
-   "安靜"
+   "坐下來",
+   "舉起手",
+   "拍拍手"
   ],
-  "answer": 1
+  "answer": 0
  },
  {
+  "id": "en2-019",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
   "text": "Sit down. 的意思是？",
   "options": [
    "坐下",
@@ -708,8 +1856,12 @@
   "answer": 0
  },
  {
+  "id": "en2-020",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "文具",
+  "level": 1,
   "text": "eraser 的中文是？",
   "options": [
    "橡皮擦",
@@ -720,92 +1872,124 @@
   "answer": 0
  },
  {
+  "id": "en2-021",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
   "text": "哪一個字是 r 開頭？",
   "options": [
    "bed",
    "leg",
-   "red",
-   "hen"
+   "hen",
+   "red"
   ],
-  "answer": 2
+  "answer": 3
  },
  {
+  "id": "en2-022",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 1,
   "text": "字母順序：H, I, ___, K",
   "options": [
-   "L",
-   "G",
    "J",
-   "M"
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "「q」的大寫是？",
-  "options": [
-   "O",
    "G",
-   "P",
-   "Q"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "哪個字的開頭音和 pig 一樣？",
-  "options": [
-   "big",
-   "pen",
-   "dog",
-   "ten"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "哪個字的開頭音和 hat 一樣？",
-  "options": [
-   "cat",
-   "ant",
-   "top",
-   "hot"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "「白色」的英文是？",
-  "options": [
-   "black",
-   "red",
-   "purple",
-   "white"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "晴天的天空通常是什麼顏色？",
-  "options": [
-   "blue",
-   "brown",
-   "black",
-   "pink"
+   "L",
+   "M"
   ],
   "answer": 0
  },
  {
+  "id": "en2-023",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
+  "text": "「q」的大寫是？",
+  "options": [
+   "O",
+   "G",
+   "Q",
+   "P"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-024",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
+  "text": "哪個字的開頭音和 pig 一樣？",
+  "options": [
+   "big",
+   "dog",
+   "pen",
+   "ten"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-025",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
+  "text": "哪個字的開頭音和 hat 一樣？",
+  "options": [
+   "hot",
+   "ant",
+   "top",
+   "cat"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-026",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
+  "text": "「白色」的英文是？",
+  "options": [
+   "black",
+   "white",
+   "purple",
+   "red"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-027",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
+  "text": "晴天的天空通常是什麼顏色？",
+  "options": [
+   "brown",
+   "blue",
+   "black",
+   "pink"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-028",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 1,
   "text": "purple 的中文是？",
   "options": [
    "粉紅色",
@@ -816,188 +2000,1020 @@
   "answer": 2
  },
  {
+  "id": "en2-029",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
   "text": "ten 減 two 等於？",
   "options": [
-   "eight",
    "seven",
+   "eight",
    "six",
    "two"
   ],
-  "answer": 0
+  "answer": 1
  },
  {
+  "id": "en2-030",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
   "text": "哪一個數字比 six 大？",
   "options": [
-   "seven",
+   "one",
    "five",
    "three",
-   "one"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "哪一種動物住在水裡？",
-  "options": [
-   "cat",
-   "cow",
-   "fish",
-   "horse"
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "tiger 的中文是？",
-  "options": [
-   "獅子",
-   "老虎",
-   "大象",
-   "熊"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "「兔子」的英文是？",
-  "options": [
-   "frog",
-   "bear",
-   "rabbit",
-   "duck"
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "uncle 的中文是？",
-  "options": [
-   "阿姨",
-   "叔叔或舅舅",
-   "爺爺",
-   "哥哥"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 2,
-  "text": "This is my ___.（這是我的媽媽）",
-  "options": [
-   "father",
-   "brother",
-   "sister",
-   "mother"
+   "seven"
   ],
   "answer": 3
  },
  {
+  "id": "en2-031",
   "subject": "英語",
   "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
+  "text": "哪一種動物住在水裡？",
+  "options": [
+   "cat",
+   "cow",
+   "horse",
+   "fish"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-032",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
+  "text": "tiger 的中文是？",
+  "options": [
+   "獅子",
+   "熊",
+   "大象",
+   "老虎"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-033",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
+  "text": "「兔子」的英文是？",
+  "options": [
+   "rabbit",
+   "monkey",
+   "turtle",
+   "tiger"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-034",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 1,
+  "text": "uncle 的中文是？",
+  "options": [
+   "阿姨或姑姑",
+   "爺爺或外公",
+   "叔叔或舅舅",
+   "哥哥或弟弟"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-035",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂 This is my…",
+  "level": 1,
+  "text": "This is my ___.（這是我的媽媽）",
+  "options": [
+   "father",
+   "mother",
+   "sister",
+   "brother"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-036",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語",
+  "level": 1,
   "text": "A: Goodbye!  B: ___",
   "options": [
-   "See you.",
+   "I'm fine.",
    "Hello.",
    "Good morning.",
+   "See you."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-037",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語、禮貌用語",
+  "level": 1,
+  "text": "A: I'm sorry.  B: ___",
+  "options": [
+   "Thank you.",
+   "That's OK.",
+   "Good night.",
+   "Hello."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-038",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說 Raise your hand. 你要做什麼？",
+  "options": [
+   "舉手",
+   "拍手",
+   "坐下",
+   "站起來"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-039",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "Close your book. 的意思是？",
+  "options": [
+   "打開書",
+   "闔上書",
+   "擦黑板",
+   "拿出鉛筆"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-040",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "玩具",
+  "level": 1,
+  "text": "「風箏」的英文是？",
+  "options": [
+   "ball",
+   "car",
+   "kite",
+   "doll"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-041",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 1,
+  "text": "哪個字的開頭音和 van 一樣？",
+  "options": [
+   "bag",
+   "fan",
+   "vest",
+   "wet"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-042",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 2,
+  "text": "M 和 P 的中間有兩個字母，下面哪一個是其中之一？",
+  "options": [
+   "L",
+   "Q",
+   "O",
+   "R"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-043",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說 Look at the board. 你要看哪裡？",
+  "options": [
+   "書本",
+   "窗戶",
+   "門口",
+   "黑板"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-044",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字尾音",
+  "level": 2,
+  "text": "哪個字的結尾音和 cat 一樣？",
+  "options": [
+   "cap",
+   "hot",
+   "can",
+   "bed"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-045",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
+  "text": "哪一個數字最大？",
+  "options": [
+   "eight",
+   "seven",
+   "six",
+   "nine"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-046",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 2,
+  "text": "Amy 指著照片上媽媽的媽媽說：This is my ___.",
+  "options": [
+   "aunt",
+   "grandmother",
+   "sister",
+   "grandfather"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-047",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "找規律：two, four, six, ___",
+  "options": [
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-048",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 2,
+  "text": "把哪個字的第一個字母換成 h，就會變成 hat（帽子）？",
+  "options": [
+   "cup",
+   "cat",
+   "dog",
+   "pen"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-049",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 2,
+  "text": "把 g、p、i 三個字母重新排成一個英文字，是哪一種動物？",
+  "options": [
+   "豬",
+   "狗",
+   "魚",
+   "鳥"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-050",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 1,
+  "text": "A: What's this?  B: It's a ___.（是一隻鳥）",
+  "options": [
+   "bird",
+   "bed",
+   "bear",
+   "book"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-051",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "自我介紹",
+  "level": 2,
+  "text": "A: Do you like apples?  B: Yes, I do. B 的意思是什麼？",
+  "options": [
+   "不喜歡蘋果",
+   "想吃香蕉",
+   "有一顆蘋果",
+   "喜歡蘋果"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-052",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "自我介紹",
+  "level": 2,
+  "text": "A: How old are you?  B: ___（我七歲）",
+  "options": [
+   "I'm seven.",
+   "I'm Amy.",
+   "It's seven.",
    "I'm fine."
   ],
   "answer": 0
  },
  {
+  "id": "en2-053",
   "subject": "英語",
   "grade": 2,
-  "text": "A: Nice to meet you.  B: ___",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 2,
+  "text": "Amy 說：I have a red bag and a blue pen. Amy 的筆是什麼顏色？",
   "options": [
-   "I'm eight.",
-   "Nice to meet you, too.",
-   "Good night.",
-   "It's a pen."
+   "紅色",
+   "藍色",
+   "黑色",
+   "黃色"
   ],
   "answer": 1
  },
  {
+  "id": "en2-054",
   "subject": "英語",
   "grade": 2,
-  "text": "老師說 Raise your hand. 你要做什麼？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 2,
+  "text": "下列哪一種水果，顏色是 yellow，形狀又長又彎？",
   "options": [
-   "拍手",
-   "舉手",
-   "坐下",
-   "站起來"
+   "apple",
+   "banana",
+   "grape",
+   "lemon"
   ],
   "answer": 1
  },
  {
+  "id": "en2-055",
   "subject": "英語",
   "grade": 2,
-  "text": "Close your book. 的意思是？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 2,
+  "text": "A: Is it a cat?  B: No, it isn't. It's a dog. 這是什麼動物？",
   "options": [
-   "打開書",
-   "拿出鉛筆",
-   "擦黑板",
-   "闔上書"
+   "貓",
+   "鳥",
+   "豬",
+   "狗"
   ],
   "answer": 3
  },
  {
+  "id": "en2-056",
   "subject": "英語",
   "grade": 2,
-  "text": "「風箏」的英文是？",
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "eight 減 five 等於多少？",
   "options": [
-   "kite",
-   "car",
-   "ball",
-   "doll"
+   "two",
+   "four",
+   "thirteen",
+   "three"
   ],
-  "answer": 0
+  "answer": 3
  },
  {
+  "id": "en2-057",
   "subject": "英語",
-  "grade": 3,
-  "text": "哪個字有短母音 a 的音（像 bag）？",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "哪一個數字比 four 大、比 six 小？",
   "options": [
-   "cake",
-   "cat",
-   "kite",
-   "bee"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 3,
-  "text": "哪個字的母音和 pig 一樣？",
-  "options": [
-   "bike",
-   "cake",
-   "six",
-   "home"
+   "three",
+   "seven",
+   "five",
+   "two"
   ],
   "answer": 2
  },
  {
+  "id": "en2-058",
   "subject": "英語",
-  "grade": 3,
-  "text": "哪個字的母音和 hot 一樣？",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "身體部位",
+  "level": 1,
+  "text": "We hear with our ___.（我們用什麼聽聲音？）",
   "options": [
-   "dog",
+   "hands",
+   "eyes",
    "nose",
-   "cute",
-   "bed"
+   "ears"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-059",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "心情",
+  "level": 1,
+  "text": "Ben 的冰淇淋掉到地上了，Ben 最可能說：I'm ___.",
+  "options": [
+   "happy",
+   "sad",
+   "fine",
+   "hot"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-060",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "心情",
+  "level": 1,
+  "text": "Amy 收到生日禮物，笑得很開心。Amy 會說：I'm ___.",
+  "options": [
+   "happy",
+   "sorry",
+   "sad",
+   "tired"
   ],
   "answer": 0
  },
  {
+  "id": "en2-061",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 2,
+  "text": "媽媽的姊姊，英文可以叫她什麼？",
+  "options": [
+   "uncle",
+   "sister",
+   "aunt",
+   "grandmother"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-062",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "家人稱謂",
+  "level": 2,
+  "text": "Amy 指著照片說：He is my brother. 照片裡的人最可能是誰？",
+  "options": [
+   "Amy 的哥哥",
+   "Amy 的姊姊",
+   "Amy 的媽媽",
+   "Amy 的奶奶"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-063",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語",
+  "level": 1,
+  "text": "A: See you tomorrow!  B: ___",
+  "options": [
+   "Hello.",
+   "Goodbye.",
+   "Good morning.",
+   "Nice to meet you."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-064",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "問候語、禮貌用語",
+  "level": 1,
+  "text": "A: Happy birthday!  B: ___",
+  "options": [
+   "You're welcome.",
+   "Happy birthday.",
+   "I'm sorry.",
+   "Thank you."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-065",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說 Clean the board. 值日生要做什麼？",
+  "options": [
+   "看黑板",
+   "擦桌子",
+   "擦黑板",
+   "開窗戶"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-066",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 2,
+  "text": "下列哪一個小寫字母，和 b 左右相反（像照鏡子）？",
+  "options": [
+   "h",
+   "p",
+   "q",
+   "d"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-067",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母大小寫",
+  "level": 1,
+  "text": "apple 這個字中，哪一個字母出現了兩次？",
+  "options": [
+   "p",
+   "a",
+   "l",
+   "e"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-068",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 2,
+  "text": "下列哪一樣東西的英文，開頭音和 bear 一樣？",
+  "options": [
+   "狗",
+   "球",
+   "筆",
+   "貓"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-069",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "下列哪一個英文數字，拼起來只有 3 個字母？",
+  "options": [
+   "four",
+   "six",
+   "three",
+   "seven"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en2-070",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "Amy 有 two 隻貓，Ben 有 three 隻狗。他們一共有幾隻動物？",
+  "options": [
+   "three",
+   "six",
+   "five",
+   "two"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-071",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "找規律：ten, eight, six, ___",
+  "options": [
+   "five",
+   "seven",
+   "four",
+   "two"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-072",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 3,
+  "text": "找規律：a, b, b, c, c, c, ___",
+  "options": [
+   "d",
+   "e",
+   "c",
+   "b"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-073",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字尾音",
+  "level": 2,
+  "text": "下列哪一個字中間的母音，和其他三個「不」一樣？",
+  "options": [
+   "bag",
+   "cat",
+   "pig",
+   "hat"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-074",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 2,
+  "text": "把 u、s、n 三個字母重新排成一個英文字，是什麼？",
+  "options": [
+   "星星",
+   "月亮",
+   "太陽",
+   "雲朵"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-075",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字首音",
+  "level": 2,
+  "text": "cat 和 hat 只差第一個字母。下列哪一組字，也是只差第一個字母？",
+  "options": [
+   "pen, pin",
+   "dog, dig",
+   "cat, cup",
+   "pen, ten"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-076",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 2,
+  "text": "下列哪一組字的開頭字母，正好是 A、B、C 的順序？",
+  "options": [
+   "ant, bed, cat",
+   "ant, bed, dog",
+   "bag, cat, dog",
+   "cat, bed, ant"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-077",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "Amy 有 four 顆糖，給了 Ben two 顆，媽媽又給 Amy five 顆。Amy 現在有幾顆糖？",
+  "options": [
+   "seven",
+   "six",
+   "three",
+   "eleven"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-078",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "把 five、four、nine、ten 由小排到大，排在第二個的是哪一個？",
+  "options": [
+   "ten",
+   "four",
+   "nine",
+   "five"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-079",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "字母順序",
+  "level": 2,
+  "text": "找規律：a, b, d, e, g, h, ___",
+  "options": [
+   "k",
+   "i",
+   "j",
+   "l"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-081",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 3,
+  "text": "下列哪兩個英文數字，加起來等於 ten，而且兩個字的字母數一樣多？",
+  "options": [
+   "three 和 seven",
+   "two 和 eight",
+   "one 和 nine",
+   "six 和 four"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-082",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "文具",
+  "level": 2,
+  "text": "Amy: I have a red pen.  Ben: I have a red pen and a blue pen.  Cathy: I have a blue pen and a green pen. 誰有 blue pen，卻沒有 red pen？",
+  "options": [
+   "Amy",
+   "Ben",
+   "Ben 和 Cathy",
+   "Cathy"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-083",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 2,
+  "text": "Ben 有一些 apples。他給 Amy two 個，又給 Cathy three 個，最後還剩 four 個。Ben 一開始有幾個 apples？用英文回答。",
+  "options": [
+   "nine",
+   "seven",
+   "six",
+   "five"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-084",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "拼字規律",
+  "level": 2,
+  "text": "下列哪一個英文字，把第一個字母拿掉後，剩下的字母還是一個英文字？",
+  "options": [
+   "pig",
+   "bed",
+   "cup",
+   "dog"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-085",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "動物",
+  "level": 3,
+  "text": "Amy、Ben、Cathy、Dan 各養一種不同的動物：dog、cat、fish、bird。Amy 的動物會飛。Ben 的動物沒有腳。Cathy 養的不是 dog。Dan 養的是什麼？",
+  "options": [
+   "dog",
+   "cat",
+   "bird",
+   "fish"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-086",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "教室用語",
+  "level": 2,
+  "text": "老師依序說：Stand up. Touch your nose. Sit down. Raise your hand. 小明照著做完後，他最後的樣子是哪一個？",
+  "options": [
+   "站著摸鼻子",
+   "坐著摸鼻子",
+   "坐著舉手",
+   "站著舉手"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en2-087",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "顏色",
+  "level": 2,
+  "text": "Amy 每天用一枝筆寫日記，照 red、blue、green、red、blue、green……的順序輪流。她第三次用 green 筆，是第幾天？用英文回答。",
+  "options": [
+   "seven",
+   "three",
+   "six",
+   "nine"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en2-088",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "數字1-10",
+  "level": 1,
+  "text": "Amy 有 three 顆 red balls 和 two 顆 blue balls，Ben 有 four 顆 green balls。他們一共有幾顆球？用英文回答。",
+  "options": [
+   "nine",
+   "five",
+   "seven",
+   "eight"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en2-089",
+  "subject": "英語",
+  "grade": 2,
+  "code": "校訂英語（部定課程自三年級起）",
+  "unit": "身體部位",
+  "level": 1,
+  "text": "Ben 說：I have two eyes, two ears and one nose. 他說的這些部位一共有幾個？用英文回答。",
+  "options": [
+   "five",
+   "six",
+   "four",
+   "three"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-001",
   "subject": "英語",
   "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
+  "text": "哪個字有短母音 a 的音（像 bag）？",
+  "options": [
+   "cat",
+   "cake",
+   "kite",
+   "bee"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-002",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
+  "text": "哪個字的母音和 pig 一樣？",
+  "options": [
+   "six",
+   "cake",
+   "bike",
+   "home"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-003",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
+  "text": "哪個字的母音和 hot 一樣？",
+  "options": [
+   "cute",
+   "nose",
+   "top",
+   "bed"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-004",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
   "text": "哪個字的母音和 bed 一樣？",
   "options": [
    "ten",
@@ -1008,56 +3024,76 @@
   "answer": 0
  },
  {
+  "id": "en3-005",
   "subject": "英語",
   "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
   "text": "哪個字的母音和 bus 一樣？",
   "options": [
    "cube",
    "home",
-   "bag",
-   "sun"
+   "sun",
+   "bag"
   ],
-  "answer": 3
+  "answer": 2
  },
  {
+  "id": "en3-006",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 1,
   "text": "「15」的英文是？",
   "options": [
-   "fifteen",
-   "fifty",
    "five",
+   "fifty",
+   "fifteen",
    "fourteen"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-007",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 1,
+  "text": "twelve 是數字幾？",
+  "options": [
+   "12",
+   "20",
+   "11",
+   "2"
   ],
   "answer": 0
  },
  {
+  "id": "en3-008",
   "subject": "英語",
   "grade": 3,
-  "text": "twelve 是數字幾？",
-  "options": [
-   "20",
-   "12",
-   "11",
-   "2"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 2,
   "text": "ten 加 nine 等於？",
   "options": [
-   "ninety",
+   "nineteen",
    "eighteen",
    "nine",
-   "nineteen"
+   "ninety"
   ],
-  "answer": 3
+  "answer": 0
  },
  {
+  "id": "en3-009",
   "subject": "英語",
   "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "What's this? It's…",
+  "level": 1,
   "text": "A: What's this?  B: ___ an apple.",
   "options": [
    "It",
@@ -1068,32 +3104,44 @@
   "answer": 1
  },
  {
+  "id": "en3-010",
   "subject": "英語",
   "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "冠詞 a/an",
+  "level": 2,
   "text": "選出正確的句子（這是一顆蛋）：",
   "options": [
-   "It's a egg.",
-   "It a egg.",
    "It's an egg.",
+   "It a egg.",
+   "It's a egg.",
    "Its an egg."
   ],
-  "answer": 2
+  "answer": 0
  },
  {
+  "id": "en3-011",
   "subject": "英語",
   "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "How old are you?",
+  "level": 2,
   "text": "A: How old are you?  B: ___",
   "options": [
-   "I'm fine.",
-   "I'm Ann.",
    "I'm nine.",
+   "I'm Ann.",
+   "I'm fine.",
    "It's nine."
   ],
-  "answer": 2
+  "answer": 0
  },
  {
+  "id": "en3-012",
   "subject": "英語",
   "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "What color is it?",
+  "level": 1,
   "text": "A: What color is it?  B: ___",
   "options": [
    "It's a pen.",
@@ -1104,44 +3152,60 @@
   "answer": 3
  },
  {
+  "id": "en3-013",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "水果",
+  "level": 1,
   "text": "grape 的中文是？",
   "options": [
    "芭樂",
-   "草莓",
    "葡萄",
+   "草莓",
    "西瓜"
   ],
-  "answer": 2
+  "answer": 1
  },
  {
+  "id": "en3-014",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "水果",
+  "level": 1,
   "text": "「西瓜」的英文是？",
   "options": [
-   "lemon",
-   "orange",
-   "peach",
+   "papaya",
+   "pineapple",
+   "strawberry",
    "watermelon"
   ],
   "answer": 3
  },
  {
+  "id": "en3-015",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "身體部位",
+  "level": 1,
   "text": "We see with our ___.（我們用什麼看？）",
   "options": [
    "ears",
-   "eyes",
+   "hands",
    "legs",
-   "hands"
+   "eyes"
   ],
-  "answer": 1
+  "answer": 3
  },
  {
+  "id": "en3-016",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "身體部位",
+  "level": 1,
   "text": "「手」的英文是？",
   "options": [
    "head",
@@ -1152,8 +3216,12 @@
   "answer": 2
  },
  {
+  "id": "en3-017",
   "subject": "英語",
   "grade": 3,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "名詞複數",
+  "level": 2,
   "text": "I have two ___.（我有兩個耳朵）",
   "options": [
    "ear",
@@ -1164,68 +3232,92 @@
   "answer": 1
  },
  {
+  "id": "en3-018",
   "subject": "英語",
   "grade": 3,
-  "text": "A: Is it a cat?  B: ___, it's a dog.",
+  "code": "B-Ⅱ-1",
+  "unit": "Is it…? 簡答",
+  "level": 1,
+  "text": "A: Is it a cat?  B: ___ It's a dog.",
   "options": [
-   "No, it isn't",
-   "Yes, it is",
-   "No, it is",
-   "Yes, it isn't"
+   "Yes, it is.",
+   "No, it isn't.",
+   "No, it is.",
+   "Yes, it isn't."
   ],
-  "answer": 0
+  "answer": 1
  },
  {
+  "id": "en3-019",
   "subject": "英語",
   "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "名詞複數",
+  "level": 1,
   "text": "選出正確的句子（我有三本書）：",
   "options": [
-   "I have three books.",
+   "I have a books.",
    "I have three book.",
    "I has three books.",
-   "I have a books."
+   "I have three books."
   ],
-  "answer": 0
+  "answer": 3
  },
  {
+  "id": "en3-020",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "身體部位",
+  "level": 1,
   "text": "Touch your ___.（摸你的鼻子）",
   "options": [
    "mouth",
    "face",
-   "ear",
-   "nose"
+   "nose",
+   "ear"
   ],
-  "answer": 3
+  "answer": 2
  },
  {
+  "id": "en3-021",
   "subject": "英語",
   "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
   "text": "哪個字的母音和 map 一樣？",
   "options": [
    "hot",
    "bed",
-   "cup",
-   "hat"
+   "hat",
+   "cup"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-022",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
+  "text": "哪個字的母音和 sit 一樣？",
+  "options": [
+   "fun",
+   "five",
+   "feet",
+   "fish"
   ],
   "answer": 3
  },
  {
+  "id": "en3-023",
   "subject": "英語",
   "grade": 3,
-  "text": "哪個字的母音和 sit 一樣？",
-  "options": [
-   "fish",
-   "five",
-   "feet",
-   "fun"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
   "text": "哪個字的母音和 box 一樣？",
   "options": [
    "bike",
@@ -1236,164 +3328,220 @@
   "answer": 2
  },
  {
+  "id": "en3-024",
   "subject": "英語",
   "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
   "text": "哪個字的母音和 cup 一樣？",
   "options": [
    "desk",
-   "duck",
+   "cake",
    "dog",
-   "cake"
+   "duck"
   ],
-  "answer": 1
+  "answer": 3
  },
  {
+  "id": "en3-025",
   "subject": "英語",
   "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 1,
   "text": "哪個字的母音和 leg 一樣？",
   "options": [
    "dog",
-   "desk",
+   "dig",
    "duck",
-   "dig"
+   "desk"
   ],
-  "answer": 1
+  "answer": 3
  },
  {
+  "id": "en3-026",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 1,
   "text": "「13」的英文是？",
   "options": [
-   "thirteen",
+   "twelve",
    "thirty",
    "three",
-   "twelve"
+   "thirteen"
   ],
-  "answer": 0
+  "answer": 3
  },
  {
+  "id": "en3-027",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 1,
   "text": "eighteen 是數字幾？",
   "options": [
-   "18",
-   "80",
    "8",
+   "80",
+   "18",
    "81"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 3,
-  "text": "twenty 減 five 等於？",
-  "options": [
-   "fifteen",
-   "fifty",
-   "twenty-five",
-   "fourteen"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 3,
-  "text": "「11」的英文是？",
-  "options": [
-   "twelve",
-   "eleven",
-   "seven",
-   "seventeen"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 3,
-  "text": "「香蕉」的英文是？",
-  "options": [
-   "apple",
-   "lemon",
-   "orange",
-   "banana"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 3,
-  "text": "lemon 的中文是？",
-  "options": [
-   "柳橙",
-   "蘋果",
-   "葡萄",
-   "檸檬"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 3,
-  "text": "A: What's this?  B: It's ___ orange.",
-  "options": [
-   "a",
-   "an",
-   "two",
-   "is"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 3,
-  "text": "A: Is it a ruler?  B: ___, it is.（是的）",
-  "options": [
-   "No",
-   "Not",
-   "Yes",
-   "Is"
   ],
   "answer": 2
  },
  {
+  "id": "en3-028",
   "subject": "英語",
   "grade": 3,
-  "text": "A: Is it a pencil?  B: No, it isn't. ___（是一支筆）",
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 2,
+  "text": "twenty 減 five 等於？",
   "options": [
-   "It's an pen.",
-   "It's a pen.",
-   "It a pen.",
-   "Is it a pen."
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 3,
-  "text": "Clap your ___.（拍拍手）",
-  "options": [
-   "feet",
-   "eyes",
-   "ears",
-   "hands"
+   "fourteen",
+   "fifty",
+   "twenty-five",
+   "fifteen"
   ],
   "answer": 3
  },
  {
+  "id": "en3-029",
   "subject": "英語",
   "grade": 3,
-  "text": "mouth 的中文是？",
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 1,
+  "text": "「11」的英文是？",
   "options": [
-   "嘴巴",
-   "眼睛",
-   "鼻子",
-   "耳朵"
+   "twelve",
+   "seven",
+   "eleven",
+   "seventeen"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-030",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "水果",
+  "level": 1,
+  "text": "「香蕉」的英文是？",
+  "options": [
+   "apple",
+   "banana",
+   "orange",
+   "lemon"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-031",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "水果",
+  "level": 1,
+  "text": "lemon 的中文是？",
+  "options": [
+   "柳橙",
+   "檸檬",
+   "葡萄",
+   "蘋果"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-032",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "冠詞 a/an",
+  "level": 1,
+  "text": "A: What's this?  B: It's ___ orange.",
+  "options": [
+   "a",
+   "is",
+   "two",
+   "an"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en3-033",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "Is it…? 簡答",
+  "level": 1,
+  "text": "A: Is it a ruler?  B: ___, it is.（是的）",
+  "options": [
+   "No",
+   "Yes",
+   "Not",
+   "Is"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-034",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "Is it…? 簡答、It's…",
+  "level": 2,
+  "text": "A: Is it a pencil?  B: No, it isn't. ___（是一支筆）",
+  "options": [
+   "It's a pen.",
+   "It's an pen.",
+   "It a pen.",
+   "Is it a pen."
   ],
   "answer": 0
  },
  {
+  "id": "en3-035",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "身體部位",
+  "level": 1,
+  "text": "Clap your ___.（拍拍手）",
+  "options": [
+   "feet",
+   "hands",
+   "ears",
+   "eyes"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-036",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "身體部位",
+  "level": 1,
+  "text": "mouth 的中文是？",
+  "options": [
+   "眼睛",
+   "嘴巴",
+   "鼻子",
+   "耳朵"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-037",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "名詞複數",
+  "level": 2,
   "text": "I have ten ___.（我有十根手指）",
   "options": [
    "finger",
@@ -1404,8 +3552,12 @@
   "answer": 3
  },
  {
+  "id": "en3-038",
   "subject": "英語",
   "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "玩具",
+  "level": 1,
   "text": "「機器人」的英文是？",
   "options": [
    "doll",
@@ -1416,140 +3568,844 @@
   "answer": 2
  },
  {
+  "id": "en3-039",
   "subject": "英語",
   "grade": 3,
-  "text": "哪一個不是水果？",
+  "code": "D-Ⅱ-1",
+  "unit": "水果",
+  "level": 1,
+  "text": "下列何者「不是」水果？",
   "options": [
    "apple",
    "banana",
-   "bear",
-   "lemon"
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 3,
-  "text": "A: How many apples?  B: ___（十二個）",
-  "options": [
-   "Twenty apples.",
-   "Two apples.",
-   "Twelve apples.",
-   "Eleven apples."
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "「45」的英文是？",
-  "options": [
-   "fifty-four",
-   "forty-five",
-   "fourteen",
-   "four-five"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "thirty 加 sixty 等於？",
-  "options": [
-   "nineteen",
-   "ninety",
-   "eighty",
-   "seventy"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "Today is Monday. Tomorrow is ___.",
-  "options": [
-   "Thursday",
-   "Sunday",
-   "Tuesday",
-   "Wednesday"
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "「星期六」的英文是？",
-  "options": [
-   "Saturday",
-   "Sunday",
-   "Thursday",
-   "Friday"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "A: How's the weather?  B: ___（下雨）",
-  "options": [
-   "It's rainy.",
-   "It's sunny.",
-   "It's windy.",
-   "It's cloudy."
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "天氣很熱，可以怎麼說？",
-  "options": [
-   "It's hot.",
-   "It's cold.",
-   "It's cool.",
-   "It's snowy."
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "A: What time is it?  B: ___（7:30）",
-  "options": [
-   "It's seven thirteen.",
-   "It's three seventy.",
-   "It's seven thirty.",
-   "It's thirty seven."
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "「8:00」英文怎麼說？",
-  "options": [
-   "It's eight clock.",
-   "It's o'clock eight.",
-   "It's eight o'clock.",
-   "It's eighty o'clock."
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "A: Do you like noodles?  B: No, I ___.",
-  "options": [
-   "do",
-   "am not",
-   "can't",
-   "don't"
+   "lemon",
+   "bear"
   ],
   "answer": 3
  },
  {
+  "id": "en3-040",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "How many…? 數字",
+  "level": 1,
+  "text": "A: How many apples?  B: ___（十二個）",
+  "options": [
+   "Twenty apples.",
+   "Twelve apples.",
+   "Two apples.",
+   "Eleven apples."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-041",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "冠詞 a/an、名詞複數",
+  "level": 2,
+  "text": "選出正確的句子（我有一顆蛋和兩顆蘋果）：",
+  "options": [
+   "I have an eggs and two apples.",
+   "I have a egg and two apples.",
+   "I have an egg and two apple.",
+   "I have an egg and two apples."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en3-042",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "How many…? 數字",
+  "level": 2,
+  "text": "A: How many legs do two dogs have?  B: ___",
+  "options": [
+   "Eight.",
+   "Four.",
+   "Twelve.",
+   "Two."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-043",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 2,
+  "text": "下列哪一組字的母音都一樣？",
+  "options": [
+   "cat, cup, map",
+   "pig, pen, pin",
+   "cat, bag, map",
+   "dog, dig, dot"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-044",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "身體部位、名詞複數",
+  "level": 2,
+  "text": "I have two eyes, one nose and ten ___.（腳趾）",
+  "options": [
+   "toe",
+   "toes",
+   "feet",
+   "foot"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-045",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-4",
+  "unit": "短母音",
+  "level": 2,
+  "text": "一個字的開頭是 p 的音，中間是短母音 i，結尾是 g 的音。這個字是？",
+  "options": [
+   "pig",
+   "peg",
+   "big",
+   "pin"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-046",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-4",
+  "unit": "短母音",
+  "level": 2,
+  "text": "一個字的開頭是 b 的音，中間是短母音 e，結尾是 d 的音。這個字是？",
+  "options": [
+   "bad",
+   "red",
+   "bid",
+   "bed"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en3-047",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 2,
+  "text": "下列哪一個字的母音，和其他三個「不」一樣？",
+  "options": [
+   "pen",
+   "fan",
+   "cap",
+   "bag"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-048",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 2,
+  "text": "Amy 有 eleven 本書，Ben 比 Amy 多 four 本。Ben 有幾本書？",
+  "options": [
+   "seven",
+   "fourteen",
+   "fifty",
+   "fifteen"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en3-049",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 2,
+  "text": "Ben is ten. 他的姊姊比他大三歲。His sister is ___.",
+  "options": [
+   "thirteen",
+   "thirty",
+   "seven",
+   "three"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-050",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "What's this? It's…",
+  "level": 1,
+  "text": "A: What's this?  B: ___（一把雨傘）",
+  "options": [
+   "It's a umbrella.",
+   "It an umbrella.",
+   "It's umbrella.",
+   "It's an umbrella."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en3-051",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "How many…? 數字",
+  "level": 2,
+  "text": "A: How many cats?  B: ___（十五隻）",
+  "options": [
+   "Fifty cats.",
+   "Fifteen cat.",
+   "Fifteen cats.",
+   "Five cats."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-052",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "家人 Who is he/she?",
+  "level": 2,
+  "text": "A: Who is he?  B: ___（他是我的爺爺）",
+  "options": [
+   "She's my grandmother.",
+   "He's my grandfather.",
+   "It's my grandfather.",
+   "He's my father."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-053",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "顏色",
+  "level": 2,
+  "text": "Blue and yellow make ___.（藍色和黃色的顏料混在一起）",
+  "options": [
+   "orange",
+   "purple",
+   "green",
+   "brown"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-054",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "水果",
+  "level": 2,
+  "text": "猜一猜：I'm yellow. I'm long. I'm a fruit. What am I?",
+  "options": [
+   "a lemon",
+   "an apple",
+   "a banana",
+   "a grape"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-055",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "身體部位、名詞複數",
+  "level": 2,
+  "text": "A monkey has two feet. How many feet do two monkeys have?",
+  "options": [
+   "Two.",
+   "Four.",
+   "Eight.",
+   "Six."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-056",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-1",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說：Please be quiet and listen. 你應該怎麼做？",
+  "options": [
+   "大聲和同學聊",
+   "安靜仔細聽講",
+   "站起來唱歌曲",
+   "舉手回答問題"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-057",
+  "subject": "英語",
+  "grade": 3,
+  "code": "C-Ⅱ-2",
+  "unit": "節慶",
+  "level": 1,
+  "text": "孩子們穿上怪物裝，到鄰居家門口說 Trick or treat! 這是哪一個節日？",
+  "options": [
+   "Easter",
+   "Christmas",
+   "Halloween",
+   "Moon Festival"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-058",
+  "subject": "英語",
+  "grade": 3,
+  "code": "C-Ⅱ-2",
+  "unit": "節慶",
+  "level": 1,
+  "text": "一家人一起吃年夜飯，小孩拿到紅包。這是哪一個節日？",
+  "options": [
+   "Christmas",
+   "Mother's Day",
+   "Halloween",
+   "Chinese New Year"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en3-059",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "Do you like…? 簡答",
+  "level": 2,
+  "text": "A: Do you like bananas?  B: ___ I only like apples.",
+  "options": [
+   "Yes, I do.",
+   "No, I'm not.",
+   "Yes, I am.",
+   "No, I don't."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en3-060",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "喜好 I like…",
+  "level": 1,
+  "text": "Amy 說：I like dogs. I don't like cats. 下列何者正確？",
+  "options": [
+   "Amy 喜歡貓",
+   "Amy 不喜歡狗",
+   "Amy 喜歡狗",
+   "Amy 狗貓都愛"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-061",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "This is my…",
+  "level": 1,
+  "text": "選出正確的句子（這是我的書包）：",
+  "options": [
+   "This my bag.",
+   "This is my bag.",
+   "This is I bag.",
+   "This are my bag."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-062",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "玩具",
+  "level": 2,
+  "text": "Ben 說：I have a robot and two balls. Ben 一共有幾個玩具？",
+  "options": [
+   "three",
+   "two",
+   "four",
+   "one"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-063",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Aa-Ⅱ-1",
+  "unit": "字母順序",
+  "level": 2,
+  "text": "Tom、Sam、Ken、Lily 照名字的第一個字母，依字母順序排，第三個是誰？",
+  "options": [
+   "Sam",
+   "Lily",
+   "Ken",
+   "Tom"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-064",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Aa-Ⅱ-2",
+  "unit": "字母大小寫",
+  "level": 1,
+  "text": "下列哪一句的大小寫完全正確？",
+  "options": [
+   "my name is Ann.",
+   "My name is Ann.",
+   "My Name is ann.",
+   "My name is ann."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-065",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 1,
+  "text": "下列哪一個英文數字的拼字是正確的？",
+  "options": [
+   "twoteen",
+   "fiveteen",
+   "fourteen",
+   "threeteen"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-066",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 2,
+  "text": "找規律：twenty, eighteen, sixteen, ___",
+  "options": [
+   "fourteen",
+   "fifteen",
+   "forty",
+   "twelve"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-067",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "喜好 I like…",
+  "level": 2,
+  "text": "Amy: I like red.  Ben: I like blue.  Cathy: I like red, too.  Who likes blue?",
+  "options": [
+   "Ben",
+   "Cathy",
+   "Amy",
+   "Amy and Cathy"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-068",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-1、Ab-Ⅱ-4",
+  "unit": "短母音",
+  "level": 2,
+  "text": "找押韻的規律：bed → red，sun → ___",
+  "options": [
+   "run",
+   "cup",
+   "sad",
+   "sit"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-069",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 2,
+  "text": "一支 pen 八元，一把 ruler 六元。Ben 買了一支 pen 和兩把 ruler，要付幾元？",
+  "options": [
+   "twenty",
+   "fourteen",
+   "sixteen",
+   "twelve"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-070",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-4",
+  "unit": "短母音",
+  "level": 3,
+  "text": "下列哪一組三個字，每一個字都只比前一個字改了一個字母？",
+  "options": [
+   "cat, dog, dot",
+   "pen, pig, pin",
+   "cat, cap, map",
+   "bus, bag, bat"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-071",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "Is it…? 簡答",
+  "level": 2,
+  "text": "A: Is it a fruit?  B: Yes, it is.  A: Is it red?  B: No, it isn't. It's yellow. 它最可能是什麼？",
+  "options": [
+   "an apple",
+   "a strawberry",
+   "a pencil",
+   "a banana"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en3-072",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "How old are you?",
+  "level": 2,
+  "text": "Amy 十二歲，她的弟弟比她小三歲，她的姊姊比她大四歲。用英文說，姊姊幾歲？",
+  "options": [
+   "sixteen",
+   "fifteen",
+   "eight",
+   "nine"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-073",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Aa-Ⅱ-1",
+  "unit": "字母順序",
+  "level": 3,
+  "text": "找規律：A, C, F, J, ___（每次多跳過一個字母）",
+  "options": [
+   "O",
+   "N",
+   "P",
+   "K"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-074",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-4",
+  "unit": "短母音",
+  "level": 3,
+  "text": "下列哪一個字，只要把母音換成 o，就會變成一種動物？",
+  "options": [
+   "dig",
+   "pig",
+   "cat",
+   "bed"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en3-075",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-2、C-Ⅱ-1",
+  "unit": "問候語",
+  "level": 2,
+  "text": "A: How are you today?  B: ___",
+  "options": [
+   "I'm nine, thank you.",
+   "I'm fine, thank you.",
+   "I'm Ben, thank you.",
+   "It's fine, thank you."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-076",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ab-Ⅱ-2",
+  "unit": "音節",
+  "level": 2,
+  "text": "下列哪一個字有兩個音節？",
+  "options": [
+   "fish",
+   "frog",
+   "tiger",
+   "duck"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en3-077",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字11-20",
+  "level": 2,
+  "text": "下列哪一個英文數字，把字尾的 teen 去掉之後，剩下的部分「不是」一個英文數字？",
+  "options": [
+   "seventeen",
+   "fifteen",
+   "sixteen",
+   "fourteen"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-080",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "玩具與價錢",
+  "level": 2,
+  "text": "玩具店價目表：robot — fifteen dollars；ball — six dollars；doll — twelve dollars。Ben has twenty dollars. 他想買兩樣不同的玩具，而且錢要夠付。他可以買哪兩樣？",
+  "options": [
+   "a robot and a doll",
+   "a ball and a doll",
+   "a robot and a ball",
+   "two balls"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-081",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Ac-Ⅱ-3、B-Ⅱ-1",
+  "unit": "家人",
+  "level": 2,
+  "text": "Ben 說：My father has one sister. My mother has two brothers. They don't have other brothers or sisters. 下列何者是 Ben 的 aunts 和 uncles 人數？",
+  "options": [
+   "three uncles",
+   "one aunt and two uncles",
+   "two aunts and one uncle",
+   "three aunts"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en3-082",
+  "subject": "英語",
+  "grade": 3,
+  "code": "B-Ⅱ-1",
+  "unit": "Is it…? 簡答",
+  "level": 2,
+  "text": "桌上有四樣東西：a red apple、a red pen、a blue pen、a blue book。 A: Is it red?  B: No, it isn't.  A: Is it a pen?  B: No, it isn't. B 心裡想的是哪一樣東西？",
+  "options": [
+   "a blue pen",
+   "a red pen",
+   "a red apple",
+   "a blue book"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en3-083",
+  "subject": "英語",
+  "grade": 3,
+  "code": "Aa-Ⅱ-2、Ab-Ⅱ-4",
+  "unit": "字母拼字",
+  "level": 3,
+  "text": "猜一猜：我是一種動物，英文有三個字母。我的第一個字母在 pen 裡，但不在 ten 裡；我的最後一個字母在 bag 裡，但不在 bat 裡。我是誰？",
+  "options": [
+   "cat",
+   "dog",
+   "pig",
+   "bug"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-001",
   "subject": "英語",
   "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 1,
+  "text": "「45」的英文是？",
+  "options": [
+   "forty-five",
+   "fifty-four",
+   "fourteen",
+   "four-five"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-002",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 1,
+  "text": "thirty 加 sixty 等於？",
+  "options": [
+   "nineteen",
+   "eighty",
+   "ninety",
+   "seventy"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-003",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "星期",
+  "level": 1,
+  "text": "Today is Monday. Tomorrow is ___.",
+  "options": [
+   "Thursday",
+   "Sunday",
+   "Wednesday",
+   "Tuesday"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-004",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "星期",
+  "level": 1,
+  "text": "「星期六」的英文是？",
+  "options": [
+   "Friday",
+   "Sunday",
+   "Thursday",
+   "Saturday"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-005",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "天氣",
+  "level": 1,
+  "text": "A: How's the weather?  B: ___（下雨）",
+  "options": [
+   "It's sunny.",
+   "It's rainy.",
+   "It's windy.",
+   "It's cloudy."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-006",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "天氣",
+  "level": 1,
+  "text": "天氣很熱，可以怎麼說？",
+  "options": [
+   "It's cool.",
+   "It's cold.",
+   "It's hot.",
+   "It's snowy."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-007",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "時間 What time is it?",
+  "level": 1,
+  "text": "A: What time is it?  B: ___（7:30）",
+  "options": [
+   "It's seven thirty.",
+   "It's three seventy.",
+   "It's seven thirteen.",
+   "It's thirty seven."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-008",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "時間 What time is it?",
+  "level": 1,
+  "text": "「8:00」英文怎麼說？",
+  "options": [
+   "It's eight o'clock.",
+   "It's o'clock eight.",
+   "It's eight clock.",
+   "It's eighty o'clock."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-009",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "Do you like…? 簡答",
+  "level": 1,
+  "text": "A: Do you like noodles?  B: No, I ___.",
+  "options": [
+   "do",
+   "don't",
+   "can't",
+   "am not"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-010",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "喜好 I like…",
+  "level": 1,
   "text": "選出正確的句子：",
   "options": [
    "I likes dogs.",
@@ -1560,164 +4416,220 @@
   "answer": 3
  },
  {
+  "id": "en4-011",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "Can you…? 簡答",
+  "level": 1,
   "text": "A: Can you swim?  B: Yes, I ___.",
   "options": [
-   "can't",
    "can",
+   "can't",
    "do",
    "am"
   ],
-  "answer": 1
+  "answer": 0
  },
  {
+  "id": "en4-012",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "能力 I can/can't…",
+  "level": 1,
   "text": "「我不會騎腳踏車。」英文怎麼說？",
   "options": [
-   "I can ride a bike.",
    "I can't ride a bike.",
+   "I can ride a bike.",
    "I don't can ride a bike.",
    "I can't riding a bike."
   ],
-  "answer": 1
+  "answer": 0
  },
  {
+  "id": "en4-013",
   "subject": "英語",
   "grade": 4,
+  "code": "D-Ⅱ-1",
+  "unit": "運動",
+  "level": 1,
   "text": "哪一個是運動？",
   "options": [
    "hamburger",
    "Tuesday",
-   "basketball",
-   "rainy"
+   "rainy",
+   "basketball"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-014",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "食物",
+  "level": 1,
+  "text": "「漢堡」的英文是？",
+  "options": [
+   "hot dog",
+   "sandwich",
+   "hamburger",
+   "noodles"
   ],
   "answer": 2
  },
  {
+  "id": "en4-015",
   "subject": "英語",
   "grade": 4,
-  "text": "「漢堡」的英文是？",
+  "code": "Ab-Ⅱ-1",
+  "unit": "子音組合 sh/ch/th",
+  "level": 1,
+  "text": "哪個字有 sh 的音？",
   "options": [
-   "hot dog",
-   "hamburger",
-   "sandwich",
-   "noodles"
+   "chick",
+   "fish",
+   "three",
+   "cat"
   ],
   "answer": 1
  },
  {
+  "id": "en4-016",
   "subject": "英語",
   "grade": 4,
-  "text": "哪個字有 sh 的音？",
-  "options": [
-   "fish",
-   "chick",
-   "three",
-   "cat"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 4,
+  "code": "Ab-Ⅱ-1",
+  "unit": "子音組合 sh/ch/th",
+  "level": 1,
   "text": "哪個字有 ch 的音？",
   "options": [
    "mouth",
    "shoe",
-   "think",
-   "lunch"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "哪個字有 th 的音？",
-  "options": [
-   "tree",
-   "free",
-   "sheep",
-   "three"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "哪個字的母音和 cake 一樣（a_e）？",
-  "options": [
-   "game",
-   "cat",
-   "hat",
-   "cap"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "A: What do you like?  B: ___",
-  "options": [
-   "Yes, I do.",
-   "I'm fine.",
-   "I like milk.",
-   "It's milk."
+   "lunch",
+   "think"
   ],
   "answer": 2
  },
  {
+  "id": "en4-017",
   "subject": "英語",
   "grade": 4,
-  "text": "A: What day is it today?  B: ___",
+  "code": "Ab-Ⅱ-1",
+  "unit": "子音組合 sh/ch/th",
+  "level": 1,
+  "text": "哪個字有 th 的音？",
   "options": [
-   "It's sunny.",
-   "It's ten o'clock.",
-   "It's a cat.",
-   "It's Friday."
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "「72」的英文是？",
-  "options": [
-   "twenty-seven",
-   "seventy-two",
-   "seventy",
-   "seventeen"
+   "tree",
+   "three",
+   "sheep",
+   "free"
   ],
   "answer": 1
  },
  {
+  "id": "en4-018",
   "subject": "英語",
   "grade": 4,
-  "text": "「100」的英文是？",
+  "code": "Ab-Ⅱ-1",
+  "unit": "長母音 a_e",
+  "level": 1,
+  "text": "哪個字的母音和 cake 一樣（a_e）？",
   "options": [
-   "ten ten",
-   "one ten",
-   "one hundred",
-   "ten hundred"
+   "hat",
+   "cat",
+   "game",
+   "cap"
   ],
   "answer": 2
  },
  {
+  "id": "en4-019",
   "subject": "英語",
   "grade": 4,
-  "text": "fifty 減 twenty 等於？",
+  "code": "B-Ⅱ-1",
+  "unit": "What do you like?",
+  "level": 1,
+  "text": "A: What do you like?  B: ___",
   "options": [
-   "thirteen",
+   "I like milk.",
+   "I'm fine.",
+   "Yes, I do.",
+   "It's milk."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-020",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "What day is it today?",
+  "level": 1,
+  "text": "A: What day is it today?  B: ___",
+  "options": [
+   "It's sunny.",
+   "It's Friday.",
+   "It's a cat.",
+   "It's ten o'clock."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-021",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 1,
+  "text": "「72」的英文是？",
+  "options": [
+   "twenty-seven",
+   "seventeen",
    "seventy",
-   "forty",
-   "thirty"
+   "seventy-two"
   ],
   "answer": 3
  },
  {
+  "id": "en4-022",
   "subject": "英語",
   "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 1,
+  "text": "「100」的英文是？",
+  "options": [
+   "ten ten",
+   "one hundred",
+   "one ten",
+   "ten hundred"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-023",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 1,
+  "text": "fifty 減 twenty 等於？",
+  "options": [
+   "thirty",
+   "seventy",
+   "forty",
+   "thirteen"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-024",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "星期",
+  "level": 1,
   "text": "Today is Friday. Yesterday was ___.",
   "options": [
    "Thursday",
@@ -1728,20 +4640,28 @@
   "answer": 0
  },
  {
+  "id": "en4-025",
   "subject": "英語",
   "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "星期",
+  "level": 1,
   "text": "「星期三」的英文是？",
   "options": [
-   "Wednesday",
-   "Tuesday",
    "Thursday",
+   "Tuesday",
+   "Wednesday",
    "Monday"
   ],
-  "answer": 0
+  "answer": 2
  },
  {
+  "id": "en4-026",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "天氣",
+  "level": 1,
   "text": "下雪了，可以怎麼說？",
   "options": [
    "It's sunny.",
@@ -1752,32 +4672,44 @@
   "answer": 1
  },
  {
+  "id": "en4-027",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "天氣",
+  "level": 1,
   "text": "A: How's the weather?  B: ___（風很大）",
   "options": [
    "It's rainy.",
-   "It's windy.",
+   "It's warm.",
    "It's cloudy.",
-   "It's warm."
+   "It's windy."
   ],
-  "answer": 1
+  "answer": 3
  },
  {
+  "id": "en4-028",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "時間 What time is it?",
+  "level": 1,
   "text": "A: What time is it?  B: ___（9:15）",
   "options": [
    "It's nine fifty.",
-   "It's nine fifteen.",
+   "It's nineteen five.",
    "It's fifteen nine.",
-   "It's nineteen five."
+   "It's nine fifteen."
   ],
-  "answer": 1
+  "answer": 3
  },
  {
+  "id": "en4-029",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "時間 What time is it?",
+  "level": 1,
   "text": "It's twelve o'clock. 是幾點？",
   "options": [
    "2:00",
@@ -1788,8 +4720,12 @@
   "answer": 3
  },
  {
+  "id": "en4-030",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "Do you like…?",
+  "level": 1,
   "text": "A: ___ you like soccer?  B: Yes, I do.",
   "options": [
    "Are",
@@ -1800,8 +4736,12 @@
   "answer": 1
  },
  {
+  "id": "en4-031",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "能力 I can…",
+  "level": 1,
   "text": "I can ___ fast.（我會跑得很快）",
   "options": [
    "run",
@@ -1812,20 +4752,28 @@
   "answer": 0
  },
  {
+  "id": "en4-032",
   "subject": "英語",
   "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "運動",
+  "level": 1,
   "text": "「足球」的英文是？",
   "options": [
    "baseball",
-   "tennis",
    "soccer",
+   "tennis",
    "basketball"
   ],
-  "answer": 2
+  "answer": 1
  },
  {
+  "id": "en4-033",
   "subject": "英語",
   "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "食物",
+  "level": 1,
   "text": "rice 的中文是？",
   "options": [
    "麵條",
@@ -1836,45 +4784,61 @@
   "answer": 2
  },
  {
+  "id": "en4-034",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "食物與飲料 I want…",
+  "level": 1,
   "text": "I'm thirsty. I want some ___.",
   "options": [
    "bread",
    "rice",
-   "cake",
-   "water"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "哪個字的結尾是 th 的音？",
-  "options": [
-   "fish",
-   "lunch",
-   "sing",
-   "mouth"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 4,
-  "text": "哪個字的開頭音和 shop 一樣？",
-  "options": [
-   "chair",
-   "sit",
-   "shirt",
-   "thin"
+   "water",
+   "cake"
   ],
   "answer": 2
  },
  {
+  "id": "en4-035",
   "subject": "英語",
   "grade": 4,
-  "text": "哪個字的 a 和其他三個發音不一樣？",
+  "code": "Ab-Ⅱ-1",
+  "unit": "子音組合 sh/ch/th",
+  "level": 1,
+  "text": "哪個字的結尾是 th 的音？",
+  "options": [
+   "mouth",
+   "lunch",
+   "sing",
+   "fish"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-036",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ab-Ⅱ-1",
+  "unit": "子音組合 sh/ch/th",
+  "level": 1,
+  "text": "哪個字的開頭音和 shop 一樣？",
+  "options": [
+   "shirt",
+   "sit",
+   "chair",
+   "thin"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-037",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ab-Ⅱ-1",
+  "unit": "長母音 a_e",
+  "level": 1,
+  "text": "哪個字的 a 和其他三個發音「不」一樣？",
   "options": [
    "cat",
    "name",
@@ -1884,20 +4848,28 @@
   "answer": 0
  },
  {
+  "id": "en4-038",
   "subject": "英語",
   "grade": 4,
+  "code": "Ab-Ⅱ-1、Ab-Ⅱ-4",
+  "unit": "長母音 a_e、押韻",
+  "level": 1,
   "text": "哪個字和 cake 押韻？",
   "options": [
    "cat",
    "cook",
-   "kick",
-   "make"
+   "make",
+   "kick"
   ],
-  "answer": 3
+  "answer": 2
  },
  {
+  "id": "en4-039",
   "subject": "英語",
   "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "What do you want?",
+  "level": 1,
   "text": "A: What do you want?  B: ___",
   "options": [
    "Yes, I do.",
@@ -1908,20 +4880,828 @@
   "answer": 2
  },
  {
+  "id": "en4-040",
   "subject": "英語",
   "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "星期",
+  "level": 1,
   "text": "There are seven ___ in a week.",
   "options": [
-   "days",
-   "weeks",
    "hours",
+   "weeks",
+   "days",
    "years"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-041",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "時間 What time is it?",
+  "level": 2,
+  "text": "現在是 8:30，再過 15 分鐘上課。上課時間英文怎麼說？",
+  "options": [
+   "It's eight fifty-five.",
+   "It's eight fifteen.",
+   "It's nine forty-five.",
+   "It's eight forty-five."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-042",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "數字與動物（句子理解）",
+  "level": 2,
+  "text": "I have two dogs and three cats. How many animals do I have?",
+  "options": [
+   "three",
+   "two",
+   "five",
+   "six"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-043",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 2,
+  "text": "ninety 減 twenty-five 等於？",
+  "options": [
+   "sixty-five",
+   "fifty-five",
+   "seventy-five",
+   "sixty-four"
   ],
   "answer": 0
  },
  {
+  "id": "en4-044",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ab-Ⅱ-1",
+  "unit": "短母音",
+  "level": 2,
+  "text": "下面哪一組字的母音發音都一樣？",
+  "options": [
+   "cat, cup, map",
+   "sit, sun, pig",
+   "bed, pen, red",
+   "dog, box, bus"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-045",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "時間 What time is it?",
+  "level": 2,
+  "text": "A: What time is it?  B: It's six forty. 再過二十分鐘是幾點？",
+  "options": [
+   "It's six sixty.",
+   "It's seven o'clock.",
+   "It's six twenty.",
+   "It's eight o'clock."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-046",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "時間 What time is it?",
+  "level": 1,
+  "text": "Ann 的英語課 starts at eight fifteen. 上課時間是幾點幾分？",
+  "options": [
+   "8:50",
+   "8:05",
+   "8:15",
+   "5:08"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-047",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "星期",
+  "level": 2,
+  "text": "Today is Wednesday. The day after tomorrow is ___.（後天）",
+  "options": [
+   "Friday",
+   "Saturday",
+   "Thursday",
+   "Monday"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-048",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "星期",
+  "level": 2,
+  "text": "Ben 說：I have soccer class on Tuesday and Thursday. 下列哪一天 Ben 有足球課？",
+  "options": [
+   "星期四",
+   "星期一",
+   "星期六",
+   "星期三"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-049",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "天氣",
+  "level": 2,
+  "text": "It's cold and snowy today. 下列哪一件事最適合做？",
+  "options": [
+   "去海邊游泳",
+   "穿上厚外套",
+   "穿短袖短褲",
+   "開電風扇吹"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-050",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "天氣",
+  "level": 2,
+  "text": "A: How's the weather?  B: It's sunny and hot.  A: Let's ___.",
+  "options": [
+   "make a snowman",
+   "go swimming",
+   "wear a coat",
+   "drink hot soup"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-051",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 2,
+  "text": "一本書 eighty 元，一枝筆 fifteen 元。兩樣一共多少元？",
+  "options": [
+   "eighty-five",
+   "sixty-five",
+   "ninety-five",
+   "ninety"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-052",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 2,
+  "text": "下列哪一個數字最大？",
+  "options": [
+   "thirty-nine",
+   "thirteen",
+   "ninety",
+   "ninety-three"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-053",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "Can you…? 簡答",
+  "level": 2,
+  "text": "A: Can your sister ride a bike?  B: ___（她會）",
+  "options": [
+   "No, she can't.",
+   "Yes, I can.",
+   "Yes, she does.",
+   "Yes, she can."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-054",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "運動",
+  "level": 1,
+  "text": "Ken 喜歡用腳踢球、把球踢進球門的運動。Ken 喜歡哪一種運動？",
+  "options": [
+   "soccer",
+   "basketball",
+   "baseball",
+   "tennis"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-055",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "食物與飲料 I want…",
+  "level": 1,
+  "text": "I'm hungry. I want some ___.（選最適合的）",
+  "options": [
+   "water",
+   "bread",
+   "juice",
+   "milk"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-056",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "食物與飲料 I want…",
+  "level": 2,
+  "text": "A: What do you want?  B: I want ___ egg and ___ bananas.（一顆蛋、兩根香蕉）",
+  "options": [
+   "a, two",
+   "an, a",
+   "an, two",
+   "a, an"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-057",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ab-Ⅱ-1",
+  "unit": "子音組合 sh/ch/th",
+  "level": 2,
+  "text": "下列哪一組字的開頭音都一樣？",
+  "options": [
+   "chair, shoe, ship",
+   "ship, shoe, sheep",
+   "three, tree, thin",
+   "chick, cheese, ship"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-058",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ab-Ⅱ-4",
+  "unit": "長母音 a_e",
+  "level": 2,
+  "text": "在 tap 的後面加上 e，變成 tape。字中 a 的讀音會怎麼改變？",
+  "options": [
+   "還是和 cat 的 a 一樣",
+   "變成和字母 A 的名稱一樣",
+   "變成和 car 的 ar 一樣",
+   "要多唸出 e 的聲音"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-059",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3、B-Ⅱ-1",
+  "unit": "職業",
+  "level": 1,
+  "text": "A: What does your uncle do?  B: He's a ___. He works in a restaurant and makes noodles and fried rice for people.",
+  "options": [
+   "nurse",
+   "driver",
+   "cook",
+   "farmer"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-060",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "位置",
+  "level": 1,
+  "text": "Amy 的球不在箱子裡面，而是在箱子下面。下列哪一句正確？",
+  "options": [
+   "The ball is in the box.",
+   "The ball is on the box.",
+   "The box is under the ball.",
+   "The ball is under the box."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-061",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "家人稱謂",
+  "level": 2,
+  "text": "My mother's brother is my ___.",
+  "options": [
+   "grandfather",
+   "aunt",
+   "cousin",
+   "uncle"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-062",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "時間 What time is it?",
+  "level": 2,
+  "text": "下列哪一個時間比 seven thirty 早？",
+  "options": [
+   "seven fifteen",
+   "seven forty",
+   "eight o'clock",
+   "seven fifty"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-063",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "星期",
+  "level": 1,
+  "text": "Ben 星期一到星期五要上學。下列哪一天 Ben「不用」上學？",
+  "options": [
+   "Monday",
+   "Thursday",
+   "Saturday",
+   "Friday"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-064",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "能力 I can/can't…",
+  "level": 2,
+  "text": "Amy can sing, but she can't dance. 下列何者正確？",
+  "options": [
+   "Amy 會唱歌",
+   "Amy 不會唱歌",
+   "Amy 又唱又跳",
+   "Amy 會跳舞"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-065",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3、D-Ⅱ-1",
+  "unit": "星期",
+  "level": 2,
+  "text": "Amy 的課表：Monday 鋼琴、Wednesday 游泳、Friday 鋼琴、Saturday 游泳。Amy 在 Tuesday 的後一天上什麼課？",
+  "options": [
+   "足球",
+   "鋼琴",
+   "沒有課",
+   "游泳"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-066",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "時間 What time is it?",
+  "level": 2,
+  "text": "The movie starts at three forty-five. It is two hours long. 電影幾點結束？",
+  "options": [
+   "five fifteen",
+   "six forty-five",
+   "four forty-five",
+   "five forty-five"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-067",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 1,
+  "text": "找規律：twenty-five, thirty, thirty-five, ___",
+  "options": [
+   "thirty-six",
+   "forty-five",
+   "fifty",
+   "forty"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-068",
+  "subject": "英語",
+  "grade": 4,
+  "code": "D-Ⅱ-1",
+  "unit": "字詞類比",
+  "level": 2,
+  "text": "hot : cold = big : ___",
+  "options": [
+   "tall",
+   "long",
+   "fat",
+   "small"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-069",
+  "subject": "英語",
+  "grade": 4,
+  "code": "D-Ⅱ-1",
+  "unit": "星期",
+  "level": 1,
+  "text": "下列哪一個字和其他三個「不」同類？",
+  "options": [
+   "Monday",
+   "sunny",
+   "Sunday",
+   "Friday"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-070",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、D-Ⅱ-1",
+  "unit": "時間 What time is it?",
+  "level": 2,
+  "text": "It's eleven fifty in the morning. Ben is hungry. It's almost time for ___.",
+  "options": [
+   "lunch",
+   "breakfast",
+   "dinner",
+   "bed"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-071",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "能力 I can…",
+  "level": 1,
+  "text": "下列哪一個字可以同時填進兩個空格？ Let's ___ basketball after school.／I can ___ the piano.",
+  "options": [
+   "ride",
+   "play",
+   "go",
+   "have"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-072",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "喜好 I like…",
+  "level": 2,
+  "text": "Ann: I like baseball.  Tom: Me too. I don't like tennis.  Kim: I like tennis. 誰喜歡棒球？",
+  "options": [
+   "Ann 和 Kim",
+   "只有 Ann",
+   "只有 Kim",
+   "Ann 和 Tom"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-073",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 2,
+  "text": "Sam 從星期一到星期五，每天跑步 twenty 分鐘。Sam 一週一共跑幾分鐘？",
+  "options": [
+   "one hundred and forty",
+   "eighty",
+   "twenty-five",
+   "one hundred"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-074",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Aa-Ⅱ-2",
+  "unit": "字母大小寫",
+  "level": 1,
+  "text": "下列哪一個句子，大小寫都寫對了？",
+  "options": [
+   "I like Monday.",
+   "i like Monday.",
+   "I like monday.",
+   "I Like monday."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-075",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-1",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說：Turn to page twenty-five. 你要怎麼做？",
+  "options": [
+   "翻到第 52 頁",
+   "翻到第 20 頁",
+   "翻到第 5 頁",
+   "翻到第 25 頁"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-076",
+  "subject": "英語",
+  "grade": 4,
+  "code": "C-Ⅱ-2",
+  "unit": "節慶",
+  "level": 1,
+  "text": "On December 25, children get gifts from Santa Claus. What holiday is it?",
+  "options": [
+   "Halloween",
+   "Easter",
+   "Christmas",
+   "Chinese New Year"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-077",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-2、C-Ⅱ-1",
+  "unit": "生活用語",
+  "level": 1,
+  "text": "A: Excuse me. Is this your eraser?  B: Yes, it is. ___",
+  "options": [
+   "You're welcome.",
+   "Thank you.",
+   "I'm sorry.",
+   "Excuse me."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-078",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ab-Ⅱ-2",
+  "unit": "音節",
+  "level": 1,
+  "text": "下列哪一個字有三個音節？",
+  "options": [
+   "apple",
+   "tiger",
+   "banana",
+   "pencil"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-079",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "星期",
+  "level": 2,
+  "text": "Ben's week: Monday — piano; Tuesday — swimming; Wednesday — piano; Thursday — soccer; Friday — swimming. Ben says, \"I have piano class today, and I have soccer tomorrow.\" What day is it today?",
+  "options": [
+   "Tuesday",
+   "Wednesday",
+   "Monday",
+   "Thursday"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-080",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "能力 I can/can't…",
+  "level": 3,
+  "text": "Amy, Ben, Cathy and Dan each like one sport: soccer, basketball, tennis or swimming. They all like different sports. Ben likes soccer. Amy can't swim, and she doesn't like tennis. Cathy can't swim. Who likes swimming?",
+  "options": [
+   "Cathy",
+   "Dan",
+   "Ben",
+   "Amy"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-081",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3",
+  "unit": "數字21-100",
+  "level": 2,
+  "text": "找規律：one, four, nine, sixteen, ___",
+  "options": [
+   "twenty-one",
+   "thirty-six",
+   "twenty-five",
+   "twenty-three"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-082",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "喜好 I like…",
+  "level": 2,
+  "text": "Ken: Do you like hot dogs, Amy?  Amy: No, I don't. I like hamburgers.  Ken: Me, too. But my sister likes hot dogs.  Amy: My brother likes them, too. Who likes hot dogs?",
+  "options": [
+   "Ken and Ken's sister",
+   "Amy and Amy's brother",
+   "Ken's sister and Amy's brother",
+   "Ken's brother and Amy's sister"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en4-083",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "位置",
+  "level": 3,
+  "text": "There are four boxes in a row: a red box, a blue box, a yellow box and a green box. The green box is at the right end. The yellow box is next to the green box. The red box is not next to the yellow box. Which box is at the left end?",
+  "options": [
+   "the red box",
+   "the green box",
+   "the yellow box",
+   "the blue box"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-084",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "食物與價錢",
+  "level": 2,
+  "text": "Menu: hamburger — sixty dollars; hot dog — forty-five dollars; cola — twenty dollars; juice — twenty-five dollars. Ben has one hundred dollars. Which can he buy?",
+  "options": [
+   "a hamburger, a cola and a juice",
+   "a hot dog, a cola and a juice",
+   "two hot dogs and a juice",
+   "a hamburger and a hot dog"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-085",
+  "subject": "英語",
+  "grade": 4,
+  "code": "Ac-Ⅱ-3、B-Ⅱ-1",
+  "unit": "星期",
+  "level": 2,
+  "text": "Today is Tuesday. Amy's birthday is sixteen days from today. What day is Amy's birthday?",
+  "options": [
+   "Thursday",
+   "Wednesday",
+   "Friday",
+   "Sunday"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en4-086",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "能力 I can/can't…",
+  "level": 2,
+  "text": "Amy: Can you ride a bike, Ben?  Ben: Yes, I can. But I can't swim. Can you swim, Amy?  Amy: Yes, I can. But I can't ride a bike.  Ken: I can swim, and I can ride a bike, too. 根據對話，下列何者「不」正確？",
+  "options": [
+   "Amy can swim.",
+   "Amy can ride a bike.",
+   "Ben can ride a bike.",
+   "Ken can swim."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en4-089",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "天氣",
+  "level": 2,
+  "text": "Weather report: Monday — sunny, 30°C; Tuesday — rainy, 22°C; Wednesday — cloudy and windy, 18°C. Amy wants to fly a kite, and she doesn't want to get wet. 下列哪一句最合理？",
+  "options": [
+   "Amy should take an umbrella on Monday.",
+   "Amy should wear a coat on Monday.",
+   "Amy can fly a kite on Tuesday.",
+   "Amy can fly a kite on Wednesday."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-090",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "時間 What time is it?",
+  "level": 2,
+  "text": "Ben's class starts at ten fifteen. It takes him twenty minutes to walk to school. 他最晚要在幾點出門才不會遲到？",
+  "options": [
+   "ten o'clock",
+   "nine forty-five",
+   "ten thirty-five",
+   "nine fifty-five"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-091",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1",
+  "unit": "天氣、星期",
+  "level": 2,
+  "text": "Amy: It's cold and rainy today, so I can't play outside. Tomorrow is Saturday. Mom says it will be sunny tomorrow. 根據 Amy 的話，今天是星期幾？天氣如何？",
+  "options": [
+   "星期五，晴天",
+   "星期六，晴天",
+   "星期六，下雨",
+   "星期五，下雨"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en4-092",
+  "subject": "英語",
+  "grade": 4,
+  "code": "B-Ⅱ-1、Ac-Ⅱ-3",
+  "unit": "時間 What time is it?",
+  "level": 2,
+  "text": "A: What time is it?  B: It's three fifty.  A: Oh no! My piano class starts in ten minutes! A 的鋼琴課幾點開始？",
+  "options": [
+   "four ten",
+   "five o'clock",
+   "four o'clock",
+   "three forty"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-001",
   "subject": "英語",
   "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "月份",
+  "level": 1,
   "text": "The first month of the year is ___.",
   "options": [
    "June",
@@ -1932,20 +5712,28 @@
   "answer": 3
  },
  {
+  "id": "en5-002",
   "subject": "英語",
   "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "月份",
+  "level": 1,
   "text": "「十二月」的英文是？",
   "options": [
    "November",
    "October",
-   "September",
-   "December"
+   "December",
+   "September"
   ],
-  "answer": 3
+  "answer": 2
  },
  {
+  "id": "en5-003",
   "subject": "英語",
   "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "月份",
+  "level": 1,
   "text": "「八月」的英文是？",
   "options": [
    "August",
@@ -1956,44 +5744,60 @@
   "answer": 0
  },
  {
+  "id": "en5-004",
   "subject": "英語",
   "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "序數",
+  "level": 1,
   "text": "「第三」的英文是？",
   "options": [
-   "third",
+   "thirteenth",
    "three",
    "thirty",
-   "thirteenth"
+   "third"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-005",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "日期與序數",
+  "level": 1,
+  "text": "My birthday is on May ___.（5日）",
+  "options": [
+   "fifth",
+   "five",
+   "fiveth",
+   "fifteen"
   ],
   "answer": 0
  },
  {
+  "id": "en5-006",
   "subject": "英語",
   "grade": 5,
-  "text": "My birthday is on May ___.（5日）",
-  "options": [
-   "five",
-   "fifth",
-   "fiveth",
-   "fifteen"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "職業",
+  "level": 1,
   "text": "在醫院幫病人看病的人是？",
   "options": [
-   "farmer",
-   "cook",
    "doctor",
+   "cook",
+   "farmer",
    "driver"
   ],
-  "answer": 2
+  "answer": 0
  },
  {
+  "id": "en5-007",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "職業 What does…do?",
+  "level": 1,
   "text": "A: What does your mother do?  B: ___",
   "options": [
    "She's fine.",
@@ -2004,44 +5808,60 @@
   "answer": 2
  },
  {
+  "id": "en5-008",
   "subject": "英語",
   "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "地點",
+  "level": 1,
   "text": "「郵局」的英文是？",
   "options": [
    "police station",
-   "hospital",
+   "post office",
    "bookstore",
-   "post office"
+   "hospital"
   ],
-  "answer": 3
+  "answer": 1
  },
  {
+  "id": "en5-009",
   "subject": "英語",
   "grade": 5,
+  "code": "Ac-Ⅲ-4、D-Ⅲ-3",
+  "unit": "地點",
+  "level": 1,
   "text": "想買書，要去哪裡？",
   "options": [
    "zoo",
-   "hospital",
    "bookstore",
+   "hospital",
    "park"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-010",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "現在進行式",
+  "level": 1,
+  "text": "Look! The boy ___ basketball.",
+  "options": [
+   "plays",
+   "play",
+   "is playing",
+   "are playing"
   ],
   "answer": 2
  },
  {
+  "id": "en5-011",
   "subject": "英語",
   "grade": 5,
-  "text": "Look! The boy ___ basketball.",
-  "options": [
-   "is playing",
-   "play",
-   "plays",
-   "are playing"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "現在進行式",
+  "level": 1,
   "text": "A: What are you doing?  B: ___",
   "options": [
    "I'm reading a book.",
@@ -2052,140 +5872,188 @@
   "answer": 0
  },
  {
+  "id": "en5-012",
   "subject": "英語",
   "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "現在進行式",
+  "level": 1,
   "text": "They ___ singing now.",
   "options": [
    "is",
-   "are",
    "am",
-   "be"
+   "are",
+   "was"
   ],
-  "answer": 1
+  "answer": 2
  },
  {
+  "id": "en5-013",
   "subject": "英語",
   "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "There is/are",
+  "level": 1,
   "text": "There ___ two cats on the bed.",
   "options": [
    "is",
    "am",
-   "are",
-   "be"
+   "has",
+   "are"
   ],
-  "answer": 2
+  "answer": 3
  },
  {
+  "id": "en5-014",
   "subject": "英語",
   "grade": 5,
-  "text": "選出正確的句子：",
+  "code": "Ad-Ⅲ-2",
+  "unit": "There is/are",
+  "level": 1,
+  "text": "選出正確的句子（我家附近有一座公園）：",
   "options": [
-   "There are a park near my home.",
    "There is a park near my home.",
+   "There are a park near my home.",
    "There is two parks near my home.",
    "There are park near my home."
   ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 5,
-  "text": "___ are my shoes.（這些）",
-  "options": [
-   "These",
-   "This",
-   "That",
-   "It"
-  ],
   "answer": 0
  },
  {
+  "id": "en5-015",
   "subject": "英語",
   "grade": 5,
-  "text": "Look at ___ bird in the tree.（那隻）",
+  "code": "Ad-Ⅲ-2",
+  "unit": "指示代名詞 these/those",
+  "level": 1,
+  "text": "___ are my shoes.（這些）",
   "options": [
-   "those",
-   "these",
-   "this",
-   "that"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 5,
-  "text": "A: Is that your cap?  B: ___",
-  "options": [
-   "Yes, they are.",
-   "No, it is.",
-   "Yes, it is.",
-   "Yes, I am."
+   "That",
+   "This",
+   "These",
+   "It"
   ],
   "answer": 2
  },
  {
+  "id": "en5-016",
   "subject": "英語",
   "grade": 5,
-  "text": "哪個字的母音和 bike 一樣（i_e）？",
+  "code": "Ad-Ⅲ-2",
+  "unit": "指示代名詞 this/that",
+  "level": 1,
+  "text": "Look at ___ bird in the tree.（那隻）",
   "options": [
-   "fish",
-   "big",
-   "sit",
-   "five"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 5,
-  "text": "哪個字的 ow 和 cow 的音一樣？",
-  "options": [
-   "snow",
-   "how",
-   "slow",
-   "yellow"
+   "those",
+   "that",
+   "this",
+   "these"
   ],
   "answer": 1
  },
  {
+  "id": "en5-017",
   "subject": "英語",
   "grade": 5,
-  "text": "哪個字的母音和 tree 一樣？",
+  "code": "B-Ⅲ-2",
+  "unit": "Is that…? 簡答",
+  "level": 1,
+  "text": "A: Is that your cap?  B: ___",
   "options": [
-   "ship",
-   "sheep",
-   "bed",
-   "bag"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 5,
-  "text": "A: Does she like tea?  B: ___（是的）",
-  "options": [
-   "Yes, she does.",
-   "Yes, she is.",
-   "Yes, she do.",
-   "No, she doesn't."
+   "Yes, it is.",
+   "No, it is.",
+   "Yes, they are.",
+   "Yes, I am."
   ],
   "answer": 0
  },
  {
+  "id": "en5-018",
   "subject": "英語",
   "grade": 5,
+  "code": "Ab-Ⅲ-1",
+  "unit": "長母音 i_e",
+  "level": 1,
+  "text": "哪個字的母音和 bike 一樣（i_e）？",
+  "options": [
+   "fish",
+   "five",
+   "sit",
+   "big"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-019",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ab-Ⅲ-1",
+  "unit": "字母組合 ow",
+  "level": 1,
+  "text": "哪個字的 ow 和 cow 的音一樣？",
+  "options": [
+   "snow",
+   "slow",
+   "how",
+   "yellow"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-020",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ab-Ⅲ-1",
+  "unit": "長母音 ee",
+  "level": 1,
+  "text": "哪個字的母音和 tree 一樣？",
+  "options": [
+   "ship",
+   "bed",
+   "sheep",
+   "bag"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-021",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "Does she like…? 簡答",
+  "level": 1,
+  "text": "A: Does she like tea?  B: ___（是的）",
+  "options": [
+   "Yes, she is.",
+   "Yes, she does.",
+   "Yes, she do.",
+   "No, she doesn't."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-022",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "第三人稱單數 Does…?",
+  "level": 1,
   "text": "___ he like cola?",
   "options": [
    "Are",
    "Do",
-   "Does",
-   "Is"
+   "Is",
+   "Does"
   ],
-  "answer": 2
+  "answer": 3
  },
  {
+  "id": "en5-023",
   "subject": "英語",
   "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "第三人稱單數動詞",
+  "level": 1,
   "text": "「He like milk.」的正確寫法是？",
   "options": [
    "He is like milk.",
@@ -2196,20 +6064,28 @@
   "answer": 3
  },
  {
+  "id": "en5-024",
   "subject": "英語",
   "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "How many…? 名詞複數",
+  "level": 1,
   "text": "How many ___ (orange) do you need?",
   "options": [
-   "oranges",
-   "an orange",
    "orange",
+   "an orange",
+   "oranges",
    "orangees"
   ],
-  "answer": 0
+  "answer": 2
  },
  {
+  "id": "en5-025",
   "subject": "英語",
   "grade": 5,
+  "code": "Ad-Ⅲ-2、B-Ⅲ-2",
+  "unit": "How many…? 名詞複數",
+  "level": 1,
   "text": "A: How many books do you have?  B: ___（三本）",
   "options": [
    "I have three book.",
@@ -2220,44 +6096,60 @@
   "answer": 2
  },
  {
+  "id": "en5-026",
   "subject": "英語",
   "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "星期",
+  "level": 1,
   "text": "Sunday 的下一天是？",
   "options": [
    "Saturday",
    "Friday",
-   "Monday",
-   "Tuesday"
+   "Tuesday",
+   "Monday"
   ],
-  "answer": 2
+  "answer": 3
  },
  {
+  "id": "en5-027",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "作息時間 What time do you…?",
+  "level": 1,
   "text": "A: What time do you go to bed?  B: ___（九點半）",
   "options": [
-   "I go to bed at ten thirty.",
    "I go to bed at nine thirty.",
+   "I go to bed at ten thirty.",
    "I go to bed on nine thirty.",
    "I go to bed at nine thirteen."
   ],
-  "answer": 1
+  "answer": 0
  },
  {
+  "id": "en5-028",
   "subject": "英語",
   "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "天氣",
+  "level": 1,
   "text": "「晴朗的」天氣，英文是？",
   "options": [
-   "windy",
-   "rainy",
    "sunny",
+   "rainy",
+   "windy",
    "cloudy"
   ],
-  "answer": 2
+  "answer": 0
  },
  {
+  "id": "en5-029",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "天氣",
+  "level": 1,
   "text": "A: How's the weather today?  B: ___（下雨）",
   "options": [
    "It's sunny.",
@@ -2268,20 +6160,28 @@
   "answer": 3
  },
  {
+  "id": "en5-030",
   "subject": "英語",
   "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "科目",
+  "level": 1,
   "text": "「自然科」的英文是？",
   "options": [
-   "science",
+   "math",
    "social studies",
    "music",
-   "math"
+   "science"
   ],
-  "answer": 0
+  "answer": 3
  },
  {
+  "id": "en5-031",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "科目 favorite subject",
+  "level": 1,
   "text": "A: What's his favorite subject?  B: ___（音樂）",
   "options": [
    "His favorite subject is math.",
@@ -2292,8 +6192,12 @@
   "answer": 2
  },
  {
+  "id": "en5-032",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "Where are you going?",
+  "level": 1,
   "text": "I'm going ___ the bookstore.",
   "options": [
    "at",
@@ -2304,20 +6208,28 @@
   "answer": 1
  },
  {
+  "id": "en5-033",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "Where are you going?",
+  "level": 1,
   "text": "A: Where are you going?  B: ___（圖書館）",
   "options": [
-   "I'm going to the library.",
-   "I'm going to the park.",
    "I'm going to the bookstore.",
+   "I'm going to the park.",
+   "I'm going to the library.",
    "I'm going at the library."
   ],
-  "answer": 0
+  "answer": 2
  },
  {
+  "id": "en5-034",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "交通方式",
+  "level": 1,
   "text": "We can go there ___ foot.",
   "options": [
    "in",
@@ -2328,32 +6240,44 @@
   "answer": 1
  },
  {
+  "id": "en5-035",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "交通方式",
+  "level": 1,
   "text": "I go to school ___ bus.",
   "options": [
    "in",
-   "by",
+   "with",
    "at",
-   "with"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 5,
-  "text": "How much ___ the shoes?",
-  "options": [
-   "is",
-   "be",
-   "am",
-   "are"
+   "by"
   ],
   "answer": 3
  },
  {
+  "id": "en5-036",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "購物 How much is/are…?",
+  "level": 1,
+  "text": "How much ___ the shoes?",
+  "options": [
+   "is",
+   "are",
+   "does",
+   "do"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-037",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "數字百位",
+  "level": 1,
   "text": "350 的英文是？",
   "options": [
    "thirty-five",
@@ -2364,44 +6288,60 @@
   "answer": 1
  },
  {
+  "id": "en5-038",
   "subject": "英語",
   "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "所有格 's",
+  "level": 1,
   "text": "This is ___ (Amy) bag.",
   "options": [
-   "Amy",
+   "Amy's",
    "Amys'",
    "Amys",
-   "Amy's"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 5,
-  "text": "Whose shoes ___ they?",
-  "options": [
-   "is",
-   "am",
-   "do",
-   "are"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 5,
-  "text": "She is ___ (sleep).",
-  "options": [
-   "sleeping",
-   "sleeps",
-   "sleep",
-   "sleepping"
+   "Amy"
   ],
   "answer": 0
  },
  {
+  "id": "en5-039",
   "subject": "英語",
   "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "Whose…?",
+  "level": 1,
+  "text": "Whose shoes ___ they?",
+  "options": [
+   "is",
+   "does",
+   "are",
+   "do"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-040",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "現在進行式",
+  "level": 1,
+  "text": "She is ___ (sleep).",
+  "options": [
+   "sleepping",
+   "sleeps",
+   "sleep",
+   "sleeping"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-041",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "身體不適 What's wrong?",
+  "level": 1,
   "text": "A: What's wrong?  B: ___（牙痛）",
   "options": [
    "I have a stomachache.",
@@ -2412,8 +6352,12 @@
   "answer": 2
  },
  {
+  "id": "en5-042",
   "subject": "英語",
   "grade": 5,
+  "code": "Ab-Ⅲ-1",
+  "unit": "長母音 a",
+  "level": 1,
   "text": "cake、rain、play 中的 a，都發什麼音？",
   "options": [
    "和 car 的 ar 一樣",
@@ -2424,20 +6368,764 @@
   "answer": 1
  },
  {
+  "id": "en5-043",
   "subject": "英語",
   "grade": 5,
+  "code": "Ab-Ⅲ-1",
+  "unit": "子音組合 sh/ch",
+  "level": 1,
   "text": "sheep、chair、ship 中，哪兩個字的開頭發音相同？",
   "options": [
-   "sheep 和 ship",
-   "sheep 和 chair",
    "三個字都相同",
+   "sheep 和 chair",
+   "sheep 和 ship",
    "chair 和 ship"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-044",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "現在進行式",
+  "level": 1,
+  "text": "Look! The children ___ in the pool.",
+  "options": [
+   "is swimming",
+   "are swiming",
+   "are swimming",
+   "were swimming"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-045",
+  "subject": "英語",
+  "grade": 5,
+  "code": "C-Ⅲ-2、Ac-Ⅲ-4",
+  "unit": "日期與序數",
+  "level": 1,
+  "text": "Christmas is on December ___.（25日）",
+  "options": [
+   "twenty-fifth",
+   "twenty-five",
+   "twentieth-fifth",
+   "twenty-fiveth"
   ],
   "answer": 0
  },
  {
+  "id": "en5-046",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "購物 How much is/are…?",
+  "level": 2,
+  "text": "A: How much are the socks?  B: ___（120元）",
+  "options": [
+   "They're one hundred and twenty dollars.",
+   "It's one hundred and twenty dollars.",
+   "They're one hundred and twenty-two dollars.",
+   "They're one hundred and twenty dollar."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-047",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ae-Ⅲ-1、D-Ⅲ-3",
+  "unit": "身體不適 What's wrong?、閱讀理解",
+  "level": 2,
+  "text": "Amy has a fever. She can't go to school today. 根據短文，Amy 今天最可能在哪裡？",
+  "options": [
+   "at school",
+   "at home",
+   "at the bookstore",
+   "at the park"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-048",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、Ac-Ⅲ-4",
+  "unit": "科目 favorite subject",
+  "level": 2,
+  "text": "Amy 的課表：Monday — math, PE；Tuesday — English, music；Wednesday — science, PE。Which sentence is true?",
+  "options": [
+   "Amy has PE on Tuesday.",
+   "Amy has science on Monday.",
+   "Amy has math on Wednesday.",
+   "Amy has music on Tuesday."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-049",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-2、B-Ⅲ-2",
+  "unit": "交通方式",
+  "level": 2,
+  "text": "A: How can we get to the night market?  B: ___",
+  "options": [
+   "We can go on bike.",
+   "We can by bike go.",
+   "We go by a bike.",
+   "We can go by bike."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-050",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "Where are you going?",
+  "level": 2,
+  "text": "A: Where are you going?  B: I'm going to the ___. I want to buy some bread.",
+  "options": [
+   "hospital",
+   "bakery",
+   "post office",
+   "library"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-051",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "身體不適 What's wrong?",
+  "level": 2,
+  "text": "A: What's wrong?  B: I have a cold. 下列哪一個最可能是 B 的情況？",
+  "options": [
+   "牙齒痛得厲害",
+   "腳踝扭傷了",
+   "肚子餓得難受",
+   "流鼻水又咳嗽"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-052",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "Whose…?",
+  "level": 2,
+  "text": "A: Is this your pencil?  B: Yes, it's ___.",
+  "options": [
+   "mine",
+   "yours",
+   "my",
+   "me"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-053",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、Ac-Ⅲ-4",
+  "unit": "購物 How much is/are…?",
+  "level": 2,
+  "text": "價目表：T-shirt 250 dollars；cap 180 dollars。A: How much is the cap?  B: ___",
+  "options": [
+   "It's one hundred and eighty dollars.",
+   "It's one hundred and eighteen dollars.",
+   "They're one hundred and eighty dollars.",
+   "It's two hundred and fifty dollars."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-054",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-2、B-Ⅲ-2",
+  "unit": "現在進行式",
+  "level": 2,
+  "text": "A: Is your brother sleeping?  B: No, he isn't. He's ___ in the kitchen.",
+  "options": [
+   "cooking",
+   "cook",
+   "sleeping",
+   "cooks"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-055",
+  "subject": "英語",
+  "grade": 5,
+  "code": "C-Ⅲ-2",
+  "unit": "節慶",
+  "level": 2,
+  "text": "On this day, people plant trees and pick up trash. They want to keep our planet clean. What day is it?",
+  "options": [
+   "Mother's Day",
+   "Teacher's Day",
+   "Earth Day",
+   "Moon Festival"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-056",
+  "subject": "英語",
+  "grade": 5,
+  "code": "C-Ⅲ-2",
+  "unit": "節慶",
+  "level": 2,
+  "text": "We eat rice dumplings on this holiday. It comes in early summer. What holiday is it?",
+  "options": [
+   "Moon Festival",
+   "Dragon Boat Festival",
+   "Lantern Festival",
+   "Chinese New Year"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-057",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-2、B-Ⅲ-2",
+  "unit": "There is/are",
+  "level": 2,
+  "text": "There are three pens and a ruler on the desk. How many things are there on the desk?",
+  "options": [
+   "Three.",
+   "Five.",
+   "One.",
+   "Four."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-058",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "日期與序數",
+  "level": 2,
+  "text": "Today is May thirty-first. Tomorrow is ___.",
+  "options": [
+   "June first",
+   "June thirty-first",
+   "May thirty-second",
+   "May first"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-059",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-1、D-Ⅲ-3",
+  "unit": "校園標示",
+  "level": 2,
+  "text": "圖書館門口的牌子寫著：OPEN 9:00 a.m.–5:00 p.m., CLOSED on Mondays. 下列哪一個時間可以進圖書館？",
+  "options": [
+   "星期一上午十點",
+   "星期三晚上六點",
+   "星期二上午十點",
+   "星期五上午八點"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-060",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ab-Ⅲ-2",
+  "unit": "重音",
+  "level": 1,
+  "text": "下列哪一個字的重音在第二個音節？",
+  "options": [
+   "apple",
+   "banana",
+   "tiger",
+   "pencil"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-061",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-1",
+  "unit": "標點符號",
+  "level": 1,
+  "text": "下列哪一句的標點符號用法正確？",
+  "options": [
+   "Where are you going.",
+   "Where, are you going?",
+   "Where are you, going?",
+   "Where are you going?"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-062",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-1、D-Ⅲ-3",
+  "unit": "校園標示",
+  "level": 2,
+  "text": "告示：School Sports Day — Day: Saturday; Time: 8:00 a.m.–12:00 p.m.; Place: the playground; Bring: water and a cap. 根據告示，下列何者「不」正確？",
+  "options": [
+   "It is on Sunday.",
+   "Bring a cap.",
+   "It starts at eight.",
+   "It's on the playground."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-063",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "Where are you going?",
+  "level": 2,
+  "text": "Amy: I'm going to the park.  Ben: I'm going to the library.  Cathy: Me too.  Dan: I'm going to the park with Amy. 誰要去圖書館？",
+  "options": [
+   "Ben and Cathy",
+   "Amy and Dan",
+   "Amy and Cathy",
+   "Ben and Dan"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-064",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ad-Ⅲ-2",
+  "unit": "Does he like…?",
+  "level": 2,
+  "text": "Tom ___ dogs, but he ___ like cats.",
+  "options": [
+   "like, don't",
+   "likes, doesn't",
+   "likes, don't",
+   "like, doesn't"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-065",
+  "subject": "英語",
+  "grade": 5,
+  "code": "C-Ⅲ-2、Ac-Ⅲ-4",
+  "unit": "日期與序數",
+  "level": 2,
+  "text": "Ben: My birthday is one day after Christmas. When is Ben's birthday?",
+  "options": [
+   "December 26th",
+   "December 24th",
+   "December 25th",
+   "January 1st"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-066",
+  "subject": "英語",
+  "grade": 5,
+  "code": "D-Ⅲ-1",
+  "unit": "字詞類比",
+  "level": 2,
+  "text": "breakfast : morning = dinner : ___",
+  "options": [
+   "afternoon",
+   "evening",
+   "lunch",
+   "noon"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-067",
+  "subject": "英語",
+  "grade": 5,
+  "code": "D-Ⅲ-1",
+  "unit": "字詞類比",
+  "level": 2,
+  "text": "doctor : hospital = teacher : ___",
+  "options": [
+   "student",
+   "book",
+   "bookstore",
+   "school"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-068",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、Ac-Ⅲ-4",
+  "unit": "作息時間 What time do you…?",
+  "level": 2,
+  "text": "Ben's bus leaves at seven fifty. He gets to school at eight fifteen. How long is the bus ride?",
+  "options": [
+   "twenty-five minutes",
+   "thirty-five minutes",
+   "fifteen minutes",
+   "sixty-five minutes"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-069",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "購物 How much is/are…?",
+  "level": 3,
+  "text": "A: How much are the socks?  B: They're ninety dollars a pair.  A: I want two pairs. A 付了兩百元，可以找回多少元？",
+  "options": [
+   "one hundred and ten dollars",
+   "twenty dollars",
+   "ninety dollars",
+   "one hundred and eighty dollars"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-070",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ab-Ⅲ-1、Ab-Ⅲ-5",
+  "unit": "長母音 a",
+  "level": 2,
+  "text": "下列哪一組的兩個字，母音發音相同、拼法卻不同？",
+  "options": [
+   "ship, sheep",
+   "rain, cake",
+   "cat, cake",
+   "bed, bee"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-071",
+  "subject": "英語",
+  "grade": 5,
+  "code": "D-Ⅲ-2",
+  "unit": "故事排序",
+  "level": 2,
+  "text": "把句子排成合理的順序：① He puts on his shoes. ② Ben wakes up. ③ He walks out of the door. ④ He gets out of bed.",
+  "options": [
+   "④②①③",
+   "②①④③",
+   "②④③①",
+   "②④①③"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-072",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "天氣",
+  "level": 2,
+  "text": "Mom: Take your umbrella.  Ben: But it's sunny now.  Mom: The weather report says \"rainy in the afternoon.\" 媽媽為什麼要 Ben 帶傘？",
+  "options": [
+   "現在正在下雨",
+   "下午可能會下雨",
+   "太陽很大要遮陽",
+   "傘要借給同學"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-073",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-4、D-Ⅲ-3",
+  "unit": "星期",
+  "level": 3,
+  "text": "Amy 除了 Sunday 以外，每天都練鋼琴。Amy 兩個星期一共練幾天？",
+  "options": [
+   "fourteen",
+   "six",
+   "twelve",
+   "thirteen"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-074",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-2",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說：Please hand in your homework. 你要做什麼？",
+  "options": [
+   "把作業帶回家",
+   "把作業拿出來寫",
+   "把作業交給老師",
+   "把作業借給同學"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-075",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-3、B-Ⅲ-2",
+  "unit": "生活用語",
+  "level": 1,
+  "text": "A: Can I borrow your eraser?  B: ___ Here you are.",
+  "options": [
+   "Sure.",
+   "Thank you.",
+   "You're welcome.",
+   "Sorry."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-076",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-1、Ae-Ⅲ-1",
+  "unit": "自我介紹",
+  "level": 2,
+  "text": "Hi, I'm Lily. I'm eleven. I like science. My favorite sport is baseball. 根據這段自我介紹，下列何者正確？",
+  "options": [
+   "Lily 今年十二歲",
+   "Lily 喜歡自然科",
+   "Lily 最愛打籃球",
+   "Lily 最喜歡數學"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-077",
+  "subject": "英語",
+  "grade": 5,
+  "code": "C-Ⅲ-1、D-Ⅲ-3",
+  "unit": "招呼方式",
+  "level": 2,
+  "text": "在臺灣，鄰居見面時常問：「吃飽了嗎？」(Have you eaten?) 這句話最主要的用意是什麼？",
+  "options": [
+   "邀請對方一起吃飯",
+   "詢問對方吃了什麼",
+   "想知道對方餓不餓",
+   "打招呼並表示關心"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-078",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ae-Ⅲ-2、D-Ⅲ-3",
+  "unit": "故事與短劇",
+  "level": 2,
+  "text": "Wolf: Little pig, little pig, let me come in!  Pig: No, no! You can't come in! 這段短劇最可能出自哪一個故事？",
+  "options": [
+   "Little Red Riding Hood",
+   "The Ugly Duckling",
+   "The Lion and the Mouse",
+   "The Three Little Pigs"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-079",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-4",
+  "unit": "數字與字詞",
+  "level": 3,
+  "text": "下列哪一個英文字裡，藏著一個表示數字的英文字？",
+  "options": [
+   "money",
+   "Monday",
+   "mother",
+   "monkey"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-080",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "交通方式、時刻表",
+  "level": 2,
+  "text": "Bus timetable (to Sunny School): 7:10, 7:25, 7:40, 7:55. The ride takes twenty minutes. School starts at 8:10. Ben gets to the bus stop at 7:30. Which sentence is true?",
+  "options": [
+   "Ben will be late on the 7:40 bus.",
+   "Ben can take the 7:25 bus.",
+   "Ben should take the 7:40 bus.",
+   "Ben can take the 7:55 bus and be on time."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-081",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "現在進行式",
+  "level": 2,
+  "text": "Mom: Where is everyone?  Amy: Dad is cooking in the kitchen. Ben is in the living room.  Mom: Is he watching TV?  Amy: No, he isn't. He's doing his homework. Grandma is reading in her room, and I'm helping Dad. Who is in the kitchen?",
+  "options": [
+   "Dad and Amy",
+   "Amy and Grandma",
+   "Only Dad",
+   "Dad and Ben"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-082",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ac-Ⅲ-4、D-Ⅲ-3",
+  "unit": "日期與序數",
+  "level": 2,
+  "text": "Amy's birthday is on the last day of April. Ben's birthday is one week after Amy's. When is Ben's birthday?",
+  "options": [
+   "May sixth",
+   "May eighth",
+   "April twenty-third",
+   "May seventh"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-083",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "購物 How much is/are…?",
+  "level": 2,
+  "text": "Juice — thirty dollars a bottle. Today only: Buy two, get one free! Amy wants six bottles of juice. How much does she need to pay?",
+  "options": [
+   "one hundred and fifty dollars",
+   "ninety dollars",
+   "one hundred and eighty dollars",
+   "one hundred and twenty dollars"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-084",
+  "subject": "英語",
+  "grade": 5,
+  "code": "D-Ⅲ-3、B-Ⅲ-2",
+  "unit": "告示閱讀",
+  "level": 2,
+  "text": "Sunny Swimming Pool — Open: Tuesday to Sunday, 9:00 a.m.–9:00 p.m. Tickets: Adults 100 dollars; Children (6–12) 50 dollars; Children under 6: free. Mr. Lin goes with his two children, Amy (eleven) and Ben (five), on Saturday. How much do they pay in all?",
+  "options": [
+   "150 dollars",
+   "200 dollars",
+   "100 dollars",
+   "250 dollars"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en5-085",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "Where are you going?",
+  "level": 2,
+  "text": "Amy, Ben and Cathy are going to three different places: the library, the bakery and the hospital. Amy wants to buy some bread. Ben isn't sick, and he doesn't want to buy anything. Where is Cathy going?",
+  "options": [
+   "to the library",
+   "We can't tell.",
+   "to the bakery",
+   "to the hospital"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en5-086",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "科目 favorite subject",
+  "level": 2,
+  "text": "Amy's class schedule: Monday — Chinese, math, English; Tuesday — science, PE, art; Wednesday — English, music, math; Thursday — math, PE, social studies; Friday — art, English, science. Amy says, \"I have PE today, and I have art tomorrow.\" What day is it today?",
+  "options": [
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Monday"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-087",
+  "subject": "英語",
+  "grade": 5,
+  "code": "Ab-Ⅲ-5",
+  "unit": "不發音字母",
+  "level": 2,
+  "text": "下列哪一個字，把第一個字母去掉後，剩下的字唸起來和原來的字一模一樣？",
+  "options": [
+   "horse",
+   "hour",
+   "house",
+   "happy"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en5-088",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2",
+  "unit": "交通方式",
+  "level": 1,
+  "text": "Ben: I go to school by bus. The ride takes thirty-five minutes. I leave home at seven ten. What time does Ben get to school?",
+  "options": [
+   "At seven thirty-five.",
+   "At six thirty-five.",
+   "At seven forty-five.",
+   "At seven fifty-five."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en5-089",
+  "subject": "英語",
+  "grade": 5,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "休閒活動",
+  "level": 1,
+  "text": "It's Sunday afternoon. Ken is at the park with his friends. He has a ball, a bat and a glove. What is he probably doing?",
+  "options": [
+   "He's flying a kite.",
+   "He's playing baseball.",
+   "He's swimming in a pool.",
+   "He's playing basketball."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-001",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "Yesterday I ___ to the zoo.",
   "options": [
    "go",
@@ -2448,32 +7136,44 @@
   "answer": 3
  },
  {
+  "id": "en6-002",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "Last Sunday we ___ at home.",
   "options": [
    "was",
-   "were",
+   "is",
    "are",
-   "is"
+   "were"
   ],
-  "answer": 1
+  "answer": 3
  },
  {
+  "id": "en6-003",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "She ___ a cake last night.",
   "options": [
    "makes",
-   "made",
    "make",
+   "made",
    "making"
   ],
-  "answer": 1
+  "answer": 2
  },
  {
+  "id": "en6-004",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "A: Did you watch TV yesterday?  B: No, I ___.",
   "options": [
    "didn't",
@@ -2484,20 +7184,28 @@
   "answer": 0
  },
  {
+  "id": "en6-005",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "I ___ tired yesterday.",
   "options": [
    "were",
    "am",
-   "was",
-   "is"
+   "is",
+   "was"
   ],
-  "answer": 2
+  "answer": 3
  },
  {
+  "id": "en6-006",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "They ___ soccer after school yesterday.",
   "options": [
    "play",
@@ -2508,8 +7216,12 @@
   "answer": 3
  },
  {
+  "id": "en6-007",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "eat 的過去式是？",
   "options": [
    "ate",
@@ -2520,20 +7232,28 @@
   "answer": 0
  },
  {
+  "id": "en6-008",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "未來式 will",
+  "level": 1,
   "text": "Tomorrow I ___ visit my grandma.",
   "options": [
    "was",
    "did",
-   "will",
-   "am"
+   "am",
+   "will"
   ],
-  "answer": 2
+  "answer": 3
  },
  {
+  "id": "en6-009",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "未來式 be going to",
+  "level": 1,
   "text": "We are going to ___ a movie this weekend.",
   "options": [
    "saw",
@@ -2544,80 +7264,108 @@
   "answer": 2
  },
  {
+  "id": "en6-010",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "未來式 be going to",
+  "level": 1,
   "text": "A: What are you going to do tomorrow?  B: ___",
   "options": [
-   "I flew a kite.",
-   "I fly a kite yesterday.",
-   "I'm flying a kite yesterday.",
+   "I'm going to flying a kite.",
+   "I going to fly a kite.",
+   "I'm going fly a kite.",
    "I'm going to fly a kite."
   ],
   "answer": 3
  },
  {
+  "id": "en6-011",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "比較級",
+  "level": 1,
   "text": "An elephant is ___ than a dog.",
   "options": [
-   "big",
+   "bigger",
    "biggest",
    "more big",
-   "bigger"
+   "big"
   ],
-  "answer": 3
+  "answer": 0
  },
  {
+  "id": "en6-012",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "比較級",
+  "level": 1,
   "text": "Tom is 150 cm. Ken is 140 cm. Tom is ___ than Ken.",
   "options": [
    "shorter",
    "tall",
-   "taller",
-   "more tall"
+   "more tall",
+   "taller"
   ],
-  "answer": 2
+  "answer": 3
  },
  {
+  "id": "en6-013",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "比較級",
+  "level": 1,
   "text": "This book is ___ than that one.（更有趣）",
   "options": [
-   "more interesting",
    "interestinger",
+   "more interesting",
    "most interesting",
    "interesting"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 6,
-  "text": "I ___ walk to school.（總是）",
-  "options": [
-   "always",
-   "never",
-   "sometimes",
-   "usually"
-  ],
-  "answer": 0
- },
- {
-  "subject": "英語",
-  "grade": 6,
-  "text": "選出正確的句子：",
-  "options": [
-   "He gets usually up at six.",
-   "He usually gets up at six.",
-   "He usually get up at six.",
-   "Usually he get up at six."
   ],
   "answer": 1
  },
  {
+  "id": "en6-014",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "頻率副詞",
+  "level": 1,
+  "text": "I ___ walk to school.（總是）",
+  "options": [
+   "never",
+   "always",
+   "sometimes",
+   "usually"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-015",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "頻率副詞",
+  "level": 1,
+  "text": "選出正確的句子（他通常六點起床）：",
+  "options": [
+   "He gets usually up at six.",
+   "Usually he get up at six.",
+   "He usually get up at six.",
+   "He usually gets up at six."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-016",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2",
+  "unit": "How often…?",
+  "level": 1,
   "text": "A: How often do you go swimming?  B: ___",
   "options": [
    "At the pool.",
@@ -2628,8 +7376,12 @@
   "answer": 3
  },
  {
+  "id": "en6-017",
   "subject": "英語",
   "grade": 6,
+  "code": "B-Ⅲ-2",
+  "unit": "問路",
+  "level": 1,
   "text": "Go straight and turn ___.（左轉）",
   "options": [
    "left",
@@ -2640,20 +7392,28 @@
   "answer": 0
  },
  {
+  "id": "en6-018",
   "subject": "英語",
   "grade": 6,
+  "code": "B-Ⅲ-2",
+  "unit": "位置 Where is…?",
+  "level": 1,
   "text": "A: Where is the library?  B: ___",
   "options": [
    "It's ten o'clock.",
-   "It's next to the park.",
    "It's a big book.",
+   "It's next to the park.",
    "It was fun."
   ],
-  "answer": 1
+  "answer": 2
  },
  {
+  "id": "en6-019",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式 How was…?",
+  "level": 1,
   "text": "A: How was your trip?  B: ___",
   "options": [
    "It's on Monday.",
@@ -2664,20 +7424,28 @@
   "answer": 2
  },
  {
+  "id": "en6-020",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "buy 的過去式是？",
   "options": [
    "buyed",
-   "bought",
    "brought",
+   "bought",
    "buys"
   ],
-  "answer": 1
+  "answer": 2
  },
  {
+  "id": "en6-021",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "come 的過去式是？",
   "options": [
    "comed",
@@ -2688,56 +7456,76 @@
   "answer": 2
  },
  {
+  "id": "en6-022",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
   "text": "He ___ his homework last night.",
   "options": [
    "does",
-   "did",
    "do",
-   "doing"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 6,
-  "text": "We ___ hamburgers for lunch yesterday.",
-  "options": [
-   "have",
-   "had",
-   "has",
-   "having"
-  ],
-  "answer": 1
- },
- {
-  "subject": "英語",
-  "grade": 6,
-  "text": "A: Were you at home last night?  B: ___",
-  "options": [
-   "Yes, I were.",
-   "Yes, I did.",
-   "Yes, I am.",
-   "Yes, I was."
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 6,
-  "text": "A: Did she clean her room?  B: Yes, she ___.",
-  "options": [
-   "does",
-   "was",
    "did",
-   "is"
+   "doing"
   ],
   "answer": 2
  },
  {
+  "id": "en6-023",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
+  "text": "We ___ hamburgers for lunch yesterday.",
+  "options": [
+   "had",
+   "have",
+   "has",
+   "having"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-024",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
+  "text": "A: Were you at home last night?  B: ___",
+  "options": [
+   "Yes, I were.",
+   "Yes, I was.",
+   "Yes, I am.",
+   "Yes, I did."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-025",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 1,
+  "text": "A: Did she clean her room?  B: Yes, she ___.",
+  "options": [
+   "does",
+   "did",
+   "was",
+   "is"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-026",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "未來式 will",
+  "level": 1,
   "text": "I ___ my grandpa next Saturday.",
   "options": [
    "will visit",
@@ -2748,80 +7536,108 @@
   "answer": 0
  },
  {
+  "id": "en6-027",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "未來式 will",
+  "level": 1,
   "text": "A: Will it rain tomorrow?  B: ___",
   "options": [
    "No, it isn't.",
-   "No, it didn't.",
    "No, it won't.",
+   "No, it didn't.",
    "No, it doesn't."
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 6,
-  "text": "They ___ going to play basketball this afternoon.",
-  "options": [
-   "is",
-   "am",
-   "are",
-   "be"
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 6,
-  "text": "Summer is ___ than spring.",
-  "options": [
-   "hoter",
-   "hotter",
-   "hot",
-   "hottest"
   ],
   "answer": 1
  },
  {
+  "id": "en6-028",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "未來式 be going to",
+  "level": 1,
+  "text": "They ___ going to play basketball this afternoon.",
+  "options": [
+   "is",
+   "will",
+   "are",
+   "do"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-029",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "比較級",
+  "level": 1,
+  "text": "Summer is ___ than spring.",
+  "options": [
+   "hotter",
+   "hoter",
+   "hot",
+   "hottest"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-030",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "最高級",
+  "level": 1,
   "text": "Ben is 12. Tim is 11. Sam is 10. Ben is the ___.",
   "options": [
    "older",
    "old",
-   "most old",
-   "oldest"
+   "oldest",
+   "most old"
   ],
-  "answer": 3
+  "answer": 2
  },
  {
+  "id": "en6-031",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "比較級",
+  "level": 1,
   "text": "This box is ___ than that one.（更重）",
   "options": [
-   "heavyer",
+   "heavier",
    "more heavy",
    "heaviest",
-   "heavier"
+   "heavyer"
   ],
-  "answer": 3
+  "answer": 0
  },
  {
+  "id": "en6-032",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "最高級",
+  "level": 1,
   "text": "This game is the ___ of all.（最受歡迎的）",
   "options": [
    "more popular",
-   "most popular",
    "popularest",
+   "most popular",
    "popular"
   ],
-  "answer": 1
+  "answer": 2
  },
  {
+  "id": "en6-033",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "頻率副詞",
+  "level": 1,
   "text": "I ___ eat breakfast. I don't like it.（從不）",
   "options": [
    "never",
@@ -2832,8 +7648,12 @@
   "answer": 0
  },
  {
+  "id": "en6-034",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "頻率副詞",
+  "level": 1,
   "text": "My dad ___ busy on Mondays.（總是）",
   "options": [
    "is always",
@@ -2844,74 +7664,818 @@
   "answer": 0
  },
  {
+  "id": "en6-035",
   "subject": "英語",
   "grade": 6,
+  "code": "B-Ⅲ-2",
+  "unit": "問路 How can I get to…?",
+  "level": 1,
   "text": "A: How can I get to the post office?  B: ___",
   "options": [
-   "It's at ten o'clock.",
-   "I'm going to the post office.",
    "Go straight and turn right.",
+   "I'm going to the post office.",
+   "It's at ten o'clock.",
    "Yes, you can."
-  ],
-  "answer": 2
- },
- {
-  "subject": "英語",
-  "grade": 6,
-  "text": "The bank is ___ the school and the park.（在…之間）",
-  "options": [
-   "next",
-   "behind",
-   "across",
-   "between"
-  ],
-  "answer": 3
- },
- {
-  "subject": "英語",
-  "grade": 6,
-  "text": "The bookstore is ___ the hospital.（在…對面）",
-  "options": [
-   "across from",
-   "next",
-   "between",
-   "in"
   ],
   "answer": 0
  },
  {
+  "id": "en6-036",
   "subject": "英語",
   "grade": 6,
-  "text": "A: What's wrong?  B: ___",
+  "code": "Ad-Ⅲ-2",
+  "unit": "位置介系詞",
+  "level": 1,
+  "text": "The bank is ___ the school and the park.（在…之間）",
   "options": [
-   "I'm going to school.",
-   "I have a headache.",
-   "I had fun.",
-   "It's on the desk."
+   "next",
+   "between",
+   "across",
+   "behind"
   ],
   "answer": 1
  },
  {
+  "id": "en6-037",
   "subject": "英語",
   "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "位置介系詞",
+  "level": 1,
+  "text": "The bookstore is ___ the hospital.（在…對面）",
+  "options": [
+   "in front of",
+   "next to",
+   "across from",
+   "behind"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-038",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2",
+  "unit": "身體不適 What's wrong?",
+  "level": 1,
+  "text": "A: What's wrong?  B: ___",
+  "options": [
+   "I'm going to school.",
+   "I had fun.",
+   "I have a headache.",
+   "It's on the desk."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-039",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2",
+  "unit": "身體不適與建議",
+  "level": 1,
   "text": "A: I have a fever.  B: ___",
   "options": [
-   "You should see a doctor.",
-   "That's great!",
-   "You're welcome.",
-   "Happy birthday!"
+   "You should go swimming.",
+   "You should take a rest.",
+   "You should play outside.",
+   "You should stay up late."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-040",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "未來式 be going to",
+  "level": 1,
+  "text": "A: What will you do this summer vacation?  B: ___",
+  "options": [
+   "I visited Japan.",
+   "I'm going to visit Japan.",
+   "I'm visiting Japan yesterday.",
+   "I visit Japan last year."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-041",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ae-Ⅲ-1、Ad-Ⅲ-2",
+  "unit": "過去式、閱讀理解",
+  "level": 2,
+  "text": "Last weekend, Mia went to Tainan with her family. They ate beef soup and visited a temple. 根據短文，下列何者正確？",
+  "options": [
+   "Mia ate beef soup in Tainan.",
+   "Mia went to Tainan alone.",
+   "Mia is going to Tainan next week.",
+   "Mia ate beef soup at home."
   ],
   "answer": 0
  },
  {
+  "id": "en6-042",
   "subject": "英語",
   "grade": 6,
-  "text": "A: What will you do this summer vacation?  B: ___",
+  "code": "Ad-Ⅲ-2、D-Ⅲ-3",
+  "unit": "比較級、最高級",
+  "level": 2,
+  "text": "Amy is taller than Ben. Ben is taller than Cathy. 根據句子，下列何者正確？",
   "options": [
-   "I visited Japan.",
-   "I visit Japan last year.",
-   "I'm visiting Japan yesterday.",
-   "I'm going to visit Japan."
+   "Cathy is the tallest.",
+   "Amy is the tallest.",
+   "Ben is the shortest.",
+   "Amy is shorter than Cathy."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-043",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "How often…?",
+  "level": 2,
+  "text": "Ken goes swimming on Mondays, Wednesdays and Fridays. How often does he go swimming?",
+  "options": [
+   "Once a week.",
+   "Three times a week.",
+   "Twice a week.",
+   "Three times a month."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-044",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式、未來式 will",
+  "level": 2,
+  "text": "A: Did you finish your homework?  B: No, I ___. I ___ finish it after dinner.",
+  "options": [
+   "didn't, will",
+   "didn't, did",
+   "wasn't, will",
+   "don't, will"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-045",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-1、Ac-Ⅲ-4",
+  "unit": "Countries 國家與國籍",
+  "level": 2,
+  "text": "A: Where are you from?  B: I'm from the USA. I'm ___.",
+  "options": [
+   "American",
+   "USA",
+   "America",
+   "Americans"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-046",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2",
+  "unit": "電話用語",
+  "level": 2,
+  "text": "A: May I speak to Ben?  B: Sorry, he isn't home. ___",
+  "options": [
+   "Can I speak to Ben?",
+   "Can I take a message?",
+   "Yes, he is at home.",
+   "Hold on. Here he is."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-047",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "From Farm to Table",
+  "level": 2,
+  "text": "A: Do we have milk in the fridge?  B: No, there isn't ___ milk.",
+  "options": [
+   "some",
+   "many",
+   "any",
+   "a"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-048",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 2,
+  "text": "Amy didn't ___ to school yesterday. She was sick.",
+  "options": [
+   "went",
+   "go",
+   "going",
+   "goes"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-049",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、B-Ⅲ-2",
+  "unit": "過去式",
+  "level": 2,
+  "text": "A: What did you do last Sunday?  B: ___",
+  "options": [
+   "I will go hiking with my dad.",
+   "I go hiking with my dad.",
+   "I'm going hiking with my dad.",
+   "I went hiking with my dad."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-050",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、B-Ⅲ-2",
+  "unit": "過去式",
+  "level": 2,
+  "text": "A: Where were you this morning?  B: ___",
+  "options": [
+   "I was at my grandma's house.",
+   "I am at my grandma's house.",
+   "I were at my grandma's house.",
+   "I went my grandma's house."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-051",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "比較級",
+  "level": 2,
+  "text": "The red pen is 30 dollars. The blue pen is 25 dollars. The red pen is ___ the blue pen.",
+  "options": [
+   "cheaper than",
+   "expensiver than",
+   "most expensive",
+   "more expensive than"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-052",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、D-Ⅲ-3",
+  "unit": "比較級",
+  "level": 2,
+  "text": "Ann is 145 cm. Ben is 152 cm. Cindy is 148 cm. Who is shorter than Cindy?",
+  "options": [
+   "Ben",
+   "Ann",
+   "Ben and Ann",
+   "Cindy"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-053",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2",
+  "unit": "問路 How can I get to…?",
+  "level": 1,
+  "text": "A: Excuse me. Where's the bank?  B: Go straight and turn left. It's next to the bakery. 銀行在哪裡？",
+  "options": [
+   "麵包店旁邊",
+   "麵包店對面",
+   "麵包店後面",
+   "麵包店裡面"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-054",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "Kevin's Dream Job 職業",
+  "level": 2,
+  "text": "Lisa likes animals. She wants to help sick dogs and cats. She wants to be a ___.",
+  "options": [
+   "vet",
+   "pilot",
+   "farmer",
+   "singer"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-055",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2、Ad-Ⅲ-2",
+  "unit": "身體不適與建議",
+  "level": 2,
+  "text": "A: I have a sore throat.  B: You ___ eat ice cream. You ___ drink warm water.",
+  "options": [
+   "should, shouldn't",
+   "should, should",
+   "shouldn't, should",
+   "shouldn't, shouldn't"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-056",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ae-Ⅲ-1、Ad-Ⅲ-2",
+  "unit": "過去式、閱讀理解",
+  "level": 2,
+  "text": "Ben's diary: Yesterday was Sunday. I got up late. I played basketball with Tom in the afternoon. At night, I did my homework. 下列何者正確？",
+  "options": [
+   "Ben got up early yesterday.",
+   "Ben played basketball alone.",
+   "Ben did his homework in the morning.",
+   "Ben did his homework in the evening."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-057",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 2,
+  "text": "下列哪一組動詞的過去式「全部」正確？",
+  "options": [
+   "bought, seed, took",
+   "buyed, saw, took",
+   "bought, saw, took",
+   "bought, saw, taked"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-058",
+  "subject": "英語",
+  "grade": 6,
+  "code": "C-Ⅲ-1、B-Ⅲ-2",
+  "unit": "The Farewell 畢業與道別",
+  "level": 2,
+  "text": "畢業典禮後，好朋友要上不同的國中。道別時最適合說哪一句？",
+  "options": [
+   "Nice to meet you!",
+   "Happy birthday!",
+   "Keep in touch!",
+   "Welcome to our school!"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-059",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ab-Ⅲ-1",
+  "unit": "字母組合 oo",
+  "level": 2,
+  "text": "下列哪一個字的 oo，發音和 book 的 oo 一樣？",
+  "options": [
+   "moon",
+   "food",
+   "foot",
+   "zoo"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-060",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ab-Ⅲ-2",
+  "unit": "重音",
+  "level": 2,
+  "text": "下列哪一個字的重音位置，和其他三個「不」一樣？",
+  "options": [
+   "pencil",
+   "guitar",
+   "water",
+   "tiger"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-061",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ac-Ⅲ-4、D-Ⅲ-3",
+  "unit": "Countries 國家與國籍",
+  "level": 2,
+  "text": "Amy flew from Taiwan to a country with kangaroos and koalas. Where did she go?",
+  "options": [
+   "Japan",
+   "Canada",
+   "Australia",
+   "New Zealand"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-062",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ae-Ⅲ-1、D-Ⅲ-3",
+  "unit": "過去式、閱讀理解",
+  "level": 2,
+  "text": "Last weekend, Amy went to the beach. Ben stayed home and read comics. Cathy went to the beach with Amy, and then they ate ice cream. 下列何者正確？",
+  "options": [
+   "Cathy didn't stay home.",
+   "Ben ate ice cream with Amy.",
+   "Amy went to the beach alone.",
+   "Amy stayed home with Ben."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-063",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、Ae-Ⅲ-1",
+  "unit": "過去式、未來式 will",
+  "level": 2,
+  "text": "Tom ___(1) to the zoo last Sunday. He ___(2) many animals there. Next Sunday, he ___(3) to the museum.",
+  "options": [
+   "goes, saw, went",
+   "went, saw, will go",
+   "went, sees, will go",
+   "went, saw, went"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-064",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、D-Ⅲ-1",
+  "unit": "比較級",
+  "level": 2,
+  "text": "good : better = bad : ___",
+  "options": [
+   "badder",
+   "worst",
+   "more bad",
+   "worse"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-065",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、D-Ⅲ-3",
+  "unit": "比較級、最高級",
+  "level": 3,
+  "text": "The cat is heavier than the rabbit. The dog is heavier than the cat. The rabbit is heavier than the bird. Which is the lightest?",
+  "options": [
+   "the bird",
+   "the rabbit",
+   "the cat",
+   "the dog"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-066",
+  "subject": "英語",
+  "grade": 6,
+  "code": "D-Ⅲ-3、Ae-Ⅲ-1",
+  "unit": "告示閱讀",
+  "level": 2,
+  "text": "告示：Summer Camp — For: 10 to 12 years old; Date: July 7–11 (Monday to Friday); Time: 9:00 a.m.–3:00 p.m.; Fee: 1,500 dollars (lunch included). 下列何者「不」正確？",
+  "options": [
+   "Students need to bring lunch.",
+   "The camp is five days long.",
+   "Students go home at 3 p.m.",
+   "It costs 1,500 dollars."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-067",
+  "subject": "英語",
+  "grade": 6,
+  "code": "D-Ⅲ-3、B-Ⅲ-1",
+  "unit": "Kevin's Dream Job 職業",
+  "level": 2,
+  "text": "Clue 1: She works in a school.  Clue 2: She doesn't teach classes.  Clue 3: She helps students when they are hurt or sick. Who is she?",
+  "options": [
+   "the English teacher",
+   "the school cook",
+   "the bus driver",
+   "the school nurse"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-068",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、D-Ⅲ-3",
+  "unit": "過去式",
+  "level": 2,
+  "text": "Ben's plane left Taipei at 9:00 a.m. The flight was three and a half hours long. When did the plane arrive (Taipei time)?",
+  "options": [
+   "at 12:00 p.m.",
+   "at 12:30 p.m.",
+   "at 9:30 p.m.",
+   "at 1:30 p.m."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-069",
+  "subject": "英語",
+  "grade": 6,
+  "code": "D-Ⅲ-2",
+  "unit": "故事排序",
+  "level": 2,
+  "text": "把句子排成合理的順序：① After that, she felt much better. ② Yesterday Amy had a bad cold. ③ She went to see a doctor. ④ The doctor gave her some medicine.",
+  "options": [
+   "③②④①",
+   "②④③①",
+   "②③④①",
+   "②③①④"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-070",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "How often…?",
+  "level": 3,
+  "text": "Ken jogs every morning. He swims on Saturdays. He plays tennis on Tuesdays and Thursdays. Which sentence is true?",
+  "options": [
+   "Ken swims twice a week.",
+   "Ken jogs seven times a week.",
+   "Ken plays tennis once a week.",
+   "Ken never goes swimming."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-071",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ab-Ⅲ-1、Ab-Ⅲ-5",
+  "unit": "字母組合 ear",
+  "level": 2,
+  "text": "下列哪一個字的 ear，發音和 bear 的 ear 一樣？",
+  "options": [
+   "hear",
+   "near",
+   "pear",
+   "year"
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-072",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、B-Ⅲ-2",
+  "unit": "過去式",
+  "level": 2,
+  "text": "A: ___ you go to the park yesterday?  B: No. I ___ at home. I ___ my room.",
+  "options": [
+   "Were, did, cleaned",
+   "Did, were, clean",
+   "Do, was, cleaned",
+   "Did, was, cleaned"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-073",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、D-Ⅲ-3",
+  "unit": "比較級、最高級",
+  "level": 3,
+  "text": "Amy has 80 dollars. Ben has 20 dollars more than Amy. Cathy has 10 dollars less than Ben. Who has the most money?",
+  "options": [
+   "Amy",
+   "Ben",
+   "Cathy",
+   "Amy and Cathy"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-074",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2",
+  "unit": "過去式",
+  "level": 2,
+  "text": "下列哪一個動詞的過去式，拼法和原形一樣？",
+  "options": [
+   "take",
+   "put",
+   "make",
+   "give"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-075",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-1",
+  "unit": "標點符號",
+  "level": 2,
+  "text": "下列哪一句的標點符號（含縮寫號 '）用法正確？",
+  "options": [
+   "Its Ben's dog.",
+   "It's Bens' dog.",
+   "Its Bens dog.",
+   "It's Ben's dog."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-076",
+  "subject": "英語",
+  "grade": 6,
+  "code": "C-Ⅲ-2",
+  "unit": "節慶",
+  "level": 1,
+  "text": "In the USA, families get together and eat turkey on this holiday in November. What holiday is it?",
+  "options": [
+   "Christmas",
+   "Halloween",
+   "Easter",
+   "Thanksgiving"
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-077",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ac-Ⅲ-3、B-Ⅲ-2",
+  "unit": "From Farm to Table",
+  "level": 1,
+  "text": "A: Would you like some more juice?  B: ___ I'm full.",
+  "options": [
+   "You're welcome.",
+   "Yes, please.",
+   "Here you are.",
+   "No, thanks."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-078",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ac-Ⅲ-2",
+  "unit": "教室用語",
+  "level": 1,
+  "text": "老師說：Work in pairs. 你要怎麼做？",
+  "options": [
+   "自己一人",
+   "兩人一組",
+   "全班一起",
+   "四人一組"
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-079",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ae-Ⅲ-2、D-Ⅲ-3",
+  "unit": "故事與短劇",
+  "level": 2,
+  "text": "The hare ran fast and then fell asleep under a tree. The tortoise walked slowly but never stopped. 根據故事，誰最可能先到終點？",
+  "options": [
+   "The hare.",
+   "They got there together.",
+   "The tortoise.",
+   "Neither of them."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "en6-080",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "問路、位置介系詞",
+  "level": 3,
+  "text": "Main Street has six places: a school, a bookstore, a bank, a park, a hospital and a post office. Three are on the north side of the street, and three are on the south side. On the north side, the bookstore is between the school and the bank. The hospital is across from the bookstore. The park is across from the school. What is across from the bank?",
+  "options": [
+   "the post office",
+   "the hospital",
+   "the bookstore",
+   "the park"
+  ],
+  "answer": 0
+ },
+ {
+  "id": "en6-081",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ae-Ⅲ-1、Ad-Ⅲ-2",
+  "unit": "過去式、未來式",
+  "level": 2,
+  "text": "Amy's diary (Wednesday): Yesterday I went to the dentist. Tomorrow I'm going to visit my grandma. The day after tomorrow, I will have a piano test. 根據日記，下列何者正確？",
+  "options": [
+   "Amy visited her grandma on Tuesday.",
+   "Amy went to the dentist on Tuesday.",
+   "Amy is going to the dentist on Friday.",
+   "Amy will have a piano test on Thursday."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-082",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ad-Ⅲ-2、D-Ⅲ-3",
+  "unit": "比較級、最高級",
+  "level": 2,
+  "text": "Ann's pencil case costs 100 dollars, and Ben's costs 120 dollars. Cindy's costs 30 dollars more than Ann's. Which sentence is true?",
+  "options": [
+   "Ann's pencil case is more expensive than Ben's.",
+   "Cindy's pencil case is cheaper than Ben's.",
+   "Ben's pencil case is the most expensive.",
+   "Cindy's pencil case is the most expensive."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-084",
+  "subject": "英語",
+  "grade": 6,
+  "code": "B-Ⅲ-2、D-Ⅲ-3",
+  "unit": "Countries 國家與國籍",
+  "level": 2,
+  "text": "日本的時間比臺灣快一小時。Amy's plane left Taipei at 2:00 p.m. (Taiwan time). The flight was three hours long. What time was it in Tokyo when the plane arrived?",
+  "options": [
+   "7:00 p.m.",
+   "5:00 p.m.",
+   "4:00 p.m.",
+   "6:00 p.m."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "en6-085",
+  "subject": "英語",
+  "grade": 6,
+  "code": "Ae-Ⅲ-1、D-Ⅲ-3",
+  "unit": "過去式、閱讀理解",
+  "level": 2,
+  "text": "Last Sunday, Ben's family had a picnic in the park. In the morning, the sky was blue. At noon, dark clouds came, and the wind got stronger. Ben's mom said, \"Let's pack up now.\" They ran to the car. Ten minutes later, it started to rain. Why did Ben's mom want to pack up?",
+  "options": [
+   "The sun was too hot at noon.",
+   "She thought it would rain soon.",
+   "It was raining hard at noon.",
+   "They wanted to fly kites in the wind."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "en6-086",
+  "subject": "英語",
+  "grade": 6,
+  "code": "D-Ⅲ-3、B-Ⅲ-2",
+  "unit": "時刻表閱讀",
+  "level": 3,
+  "text": "Movie times — Space Dogs (100 minutes): 1:30, 3:45, 6:10 p.m.; The Lost Robot (90 minutes): 2:15, 4:30 p.m. Amy wants to see Space Dogs. She is busy until 2:00 p.m., and she has to be home by 6:00 p.m. It takes her twenty minutes to get home from the cinema. Which show can she see?",
+  "options": [
+   "Space Dogs at 1:30",
+   "Space Dogs at 6:10",
+   "The Lost Robot at 4:30",
+   "Space Dogs at 3:45"
   ],
   "answer": 3
  }

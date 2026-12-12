@@ -13,7 +13,7 @@ React 18 + TypeScript + Vite + Tailwind + Firestore + HashRouter
 - `/#/` 首頁（建立班級／四大入口）
 - `/#/board/:classId` 大白板
 - `/#/student/:classId` 學生端（預設 PIN 0000）
-- 教師端以 Google 登入，只有建立班級的帳號能進入；老師自己的題目存在 `teachers/{uid}/questions`，換班級也帶得走；內建題庫在 `src/data/questions/`，隨網站發布、所有老師共用
+- 教師端以 Google 登入，只有建立班級的帳號能進入；老師自己的題目存在 `teachers/{uid}/questions`，換班級也帶得走；內建題庫在 `src/data/questions/`（每題有固定 id、108 課綱學習內容代碼、單元與難度 1 基礎／2 學力檢測／3 挑戰），隨網站發布、所有老師共用；學生練習的作答存在 `classes/{classId}/quizAttempts`，題庫管理頁用它算每題答對率與點二系列鑑別度
 - `/#/teacher/mobile/:classId` 手機教師端
 - `/#/teacher/admin/:classId` 電腦後台
 

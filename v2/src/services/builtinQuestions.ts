@@ -1,6 +1,6 @@
 import type { Question } from '../types';
 
-type Raw = Omit<Question, 'id' | 'builtin'>;
+type Raw = Omit<Question, 'builtin' | 'level'> & { level: number };
 
 /**
  * 內建題庫：1–6 年級國英數社自原創選擇題，隨網站發布，所有老師帳號共用。
@@ -18,7 +18,7 @@ export async function builtinQuestions(subject: string): Promise<Question[]> {
   const load = FILES[subject];
   if (!load) return [];
   const { default: list } = await load();
-  return list.map((q, i) => ({ ...q, id: `builtin-${subject}-${i}`, builtin: true }));
+  return list.map((q) => ({ ...q, level: q.level as Question['level'], builtin: true }));
 }
 
 export async function allBuiltinQuestions(): Promise<Question[]> {

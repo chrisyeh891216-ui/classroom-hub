@@ -112,6 +112,16 @@ service cloud.firestore {
         allow read, delete: if isOwner(classId);
         allow update: if false;
       }
+
+      // 練習作答紀錄：學生只能替自己的座號新增；老師能讀與刪（算題目難度、鑑別度）
+      match /quizAttempts/{attemptId} {
+        allow create: if isOwner(classId)
+          || (isSeat(classId, string(request.resource.data.seat))
+              && request.resource.data.keys().hasOnly(['seat', 'subject', 'grade', 'at', 'items'])
+              && request.resource.data.items.size() <= 10);
+        allow read, delete: if isOwner(classId);
+        allow update: if false;
+      }
     }
   }
 }
