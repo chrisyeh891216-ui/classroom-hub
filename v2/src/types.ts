@@ -170,4 +170,19 @@ export interface Question {
   text: string;
   options: string[];
   answer: number;
+  /** 內建題庫的題目（隨網站發布，不能刪） */
+  builtin?: boolean;
+  /** 內建題：108 課綱學習內容代碼、單元、難度（1 基礎、2 學力檢測、3 挑戰） */
+  code?: string;
+  unit?: string;
+  level?: 1 | 2 | 3;
+}
+
+/** 學生一次練習的作答紀錄（每題選了哪個、對不對），供日後算題目難度與鑑別度 */
+export interface QuizAttempt {
+  seat: number;
+  subject: string;
+  grade: number;
+  at: number;
+  items: { id: string; chosen: number; correct: boolean }[];
 }

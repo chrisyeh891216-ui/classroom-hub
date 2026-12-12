@@ -8,6 +8,7 @@ export const studentRef = (classId: string, seat: number) =>
 export const checkRef = (classId: string, date: string) =>
   doc(db, 'classes', classId, 'dailyChecks', date);
 export const txCol = (classId: string) => collection(db, 'classes', classId, 'transactions');
+export const attemptsCol = (classId: string) => collection(db, 'classes', classId, 'quizAttempts');
 /** 題庫綁在教師帳號底下，換班級也帶得走 */
 export const questionsCol = (ownerUid: string) => collection(db, 'teachers', ownerUid, 'questions');
 

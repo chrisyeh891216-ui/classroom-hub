@@ -17,4 +17,15 @@ export default defineConfig({
   base: './',
   define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
   plugins: [react(), versionFile()],
+  build: {
+    rollupOptions: {
+      output: {
+        // 套件獨立成檔：網站更新時平板只重新下載我們自己的程式，Firebase 與 React 沿用快取
+        manualChunks(id) {
+          if (/node_modules\/(@firebase|firebase)\//.test(id)) return 'firebase';
+          if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler|@remix-run)\//.test(id)) return 'react';
+        },
+      },
+    },
+  },
 });

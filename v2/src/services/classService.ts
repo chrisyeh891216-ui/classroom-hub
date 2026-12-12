@@ -50,17 +50,22 @@ function newStudent(seat: number): Student {
   };
 }
 
+const CLASS_DEFAULT_KEYS = [
+  'mode', 'seats', 'announcement', 'lastSalaryWeek', 'personalPool', 'classPool', 'checkers', 'groups',
+  'subjects', 'classPrizes', 'corrections', 'activeCards', 'grade', 'liveEvent',
+] as const;
+
 /**
- * 補齊早期版本建立的班級資料：昨天以前建立的班級沒有座號清單（seats）等欄位，
- * 新版大白板一讀就當掉。老師打開自己的班級時，從學生資料推回座號、缺的欄位補上預設值；
- * 已經完整的班級不會寫入任何東西。
+ * 補齊早期版本建立的班級資料：舊班級沒有座號清單（seats）、班級模式（mode）等欄位，
+ * 新版大白板一讀就當掉。老師打開自己的班級時，從學生資料推回座號、缺的欄位補上預設值。
+ * 班級文件已經完整就直接結束，不讀全班學生，省下每次開頁的資料庫讀取。
  */
 export async function repairClass(classId: string): Promise<void> {
   const info = (await getDoc(classRef(classId))).data() as Partial<ClassInfo> | undefined;
-  if (!info) return;
+  if (!info || CLASS_DEFAULT_KEYS.every((k) => k in info)) return;
   const studentSnap = await getDocs(collection(db, 'classes', classId, 'students'));
   const seats = studentSnap.docs.map((d) => Number(d.id)).filter((n) => n > 0).sort((a, b) => a - b);
-  const defaults: Partial<ClassInfo> = {
+  const defaults: Pick<ClassInfo, (typeof CLASS_DEFAULT_KEYS)[number]> = {
     mode: 'homeroom',
     seats,
     announcement: '歡迎來到班級魚缸！',
@@ -170,6 +175,7 @@ export async function deleteClass(classId: string, onProgress: (msg: string) => 
     ['students', '學生與魚'],
     ['dailyChecks', '每日打勾'],
     ['transactions', '流水帳與抽獎紀錄'],
+    ['quizAttempts', '練習作答紀錄'],
     ['private', '名冊與 PIN'],
     ['public', '選魚大廳'],
   ];
@@ -228,6 +234,7 @@ export async function triggerFeed(classId: string, students: Student[]): Promise
 }
 
 export async function triggerCatch(classId: string, students: Student[]): Promise<LiveEvent> {
+  if (students.length === 0) throw new Error('班上還沒有學生');
   const target = students[Math.floor(Math.random() * students.length)];
   const rate = escapeRate(target);
   const ev: LiveEvent = { type: 'catch', id: uid(), seat: target.seat, rate, escaped: Math.random() * 100 < rate };

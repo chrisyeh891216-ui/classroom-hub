@@ -66,7 +66,7 @@ export default function QuestionExcelPanel({ ownerUid, run, show, onChange }: Pr
         </button>
         <input ref={fileRef} type="file" accept=".xlsx,.docx" className="hidden" onChange={(e) => upload(e.target.files?.[0])} />
       </div>
-      <p className="text-sm text-ink/60">可以上傳 Excel 範本，或直接上傳 Word 選擇題（.docx），系統會自動拆出題目、選項和答案，先讓你檢查再匯入。</p>
+      <p className="text-sm text-ink/60">已內建 1–6 年級國英數社自的原創題目，學生可以直接練習。想加自己的題目，可以上傳 Excel 範本，或直接上傳 Word 選擇題（.docx），系統會自動拆出題目、選項和答案，先讓你檢查再匯入。</p>
       {draft && (
         <WordPreview draft={draft} onClose={() => setDraft(null)}
           onImport={async (items) => {
