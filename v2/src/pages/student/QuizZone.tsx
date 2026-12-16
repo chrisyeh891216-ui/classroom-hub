@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { GRADES, MIN_QUIZ_QUESTIONS, QUIZ_REWARD, QUIZ_SUBJECTS } from '../../constants';
 import { Button, Toast } from '../../components/ui';
 import { useToast } from '../../hooks/useToast';
-import { loadSubjectQuestions, pickRandom } from '../../services/checkService';
+import { loadOwnQuestions, pickRandom } from '../../services/checkService';
+import { builtinCount, builtinQuestions } from '../../services/builtinQuestions';
 import { adjust, bumpQuizCount } from '../../services/studentService';
 import { recordAttempt } from '../../services/itemAnalysis';
 import type { Question, Student } from '../../types';
@@ -17,28 +18,52 @@ interface Props {
 
 type Step =
   | { at: 'subject' }
-  | { at: 'grade'; subject: string; bank: Question[] }
-  | { at: 'quiz'; subject: string; grade: number; bank: Question[]; qs: Question[]; chosen: number[] }
-  | { at: 'result'; subject: string; grade: number; bank: Question[]; qs: Question[]; chosen: number[] };
+  | { at: 'grade'; subject: string }
+  | { at: 'quiz'; subject: string; grade: number; pool: Question[]; qs: Question[]; chosen: number[] }
+  | { at: 'result'; subject: string; grade: number; pool: Question[]; qs: Question[]; chosen: number[] };
 
-/** 自主練習：選科目 → 選年級 → 一題一題作答（點選即送出、不能改）→ 看結果、可再挑戰新題目 */
+/**
+ * 自主練習：選科目 → 選年級 → 一題一題作答（點選即送出、不能改）→ 看結果、可再挑戰新題目。
+ * 老師自己的題目在進來時讀一次；內建題目選了年級才下載那一科那一年級的小檔。
+ */
 export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Props) {
   const { msg, show, run } = useToast();
   const [step, setStep] = useState<Step>({ at: 'subject' });
   const [loading, setLoading] = useState(false);
+  const [own, setOwn] = useState<Question[] | null>(null);
 
-  const pickSubject = async (subject: string) => {
+  useEffect(() => {
+    let live = true;
+    loadOwnQuestions(ownerUid).then(
+      (list) => live && setOwn(list),
+      () => {
+        if (!live) return;
+        setOwn([]);
+        show('讀不到老師自己出的題目，先用內建題目練習');
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [ownerUid, show]);
+
+  const ownOf = (subject: string, grade: number) => (own ?? []).filter((q) => q.subject === subject && q.grade === grade);
+
+  const start = async (subject: string, grade: number) => {
     setLoading(true);
-    const bank = await loadSubjectQuestions(ownerUid, subject);
-    setLoading(false);
-    setStep({ at: 'grade', subject, bank });
+    try {
+      const pool = [...(await builtinQuestions(subject, grade)), ...ownOf(subject, grade)];
+      if (pool.length < MIN_QUIZ_QUESTIONS) return show(`${grade} 年級${subject}題目不足 ${MIN_QUIZ_QUESTIONS} 題，請老師補題`);
+      setStep({ at: 'quiz', subject, grade, pool, qs: pickRandom(pool, MIN_QUIZ_QUESTIONS), chosen: [] });
+    } catch {
+      show('題目下載失敗，請檢查網路再試一次');
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const start = (subject: string, grade: number, bank: Question[]) => {
-    const pool = bank.filter((q) => q.grade === grade);
-    if (pool.length < MIN_QUIZ_QUESTIONS) return show(`${grade} 年級${subject}題目不足 ${MIN_QUIZ_QUESTIONS} 題，請老師補題`);
-    setStep({ at: 'quiz', subject, grade, bank, qs: pickRandom(pool, MIN_QUIZ_QUESTIONS), chosen: [] });
-  };
+  const again = (subject: string, grade: number, pool: Question[]) =>
+    setStep({ at: 'quiz', subject, grade, pool, qs: pickRandom(pool, MIN_QUIZ_QUESTIONS), chosen: [] });
 
   const answer = (i: number) => {
     if (step.at !== 'quiz') return;
@@ -64,7 +89,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
         <p className="text-sm text-ink/70">選一個科目，再選年級。每次 5 題，全對可得 {QUIZ_REWARD} 份點心，可以一直重新挑戰。已練習 {s.quizCount} 次。</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {QUIZ_SUBJECTS.map((sub) => (
-            <button key={sub} onClick={() => pickSubject(sub)} className="bg-earth text-ivory rounded-xl py-4 text-xl font-bold">{sub}</button>
+            <button key={sub} onClick={() => setStep({ at: 'grade', subject: sub })} className="bg-earth text-ivory rounded-xl py-4 text-xl font-bold">{sub}</button>
           ))}
         </div>
         <Toast msg={msg} />
@@ -73,6 +98,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
   }
 
   if (step.at === 'grade') {
+    if (own === null) return <p>題目載入中…</p>;
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
@@ -81,9 +107,9 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
         </div>
         <div className="grid grid-cols-3 gap-3">
           {GRADES.map((g) => {
-            const n = step.bank.filter((q) => q.grade === g).length;
+            const n = builtinCount(step.subject, g) + ownOf(step.subject, g).length;
             return (
-              <button key={g} disabled={n < MIN_QUIZ_QUESTIONS} onClick={() => start(step.subject, g, step.bank)}
+              <button key={g} disabled={n < MIN_QUIZ_QUESTIONS} onClick={() => start(step.subject, g)}
                 className={`rounded-xl border-2 py-4 disabled:opacity-40 ${g === classGrade ? 'bg-earth text-ivory border-earth' : 'bg-ivory border-line'}`}>
                 <div className="text-xl font-bold">{g} 年級</div>
                 <div className="text-xs opacity-80">{n} 題</div>
@@ -115,7 +141,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
           })}
         </ol>
         <div className="flex gap-3">
-          <Button onClick={() => start(step.subject, step.grade, step.bank)}>再挑戰（新題目）</Button>
+          <Button onClick={() => again(step.subject, step.grade, step.pool)}>再挑戰（新題目）</Button>
           <Button variant="secondary" onClick={() => setStep({ at: 'subject' })}>返回</Button>
         </div>
         <Toast msg={msg} />

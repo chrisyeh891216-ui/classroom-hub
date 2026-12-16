@@ -1,29 +1,52 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { GRADES, QUIZ_SUBJECTS } from '../../constants';
 import QuestionExcelPanel from '../../components/QuestionExcelPanel';
 import { Button, Card } from '../../components/ui';
 import { addQuestion, deleteQuestion } from '../../services/checkService';
+import { builtinQuestions } from '../../services/builtinQuestions';
 import { analyzeItems, loadAttempts, type ItemStat } from '../../services/itemAnalysis';
 import type { Question, QuizAttempt } from '../../types';
 import type { AdminProps } from './adminTypes';
 
 export default function QuestionBank({ classId, info, run, show }: AdminProps) {
   const owner = info.ownerUid;
-  const [all, setAll] = useState<Question[]>([]);
+  const [own, setOwn] = useState<Question[]>([]);
+  const [builtin, setBuiltin] = useState<Question[]>([]);
   const [panelKey, setPanelKey] = useState(0);
   const [subject, setSubject] = useState(QUIZ_SUBJECTS[0]);
   const [grade, setGrade] = useState(info.grade);
   const [text, setText] = useState('');
   const [opts, setOpts] = useState(['', '', '', '']);
   const [answer, setAnswer] = useState(0);
+  /** 0 = 還沒按「看作答分析」；之後每按一次加 1 重新讀 */
+  const [statsReq, setStatsReq] = useState(0);
   const [attempts, setAttempts] = useState<QuizAttempt[] | null>(null);
 
   const refresh = () => setPanelKey((k) => k + 1);
+  // 只下載目前選的科目×年級的內建題目
+  useEffect(() => {
+    let live = true;
+    setBuiltin([]);
+    builtinQuestions(subject, grade).then((l) => live && setBuiltin(l), () => live && show('內建題目下載失敗，請重新整理'));
+    return () => {
+      live = false;
+    };
+  }, [subject, grade, show]);
+  // 作答分析只讀目前選的科目×年級；開著分析時換科目或年級會自動重讀
+  useEffect(() => {
+    if (!statsReq) return;
+    let live = true;
+    setAttempts(null);
+    loadAttempts(classId, subject, grade).then((l) => live && setAttempts(l), () => live && show('讀取作答紀錄失敗'));
+    return () => {
+      live = false;
+    };
+  }, [statsReq, classId, subject, grade, show]);
   // 老師自己的題目排前面，內建題庫接在後面
-  const list = all.filter((q) => q.subject === subject && q.grade === grade).sort((a, b) => Number(!!a.builtin) - Number(!!b.builtin));
+  const list = [...own.filter((q) => q.subject === subject && q.grade === grade), ...builtin];
 
   const stats: Map<string, ItemStat> = new Map((attempts ? analyzeItems(attempts, subject, grade) : []).map((x) => [x.id, x]));
-  const loadStats = () => run(async () => setAttempts(await loadAttempts(classId)), undefined);
+  const loadStats = () => setStatsReq((n) => n + 1);
 
   const addOne = () =>
     run(async () => {
@@ -41,7 +64,7 @@ export default function QuestionBank({ classId, info, run, show }: AdminProps) {
     <div className="grid lg:grid-cols-2 gap-5">
       <div className="space-y-5">
         <Card className="p-5">
-          <QuestionExcelPanel key={panelKey} ownerUid={owner} run={run} show={show} onChange={setAll} />
+          <QuestionExcelPanel key={panelKey} ownerUid={owner} run={run} show={show} onChange={setOwn} />
         </Card>
         <Card className="p-5 space-y-3">
           <h2 className="font-bold text-lg">新增單題</h2>
@@ -70,9 +93,9 @@ export default function QuestionBank({ classId, info, run, show }: AdminProps) {
       <Card className="p-5">
         <div className="flex items-center justify-between gap-2 mb-3">
           <h2 className="font-bold text-lg">【{grade}年・{subject}】題庫（{list.length}）</h2>
-          <Button variant="secondary" onClick={loadStats}>{attempts ? '重新整理作答分析' : '看作答分析'}</Button>
+          <Button variant="secondary" onClick={loadStats}>{statsReq ? '重新整理作答分析' : '看作答分析'}</Button>
         </div>
-        {attempts && (
+        {statsReq > 0 && (
           <p className="text-xs text-ink/60 mb-2">
             依學生練習紀錄計算：答對率太低（&lt;20%）或太高（&gt;95%）、鑑別度低於 0.2 的題目以紅字標示，可以考慮修改。鑑別度要至少 10 人次作答才會顯示。
           </p>
