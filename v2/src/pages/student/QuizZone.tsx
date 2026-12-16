@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { GRADES, MIN_QUIZ_QUESTIONS, QUIZ_REWARD, QUIZ_SUBJECTS } from '../../constants';
+import { GRADES, MIN_QUIZ_QUESTIONS, QUIZ_REWARD, QUIZ_REWARD_LOWER, QUIZ_SUBJECTS, quizReward } from '../../constants';
 import { Button, Toast } from '../../components/ui';
 import { useToast } from '../../hooks/useToast';
 import { loadOwnQuestions, pickRandom } from '../../services/checkService';
@@ -72,13 +72,14 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
     const correct = step.qs.filter((q, k) => chosen[k] === q.answer).length;
     setStep({ ...step, at: 'result', chosen });
     const perfect = correct === step.qs.length;
+    const reward = quizReward(step.grade, classGrade);
     void recordAttempt(classId, s.seat, step.subject, step.grade, step.qs, chosen);
     run(async () => {
       if (perfect) {
-        await adjust(classId, s.seat, { snacks: QUIZ_REWARD }, 'quiz', `自主練習 ${step.grade}年級${step.subject} 全對`, `seat-${s.seat}`);
+        await adjust(classId, s.seat, { snacks: reward }, 'quiz', `自主練習 ${step.grade}年級${step.subject} 全對`, `seat-${s.seat}`);
       }
       await bumpQuizCount(classId, s.seat);
-    }, perfect ? `全對！獲得 ${QUIZ_REWARD} 份點心` : undefined);
+    }, perfect ? `全對！獲得 ${reward} 份點心` : undefined);
   };
 
   if (loading) return <p>題目載入中…</p>;
@@ -86,7 +87,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
   if (step.at === 'subject') {
     return (
       <div className="space-y-4">
-        <p className="text-sm text-ink/70">選一個科目，再選年級。每次 5 題，全對可得 {QUIZ_REWARD} 份點心，可以一直重新挑戰。已練習 {s.quizCount} 次。</p>
+        <p className="text-sm text-ink/70">選一個科目，再選年級。每次 5 題，全對可得 {QUIZ_REWARD} 份點心（比 {classGrade} 年級低的年級得 {QUIZ_REWARD_LOWER} 份），可以一直重新挑戰。已練習 {s.quizCount} 次。</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {QUIZ_SUBJECTS.map((sub) => (
             <button key={sub} onClick={() => setStep({ at: 'grade', subject: sub })} className="bg-earth text-ivory rounded-xl py-4 text-xl font-bold">{sub}</button>
@@ -112,7 +113,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
               <button key={g} disabled={n < MIN_QUIZ_QUESTIONS} onClick={() => start(step.subject, g)}
                 className={`rounded-xl border-2 py-4 disabled:opacity-40 ${g === classGrade ? 'bg-earth text-ivory border-earth' : 'bg-ivory border-line'}`}>
                 <div className="text-xl font-bold">{g} 年級</div>
-                <div className="text-xs opacity-80">{n} 題</div>
+                <div className="text-xs opacity-80">{n} 題・全對 {quizReward(g, classGrade)} 份點心</div>
               </button>
             );
           })}
@@ -128,7 +129,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
     return (
       <div className="space-y-4">
         <h3 className="text-3xl font-bold flex items-center gap-2">{correct === step.qs.length ? <>全對！<Icon name="confetti" scale={3} /></> : `答對 ${correct} / ${step.qs.length}`}</h3>
-        <p className="text-lg">{correct === step.qs.length ? `拿到 ${QUIZ_REWARD} 份點心，可以去餵魚了！` : `要 5 題全對才有點心，再挑戰一次吧。`}</p>
+        <p className="text-lg">{correct === step.qs.length ? `拿到 ${quizReward(step.grade, classGrade)} 份點心，可以去餵魚了！` : `要 5 題全對才有點心，再挑戰一次吧。`}</p>
         <ol className="space-y-2">
           {step.qs.map((q, k) => {
             const ok = step.chosen[k] === q.answer;
