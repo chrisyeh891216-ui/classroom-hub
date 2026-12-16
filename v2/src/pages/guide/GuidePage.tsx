@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Sprite from '../../components/Sprite';
-import { CLASS_DRAW_COST, PERSONAL_DRAW_COST, BACKPACK_SIZE, WEEKLY_SALARY, MIN_QUIZ_QUESTIONS, QUIZ_REWARD } from '../../constants';
+import { CLASS_DRAW_COST, PERSONAL_DRAW_COST, BACKPACK_SIZE, WEEKLY_SALARY, MIN_QUIZ_QUESTIONS, QUIZ_REWARD, QUIZ_REWARD_LOWER } from '../../constants';
 
 interface Section {
   id: string;
@@ -63,7 +63,7 @@ const SECTIONS: Section[] = [
       ['養成', '用點心照顧魚：投餵、水流訓練、探索躲藏處、日照活動、夜間觀察。每份點心＝成長 +1。'],
       ['抽獎', `個人獎池 ${PERSONAL_DRAW_COST} 分抽一次，也可以十連抽（${PERSONAL_DRAW_COST * 10} 分）。點心、虛寶、使用卡會放進背包。`],
       ['背包', `最多 ${BACKPACK_SIZE} 格，滿了就不能再抽獎，要先把不要的東西丟掉（按兩次確認）。盔甲、寶劍、幹部法具可以裝備，會直接戴在魚身上。`],
-      ['練習', `選科目和年級做 ${MIN_QUIZ_QUESTIONS} 題選擇題，全對得 ${QUIZ_REWARD} 份點心。`],
+      ['練習', `選科目和年級做 ${MIN_QUIZ_QUESTIONS} 題選擇題，全對得 ${QUIZ_REWARD} 份點心；做比班級年級低的題目，全對得 ${QUIZ_REWARD_LOWER} 份。`],
       ['學藝、體育', '被指派為學藝或體育的同學會多一個分頁：學藝可以勾全班的作業、體育可以勾跑步，其他項目不能動。'],
     ],
   },

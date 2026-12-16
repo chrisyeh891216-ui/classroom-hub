@@ -212,8 +212,12 @@ export const DEFAULT_SUBJECTS = ['英語', '自然', '社團', '音樂', '美勞
 export const QUIZ_SUBJECTS = ['國語', '數學', '英語', '自然', '社會'];
 export const GRADES = [1, 2, 3, 4, 5, 6];
 export const MIN_QUIZ_QUESTIONS = 5;
-/** 自主練習 5 題全對的點心獎勵 */
+/** 自主練習 5 題全對的點心獎勵：本年級以上給 QUIZ_REWARD，比班級年級低的給 QUIZ_REWARD_LOWER（避免一直刷低年級題） */
 export const QUIZ_REWARD = 2;
+export const QUIZ_REWARD_LOWER = 1;
+export function quizReward(questionGrade: number, classGrade: number): number {
+  return questionGrade < classGrade ? QUIZ_REWARD_LOWER : QUIZ_REWARD;
+}
 export const CHECK_LABEL = { homework: '作業', correction: '訂正', exercise: '運動' } as const;
 
 /** 預設分組：依座號兩人一組 */
