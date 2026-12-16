@@ -1,8 +1,7 @@
-import { addDoc, deleteDoc, deleteField, doc, getDocs, increment, query, runTransaction, where, writeBatch } from 'firebase/firestore';
+import { addDoc, deleteDoc, deleteField, doc, getDocs, increment, runTransaction, writeBatch } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import type { CheckField, ClassInfo, CorrectionItem, Question } from '../types';
 import { todayStr } from './fishEngine';
-import { allBuiltinQuestions, builtinQuestions } from './builtinQuestions';
 import { checkRef, classRef, questionsCol, studentRef, uid } from './refs';
 
 /**
@@ -56,18 +55,10 @@ export function pendingCount(items: CorrectionItem[]): number {
   return items.reduce((a, x) => a + x.pending.length, 0);
 }
 
-/** 某科目全部年級的題目：內建題庫＋老師自己的題目（學生端選年級前先載入，可顯示各年級題數） */
-export async function loadSubjectQuestions(ownerUid: string, subject: string): Promise<Question[]> {
-  const [builtin, snap] = await Promise.all([
-    builtinQuestions(subject),
-    getDocs(query(questionsCol(ownerUid), where('subject', '==', subject))),
-  ]);
-  return [...builtin, ...snap.docs.map((d) => ({ ...(d.data() as Omit<Question, 'id'>), id: d.id }))];
-}
-
-export async function loadAllQuestions(ownerUid: string): Promise<Question[]> {
-  const [builtin, snap] = await Promise.all([allBuiltinQuestions(), getDocs(questionsCol(ownerUid))]);
-  return [...builtin, ...snap.docs.map((d) => ({ ...(d.data() as Omit<Question, 'id'>), id: d.id }))];
+/** 老師自己的題目（全部科目年級，通常不多）；內建題庫另外按科目×年級下載 */
+export async function loadOwnQuestions(ownerUid: string): Promise<Question[]> {
+  const snap = await getDocs(questionsCol(ownerUid));
+  return snap.docs.map((d) => ({ ...(d.data() as Omit<Question, 'id'>), id: d.id }));
 }
 
 export function addQuestion(ownerUid: string, q: Omit<Question, 'id'>) {

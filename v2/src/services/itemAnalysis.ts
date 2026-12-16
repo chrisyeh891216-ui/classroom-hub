@@ -1,4 +1,4 @@
-import { addDoc, getDocs } from 'firebase/firestore';
+import { addDoc, getDocs, query, where } from 'firebase/firestore';
 import type { Question, QuizAttempt } from '../types';
 import { attemptsCol } from './refs';
 
@@ -11,8 +11,10 @@ export function recordAttempt(classId: string, seat: number, subject: string, gr
   return addDoc(attemptsCol(classId), attempt).catch(() => undefined);
 }
 
-export async function loadAttempts(classId: string): Promise<QuizAttempt[]> {
-  return (await getDocs(attemptsCol(classId))).docs.map((d) => d.data() as QuizAttempt);
+/** 只讀這一科這一年級的作答：紀錄會一直累積，全部讀會越來越慢、越來越花資料庫讀取次數 */
+export async function loadAttempts(classId: string, subject: string, grade: number): Promise<QuizAttempt[]> {
+  const q = query(attemptsCol(classId), where('subject', '==', subject), where('grade', '==', grade));
+  return (await getDocs(q)).docs.map((d) => d.data() as QuizAttempt);
 }
 
 export interface ItemStat {

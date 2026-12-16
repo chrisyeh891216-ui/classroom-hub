@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, Modal } from './ui';
 import { parseWordQuestions, readDocxText, type DraftQuestion } from '../services/wordQuestions';
 import { GRADES, MIN_QUIZ_QUESTIONS, QUIZ_SUBJECTS } from '../constants';
-import { importQuestions, loadAllQuestions } from '../services/checkService';
+import { importQuestions, loadOwnQuestions } from '../services/checkService';
+import { builtinCount } from '../services/builtinQuestions';
 import { downloadTemplate, parseExcel } from '../services/excelService';
 import type { Question } from '../types';
 
@@ -10,18 +11,19 @@ interface Props {
   ownerUid: string;
   run: (fn: () => Promise<unknown>, ok?: string) => Promise<void>;
   show: (msg: string) => void;
-  onChange?: (all: Question[]) => void;
+  /** 老師自己的題目（不含內建題庫） */
+  onChange?: (own: Question[]) => void;
 }
 
 /** 題庫：下載範本、上傳 Excel 或 Word、科目×年級題數表 */
 export default function QuestionExcelPanel({ ownerUid, run, show, onChange }: Props) {
-  const [all, setAll] = useState<Question[] | null>(null);
+  const [own, setOwn] = useState<Question[] | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<{ items: DraftQuestion[]; skipped: number; name: string } | null>(null);
 
   const reload = async () => {
-    const list = await loadAllQuestions(ownerUid);
-    setAll(list);
+    const list = await loadOwnQuestions(ownerUid);
+    setOwn(list);
     onChange?.(list);
   };
   useEffect(() => {
@@ -53,7 +55,7 @@ export default function QuestionExcelPanel({ ownerUid, run, show, onChange }: Pr
     }
   };
 
-  const count = (s: string, g: number) => (all ?? []).filter((q) => q.subject === s && q.grade === g).length;
+  const count = (s: string, g: number) => builtinCount(s, g) + (own ?? []).filter((q) => q.subject === s && q.grade === g).length;
 
   return (
     <div className="space-y-4">
@@ -88,7 +90,7 @@ export default function QuestionExcelPanel({ ownerUid, run, show, onChange }: Pr
             <tr key={s}>
               <th className="border border-line py-2 font-bold">{s}</th>
               {GRADES.map((g) => {
-                const n = all === null ? null : count(s, g);
+                const n = own === null ? null : count(s, g);
                 return (
                   <td key={g} className={`border border-line ${n !== null && n > 0 && n < MIN_QUIZ_QUESTIONS ? 'text-[#A0584A]' : ''}`}>
                     {n || ''}
