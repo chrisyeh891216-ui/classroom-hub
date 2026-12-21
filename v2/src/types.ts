@@ -137,6 +137,36 @@ export interface ClassInfo {
   activeCards: ActiveCard[];
   grade: number;
   liveEvent: LiveEvent | null;
+  /** 大白板版面：老師自己排的模組位置與大小；沒有就用預設版面 */
+  board?: BoardLayout;
+  /** 大白板上的聯絡簿 */
+  contactBook?: ContactBook;
+}
+
+/** 大白板右側模組的一格：x、y、w、h 以格線為單位（4 欄寬） */
+export interface BoardItem {
+  i: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface BoardLayout {
+  /** 有顯示的模組；不在清單裡的就是老師收起來的 */
+  items: BoardItem[];
+  /** 存版面時已經有的模組；之後新推出的模組（不在這裡）自動加到最下面 */
+  known: string[];
+  /** 右側模組區佔畫面寬度的百分比 */
+  side: number;
+}
+
+export interface ContactBook {
+  text: string;
+  /** 最後儲存的日期（YYYY-MM-DD） */
+  date: string;
+  /** 大白板上的字級（px） */
+  fontSize: number;
 }
 
 export type CheckField = 'homework' | 'correction' | 'exercise';

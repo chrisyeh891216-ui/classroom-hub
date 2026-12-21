@@ -170,3 +170,11 @@ textarea {
   scrollbar-width: none;
 }
 .scroll-fade::-webkit-scrollbar { display: none; }
+
+/* 大白板模組編輯：拖拉時的落點提示、右下角放大的調整大小把手（觸控螢幕好按） */
+.react-grid-item.react-grid-placeholder { background: #8c7355; opacity: 0.18; border-radius: 0.75rem; }
+.board-editing .react-grid-item > .react-resizable-handle { width: 32px; height: 32px; z-index: 5; background-image: none; touch-action: none; }
+.board-editing .react-grid-item > .react-resizable-handle::after {
+  width: 14px; height: 14px; right: 7px; bottom: 7px;
+  border-right: 4px solid #8c7355; border-bottom: 4px solid #8c7355; border-radius: 0 0 4px 0;
+}
