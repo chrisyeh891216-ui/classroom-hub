@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { GRADES, QUIZ_SUBJECTS } from '../../constants';
 import QuestionExcelPanel from '../../components/QuestionExcelPanel';
 import { Button, Card } from '../../components/ui';
-import { addQuestion, deleteQuestion } from '../../services/checkService';
+import { addQuestion, deleteQuestion, loadOwnQuestions } from '../../services/checkService';
 import { builtinQuestions } from '../../services/builtinQuestions';
 import { analyzeItems, loadAttempts, type ItemStat } from '../../services/itemAnalysis';
 import type { Question, QuizAttempt } from '../../types';
@@ -32,6 +32,15 @@ export default function QuestionBank({ classId, info, run, show }: AdminProps) {
       live = false;
     };
   }, [subject, grade, show]);
+  // 老師自己的題目也只讀目前選的科目×年級；新增、刪除、匯入後重讀
+  useEffect(() => {
+    let live = true;
+    setOwn([]);
+    loadOwnQuestions(owner, subject, grade).then((l) => live && setOwn(l), () => live && show('讀取自己的題目失敗'));
+    return () => {
+      live = false;
+    };
+  }, [owner, subject, grade, panelKey, show]);
   // 作答分析只讀目前選的科目×年級；開著分析時換科目或年級會自動重讀
   useEffect(() => {
     if (!statsReq) return;
@@ -43,7 +52,7 @@ export default function QuestionBank({ classId, info, run, show }: AdminProps) {
     };
   }, [statsReq, classId, subject, grade, show]);
   // 老師自己的題目排前面，內建題庫接在後面
-  const list = [...own.filter((q) => q.subject === subject && q.grade === grade), ...builtin];
+  const list = [...own, ...builtin];
 
   const stats: Map<string, ItemStat> = new Map((attempts ? analyzeItems(attempts, subject, grade) : []).map((x) => [x.id, x]));
   const loadStats = () => setStatsReq((n) => n + 1);
@@ -64,7 +73,7 @@ export default function QuestionBank({ classId, info, run, show }: AdminProps) {
     <div className="grid lg:grid-cols-2 gap-5">
       <div className="space-y-5">
         <Card className="p-5">
-          <QuestionExcelPanel key={panelKey} ownerUid={owner} run={run} show={show} onChange={setOwn} />
+          <QuestionExcelPanel key={panelKey} ownerUid={owner} run={run} show={show} onChange={refresh} />
         </Card>
         <Card className="p-5 space-y-3">
           <h2 className="font-bold text-lg">新增單題</h2>
