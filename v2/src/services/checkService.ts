@@ -1,4 +1,4 @@
-import { addDoc, deleteDoc, deleteField, doc, getDocs, increment, runTransaction, writeBatch } from 'firebase/firestore';
+import { addDoc, deleteDoc, deleteField, doc, getCountFromServer, getDocs, increment, query, runTransaction, where, writeBatch } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import type { CheckField, ClassInfo, CorrectionItem, Question } from '../types';
 import { todayStr } from './fishEngine';
@@ -55,10 +55,21 @@ export function pendingCount(items: CorrectionItem[]): number {
   return items.reduce((a, x) => a + x.pending.length, 0);
 }
 
-/** 老師自己的題目（全部科目年級，通常不多）；內建題庫另外按科目×年級下載 */
-export async function loadOwnQuestions(ownerUid: string): Promise<Question[]> {
-  const snap = await getDocs(questionsCol(ownerUid));
+const ownQuery = (ownerUid: string, subject: string, grade: number) =>
+  query(questionsCol(ownerUid), where('subject', '==', subject), where('grade', '==', grade));
+
+/**
+ * 老師自己的題目：只讀一個科目×年級。
+ * 不要一次讀全部：老師匯入幾千題後，每位學生每次打開練習都會讀幾千次，全班一節課就用光一天的免費額度。
+ */
+export async function loadOwnQuestions(ownerUid: string, subject: string, grade: number): Promise<Question[]> {
+  const snap = await getDocs(ownQuery(ownerUid, subject, grade));
   return snap.docs.map((d) => ({ ...(d.data() as Omit<Question, 'id'>), id: d.id }));
+}
+
+/** 老師自己的題數：用計數查詢，不下載題目（每 1,000 題只算 1 次讀取） */
+export async function countOwnQuestions(ownerUid: string, subject: string, grade: number): Promise<number> {
+  return (await getCountFromServer(ownQuery(ownerUid, subject, grade))).data().count;
 }
 
 export function addQuestion(ownerUid: string, q: Omit<Question, 'id'>) {

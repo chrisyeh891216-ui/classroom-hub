@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { GRADES, MIN_QUIZ_QUESTIONS, QUIZ_REWARD, QUIZ_REWARD_LOWER, QUIZ_SUBJECTS, quizReward } from '../../constants';
 import { Button, Toast } from '../../components/ui';
 import { useToast } from '../../hooks/useToast';
-import { loadOwnQuestions, pickRandom } from '../../services/checkService';
+import { countOwnQuestions, loadOwnQuestions, pickRandom } from '../../services/checkService';
 import { builtinCount, builtinQuestions } from '../../services/builtinQuestions';
 import { adjust, bumpQuizCount } from '../../services/studentService';
 import { recordAttempt } from '../../services/itemAnalysis';
@@ -24,35 +24,59 @@ type Step =
 
 /**
  * 自主練習：選科目 → 選年級 → 一題一題作答（點選即送出、不能改）→ 看結果、可再挑戰新題目。
- * 老師自己的題目在進來時讀一次；內建題目選了年級才下載那一科那一年級的小檔。
+ * 老師自己的題目：選科目時只查各年級題數，選了年級才讀那一科那一年級的題目；
+ * 內建題目選了年級才下載那一科那一年級的小檔。
  */
+// 這台平板開著網頁期間，同一份題數、題目只向資料庫讀一次：換分頁、再挑戰、換年級回來都不重讀
+const ownCache = new Map<string, Promise<Question[]>>();
+const countCache = new Map<string, Promise<number>>();
+function cached<T>(map: Map<string, Promise<T>>, key: string, load: () => Promise<T>): Promise<T> {
+  let p = map.get(key);
+  if (!p) {
+    p = load();
+    map.set(key, p);
+    p.catch(() => map.delete(key));
+  }
+  return p;
+}
+const ownOf = (ownerUid: string, subject: string, grade: number) =>
+  cached(ownCache, `${ownerUid}|${subject}|${grade}`, () => loadOwnQuestions(ownerUid, subject, grade));
+const ownCountOf = (ownerUid: string, subject: string, grade: number) =>
+  cached(countCache, `${ownerUid}|${subject}|${grade}`, () => countOwnQuestions(ownerUid, subject, grade));
+
 export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Props) {
   const { msg, show, run } = useToast();
   const [step, setStep] = useState<Step>({ at: 'subject' });
   const [loading, setLoading] = useState(false);
-  const [own, setOwn] = useState<Question[] | null>(null);
+  /** 目前選的科目各年級，老師自己出的題數；null＝查詢中 */
+  const [ownCounts, setOwnCounts] = useState<Record<number, number> | null>(null);
+  const countSubject = step.at === 'grade' ? step.subject : null;
 
   useEffect(() => {
+    if (!countSubject) return;
     let live = true;
-    loadOwnQuestions(ownerUid).then(
-      (list) => live && setOwn(list),
+    setOwnCounts(null);
+    Promise.all(GRADES.map((g) => ownCountOf(ownerUid, countSubject, g))).then(
+      (ns) => live && setOwnCounts(Object.fromEntries(GRADES.map((g, k) => [g, ns[k]]))),
       () => {
         if (!live) return;
-        setOwn([]);
+        setOwnCounts({});
         show('讀不到老師自己出的題目，先用內建題目練習');
       },
     );
     return () => {
       live = false;
     };
-  }, [ownerUid, show]);
-
-  const ownOf = (subject: string, grade: number) => (own ?? []).filter((q) => q.subject === subject && q.grade === grade);
+  }, [ownerUid, countSubject, show]);
 
   const start = async (subject: string, grade: number) => {
     setLoading(true);
     try {
-      const pool = [...(await builtinQuestions(subject, grade)), ...ownOf(subject, grade)];
+      const [builtin, own] = await Promise.all([
+        builtinQuestions(subject, grade),
+        ownOf(ownerUid, subject, grade).catch(() => [] as Question[]),
+      ]);
+      const pool = [...builtin, ...own];
       if (pool.length < MIN_QUIZ_QUESTIONS) return show(`${grade} 年級${subject}題目不足 ${MIN_QUIZ_QUESTIONS} 題，請老師補題`);
       setStep({ at: 'quiz', subject, grade, pool, qs: pickRandom(pool, MIN_QUIZ_QUESTIONS), chosen: [] });
     } catch {
@@ -99,7 +123,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
   }
 
   if (step.at === 'grade') {
-    if (own === null) return <p>題目載入中…</p>;
+    if (ownCounts === null) return <p>題目載入中…</p>;
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
@@ -108,7 +132,7 @@ export default function QuizZone({ classId, ownerUid, s, grade: classGrade }: Pr
         </div>
         <div className="grid grid-cols-3 gap-3">
           {GRADES.map((g) => {
-            const n = builtinCount(step.subject, g) + ownOf(step.subject, g).length;
+            const n = builtinCount(step.subject, g) + (ownCounts[g] ?? 0);
             return (
               <button key={g} disabled={n < MIN_QUIZ_QUESTIONS} onClick={() => start(step.subject, g)}
                 className={`rounded-xl border-2 py-4 disabled:opacity-40 ${g === classGrade ? 'bg-earth text-ivory border-earth' : 'bg-ivory border-line'}`}>

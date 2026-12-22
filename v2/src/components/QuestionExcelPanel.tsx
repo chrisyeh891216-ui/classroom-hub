@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, Modal } from './ui';
 import { parseWordQuestions, readDocxText, type DraftQuestion } from '../services/wordQuestions';
 import { GRADES, MIN_QUIZ_QUESTIONS, QUIZ_SUBJECTS } from '../constants';
-import { importQuestions, loadOwnQuestions } from '../services/checkService';
+import { countOwnQuestions, importQuestions } from '../services/checkService';
 import { builtinCount } from '../services/builtinQuestions';
 import { downloadTemplate, parseExcel } from '../services/excelService';
 import type { Question } from '../types';
@@ -11,23 +11,24 @@ interface Props {
   ownerUid: string;
   run: (fn: () => Promise<unknown>, ok?: string) => Promise<void>;
   show: (msg: string) => void;
-  /** 老師自己的題目（不含內建題庫） */
-  onChange?: (own: Question[]) => void;
+  /** 匯入新題目後交給外層重讀（外層會重建這個面板）；沒給就自己重讀題數 */
+  onChange?: () => void;
 }
 
 /** 題庫：下載範本、上傳 Excel 或 Word、科目×年級題數表 */
 export default function QuestionExcelPanel({ ownerUid, run, show, onChange }: Props) {
-  const [own, setOwn] = useState<Question[] | null>(null);
+  /** 老師自己出的題數，key 為「科目-年級」；用計數查詢，不下載題目。null＝查詢中 */
+  const [own, setOwn] = useState<Record<string, number> | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<{ items: DraftQuestion[]; skipped: number; name: string } | null>(null);
 
   const reload = async () => {
-    const list = await loadOwnQuestions(ownerUid);
-    setOwn(list);
-    onChange?.(list);
+    const cells = QUIZ_SUBJECTS.flatMap((s) => GRADES.map((g) => [s, g] as const));
+    const ns = await Promise.all(cells.map(([s, g]) => countOwnQuestions(ownerUid, s, g)));
+    setOwn(Object.fromEntries(cells.map(([s, g], k) => [`${s}-${g}`, ns[k]])));
   };
   useEffect(() => {
-    reload();
+    reload().catch(() => show('讀取題數失敗，請重新整理'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ownerUid]);
 
@@ -48,14 +49,14 @@ export default function QuestionExcelPanel({ ownerUid, run, show, onChange }: Pr
       const { items, skipped } = await parseExcel(file);
       if (!items.length) throw new Error('檔案裡沒有可匯入的題目，請對照範本格式');
       await importQuestions(ownerUid, items);
-      await reload();
+      await (onChange ? onChange() : reload());
       show(`已匯入 ${items.length} 題${skipped ? `，略過 ${skipped} 列格式不符` : ''}`);
     } catch (e) {
       show(e instanceof Error ? e.message : '匯入失敗');
     }
   };
 
-  const count = (s: string, g: number) => builtinCount(s, g) + (own ?? []).filter((q) => q.subject === s && q.grade === g).length;
+  const count = (s: string, g: number) => builtinCount(s, g) + (own?.[`${s}-${g}`] ?? 0);
 
   return (
     <div className="space-y-4">
@@ -73,7 +74,7 @@ export default function QuestionExcelPanel({ ownerUid, run, show, onChange }: Pr
         <WordPreview draft={draft} onClose={() => setDraft(null)}
           onImport={async (items) => {
             await importQuestions(ownerUid, items);
-            await reload();
+            await (onChange ? onChange() : reload());
             setDraft(null);
             show(`已匯入 ${items.length} 題`);
           }} />
