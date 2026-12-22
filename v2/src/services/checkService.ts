@@ -1,4 +1,4 @@
-import { addDoc, deleteDoc, deleteField, doc, getCountFromServer, getDocs, increment, query, runTransaction, where, writeBatch } from 'firebase/firestore';
+import { addDoc, deleteDoc, deleteField, doc, documentId, getCountFromServer, getDocs, increment, limit, orderBy, query, runTransaction, startAt, where, writeBatch } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import type { CheckField, ClassInfo, CorrectionItem, Question } from '../types';
 import { todayStr } from './fishEngine';
@@ -65,6 +65,22 @@ const ownQuery = (ownerUid: string, subject: string, grade: number) =>
 export async function loadOwnQuestions(ownerUid: string, subject: string, grade: number): Promise<Question[]> {
   const snap = await getDocs(ownQuery(ownerUid, subject, grade));
   return snap.docs.map((d) => ({ ...(d.data() as Omit<Question, 'id'>), id: d.id }));
+}
+
+/**
+ * 從老師自己的題目（一個科目×年級）隨機抽 n 題，只讀這 n 題。
+ * 題目文件編號本身是隨機字串：隨機產生一個編號，從那裡往後取 n 題，不夠再從頭補。
+ */
+export async function drawOwnQuestions(ownerUid: string, subject: string, grade: number, n: number): Promise<Question[]> {
+  if (n <= 0) return [];
+  const sorted = query(ownQuery(ownerUid, subject, grade), orderBy(documentId()));
+  const from = doc(questionsCol(ownerUid)).id;
+  const docs = (await getDocs(query(sorted, startAt(from), limit(n)))).docs;
+  if (docs.length < n) {
+    const more = (await getDocs(query(sorted, limit(n - docs.length)))).docs;
+    docs.push(...more.filter((d) => !docs.some((x) => x.id === d.id)));
+  }
+  return docs.map((d) => ({ ...(d.data() as Omit<Question, 'id'>), id: d.id }));
 }
 
 /** 老師自己的題數：用計數查詢，不下載題目（每 1,000 題只算 1 次讀取） */

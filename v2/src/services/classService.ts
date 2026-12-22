@@ -217,10 +217,21 @@ function lobbyOf(students: Student[]): ClassLobby {
   return { fish: Object.fromEntries(students.map((s) => [s.seat, { stage: s.fishStage, color: s.fishColor, species: s.fishSpecies }])) };
 }
 
-/** 老師端開著時，把選魚大廳同步成最新的魚（只有內容改變才寫入） */
+/**
+ * 老師端開著時，把選魚大廳同步成最新的魚（只有內容改變才寫入）。
+ * 逐欄比對：資料庫傳回的欄位順序和程式寫入的不同，整包轉文字比對會永遠「不一樣」，每次畫面更新都多寫一次。
+ */
 export function syncLobby(classId: string, students: Student[], current: ClassLobby | null): Promise<void> | undefined {
   const next = lobbyOf(students);
-  if (current && JSON.stringify(current.fish) === JSON.stringify(next.fish)) return;
+  const same = (a: ClassLobby['fish'], b: ClassLobby['fish']) => {
+    const keys = Object.keys(b);
+    return Object.keys(a).length === keys.length && keys.every((k) => {
+      const x = a[k];
+      const y = b[k];
+      return !!x && x.stage === y.stage && x.color === y.color && x.species === y.species;
+    });
+  };
+  if (current && same(current.fish, next.fish)) return;
   return setDoc(lobbyRef(classId), next);
 }
 
