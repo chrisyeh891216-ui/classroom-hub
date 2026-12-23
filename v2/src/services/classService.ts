@@ -304,9 +304,16 @@ export async function clearDrawHistory(classId: string): Promise<void> {
   await updateDoc(classRef(classId), { classPrizes: [] });
 }
 
-/** 更新老師私有名冊（姓名、PIN）；只寫有給的欄位 */
-export function saveRoster(classId: string, names: Record<string, string>, pins: Record<string, string>) {
-  return setDoc(privateRosterRef(classId), { names, pins }, { merge: true });
+/**
+ * 更新老師私有名冊（姓名、PIN）：只改有給的座號，其他座號原封不動。
+ * 用逐座號欄位路徑寫入；不能用 setDoc merge 整包寫 { names, pins }，
+ * 因為其中一邊是空物件時，Firestore 會把整個 names（或 pins）換成空的。
+ */
+export async function saveRoster(classId: string, names: Record<string, string>, pins: Record<string, string>): Promise<void> {
+  const fields: Record<string, string> = {};
+  for (const [seat, name] of Object.entries(names)) fields[`names.${seat}`] = name;
+  for (const [seat, pin] of Object.entries(pins)) fields[`pins.${seat}`] = pin;
+  if (Object.keys(fields).length) await updateDoc(privateRosterRef(classId), fields);
 }
 
 /** 依 Excel 名冊一次寫入姓名、PIN、幹部；名冊裡新出現的座號會新增魚卵 */
