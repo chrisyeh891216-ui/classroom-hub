@@ -99,6 +99,18 @@ export async function repairClass(classId: string): Promise<void> {
   if (writes) await batch.commit();
 }
 
+/** 名冊裡沒有 PIN 的座號補上預設 0000（已有的 PIN 不動），沒有 PIN 的學生登入不了 */
+export async function ensureDefaultPins(classId: string): Promise<void> {
+  await runTransaction(db, async (tx) => {
+    const info = (await tx.get(classRef(classId))).data() as Partial<ClassInfo> | undefined;
+    const roster = await tx.get(privateRosterRef(classId));
+    if (!info?.seats || !roster.exists()) return;
+    const pins = (roster.data() as Partial<PrivateRoster>).pins ?? {};
+    const missing = info.seats.filter((seat) => !pins[seat]);
+    if (missing.length) tx.update(privateRosterRef(classId), Object.fromEntries(missing.map((seat) => [`pins.${seat}`, '0000'])));
+  });
+}
+
 export interface MyClass {
   id: string;
   name: string;
