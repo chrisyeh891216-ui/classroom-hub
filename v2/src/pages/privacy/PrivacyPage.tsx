@@ -6,10 +6,11 @@ import { Card } from '../../components/ui';
  * 每一句都對應 firestore.rules（誰能讀）、classService.ts 的 deleteClass／removeStudent（怎麼刪），改了那兩處要一起改這裡。
  */
 const WHO: { what: string; who: string }[] = [
-  { what: '姓名、PIN', who: '建立班級的老師。學生和其他老師都看不到。' },
-  { what: '加扣分紀錄、練習作答', who: '建立班級的老師。學生和其他老師都看不到。' },
+  { what: '姓名、PIN', who: '建立班級的老師。學生和別班老師都看不到。' },
+  { what: '加扣分紀錄、練習作答', who: '建立班級的老師。學生和別班老師都看不到。' },
   { what: '積分、魚和背包、每日打勾、幹部、小組、訂正名單、公告、聯絡簿', who: '建立班級的老師，以及輸入正確 PIN 的同班學生。系統只用座號表示，不附姓名。' },
   { what: '座號和魚的樣子', who: '拿到學生端網址（QR code）的人，不用 PIN 就看得到，沒有姓名。' },
+  { what: '以上全部', who: '網站的管理者。因為要維護資料庫，權限上看得到所有班級的資料。' },
 ];
 
 const SECTIONS: { title: string; items: string[] }[] = [
@@ -27,7 +28,6 @@ const SECTIONS: { title: string; items: string[] }[] = [
     title: '放在哪裡',
     items: [
       '存在 Google 的 Firebase 雲端資料庫，所有班級共用同一個資料庫，用權限規則分開。',
-      '網站的管理者負責維護資料庫，權限上看得到所有班級的資料。',
       '老師和學生的瀏覽器只記住登入狀態、上次選的班級和倒數秒數。',
       '網站沒有放廣告，也沒有流量追蹤程式；登入按鈕和字型由 Google 提供。',
     ],

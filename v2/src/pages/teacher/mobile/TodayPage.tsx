@@ -2,8 +2,8 @@ import { useState, type ReactNode } from 'react';
 import ContactBookEditor, { dayLabel } from '../../../components/ContactBookEditor';
 import Icon, { type IconName } from '../../../components/Icon';
 import { Button, Card } from '../../../components/ui';
+import { useCheckToggle } from '../../../hooks/useCheckToggle';
 import { CHECK_LOADING } from '../../../hooks/useLive';
-import { toggleCheck } from '../../../services/checkService';
 import { saveContactBook } from '../../../services/classService';
 import { todayStr } from '../../../services/fishEngine';
 import type { ClassInfo, DailyCheck, Student } from '../../../types';
@@ -54,13 +54,13 @@ export default function TodayPage(props: Props) {
 function Homework({ classId, students, check, run }: Props) {
   // 這次點過的座號留在原位變綠色：連點時不會因為格子往前補而勾到下一位，再點一次也能撤銷
   const [tapped, setTapped] = useState<number[]>([]);
-  const by = (seat: number) => check.homework[seat];
+  const { by, toggle } = useCheckToggle(classId, 'homework', check, run);
   const missing = students.filter((s) => !by(s.seat)).length;
   const shown = students.filter((s) => !by(s.seat) || tapped.includes(s.seat));
 
   const tap = ({ seat }: Student) => {
     setTapped((list) => (list.includes(seat) ? list : [...list, seat]));
-    run(() => toggleCheck(classId, 'homework', seat, !by(seat), '老師'));
+    toggle(seat);
   };
 
   return (
