@@ -15,17 +15,28 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # 新版在 v3 分支，和舊版（main 的 v2/）分開建置，放在各自的網址；分支更新後要手動執行這個流程才會發布
+      - uses: actions/checkout@v4
+        with:
+          ref: v3
+          path: next
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: v2/package-lock.json
+          cache-dependency-path: |
+            v2/package-lock.json
+            next/v2/package-lock.json
       - run: npm ci
         working-directory: v2
       - run: npm run build
         working-directory: v2
+      - run: npm ci
+        working-directory: next/v2
+      - run: npm run build
+        working-directory: next/v2
       # 根網址只放一頁轉址到 /v2/，舊網址進來也能到新版
-      - run: mkdir -p _site && cp site/index.html _site/ && cp -r v2/dist _site/v2
+      - run: mkdir -p _site && cp site/index.html _site/ && cp -r v2/dist _site/v2 && cp -r next/v2/dist _site/v3
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
