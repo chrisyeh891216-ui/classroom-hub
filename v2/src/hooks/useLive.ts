@@ -83,7 +83,8 @@ export function useStudent(classId: string | undefined, seat: number | null) {
   return student;
 }
 
-const EMPTY: DailyCheck = { homework: {}, correction: {}, exercise: {} };
+/** 今天的打勾還沒讀到時的值；用 === 比對就能分辨「還在讀」和「真的沒人打勾」 */
+export const CHECK_LOADING: DailyCheck = { homework: {}, correction: {}, exercise: {} };
 
 /**
  * 今天的日期，過了午夜會自動換成新的一天。
@@ -100,10 +101,10 @@ function useToday() {
 
 export function useDailyCheck(classId: string | undefined) {
   const today = useToday();
-  const [check, setCheck] = useState<DailyCheck>(EMPTY);
+  const [check, setCheck] = useState<DailyCheck>(CHECK_LOADING);
   useEffect(() => {
     if (!classId) return;
-    setCheck(EMPTY);
+    setCheck(CHECK_LOADING);
     return onSnapshot(checkRef(classId, today), (snap) => {
       const d = snap.data() as Partial<DailyCheck> | undefined;
       setCheck({ homework: d?.homework ?? {}, correction: d?.correction ?? {}, exercise: d?.exercise ?? {} });

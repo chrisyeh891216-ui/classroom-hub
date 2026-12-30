@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button, Card } from '../components/ui';
 import PixelFish from '../components/PixelFish';
 import HelpGuide from '../components/HelpGuide';
@@ -16,7 +16,7 @@ const lastKey = (uid: string) => `hub-last-class-${uid}`;
 const ENTRIES = [
   { path: 'board', title: '大白板公共端', desc: '教室投影・魚缸舞台・計時器', icon: 'icons/board.png' },
   { path: 'student', title: '學生掃碼端', desc: '點選自己的魚＋PIN・養魚抽獎練習', icon: 'fish/goldfish-coral.png' },
-  { path: 'teacher/mobile', title: '手機教師端', desc: '九宮格快速打勾加分', icon: 'icons/phone.png' },
+  { path: 'teacher/mobile', title: '手機教師端', desc: '今天一頁看完・打勾加分', icon: 'icons/phone.png' },
   { path: 'teacher/admin', title: '電腦後台端', desc: '週結算・獎池・題庫・名冊・刪班', icon: 'icons/admin.png' },
 ];
 
@@ -28,7 +28,7 @@ function Logo() {
         <PixelFish species="clown" color="sand" stage={4} flip />
       </div>
       <h1 className="text-3xl font-bold tracking-wide">Classroom Hub</h1>
-      <p className="text-earth mt-1">班級經營・魚缸養成儀表板 V2.0</p>
+      <p className="text-earth mt-1">班級經營・魚缸養成儀表板 V3.0（新版）</p>
     </header>
   );
 }
@@ -69,10 +69,15 @@ function LoginPage() {
         <p className="text-xs text-ink/40 pt-2">學生不用登入這裡：請掃大白板上的「診斷練習」QR code。</p>
         <HelpGuide className="text-sm" />
       </Card>
-      <p className="w-full max-w-sm text-[11px] text-ink/40 leading-relaxed mt-4">
-        資料說明：班級、名冊與學生紀錄存放在本網站使用的 Google Firebase 資料庫。每位老師只能讀寫自己建立的班級，學生只看得到自己的魚；
-        名冊僅需座號與姓名（可用暱稱），請勿填入身分證字號等敏感資料。學期結束可在後台將整班資料刪除。
-      </p>
+      <Card className="w-full max-w-sm p-5 mt-4">
+        <h2 className="font-bold">學生資料放在哪裡</h2>
+        <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-ink/70 leading-relaxed">
+          <li>存座號、姓名或暱稱、班級紀錄，放在 Google Firebase 資料庫</li>
+          <li>姓名和 PIN 不會給學生或其他老師看到</li>
+          <li>學期結束可以整班刪除</li>
+        </ul>
+        <Link to="/privacy" className="inline-block mt-3 text-earth underline">看完整的學生資料說明</Link>
+      </Card>
     </div>
   );
 }

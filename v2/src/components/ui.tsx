@@ -66,7 +66,7 @@ export function Stat({ label, value }: { label: string; value: ReactNode }) {
 export function Toast({ msg }: { msg: string }) {
   if (!msg) return null;
   return (
-    <div key={msg} className="toast-in fixed left-1/2 -translate-x-1/2 bottom-6 z-50 bg-ink text-ivory px-4 py-2 rounded-full shadow-lg text-sm"
+    <div key={msg} className="toast-in pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-6 z-50 bg-ink text-ivory px-4 py-2 rounded-full shadow-lg text-sm"
       role="status">
       {msg}
     </div>

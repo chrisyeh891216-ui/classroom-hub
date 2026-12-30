@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ROLES, roleOf } from '../../constants';
 import ClassStatus from '../../components/ClassStatus';
+import { dayLabel } from '../../components/ContactBookEditor';
+import Icon, { type IconName } from '../../components/Icon';
 import QuestionExcelPanel from '../../components/QuestionExcelPanel';
 import { Button, Modal, Toast } from '../../components/ui';
 import { useClassInfo, useDailyCheck, useLobbySync, useNamedStudents } from '../../hooks/useLive';
@@ -9,13 +11,22 @@ import { useToast } from '../../hooks/useToast';
 import { pendingCount } from '../../services/checkService';
 import { saveRoster, triggerCatch, updateClass } from '../../services/classService';
 import { adjust, setRole } from '../../services/studentService';
-import type { ClassInfo, Student } from '../../types';
+import { todayStr } from '../../services/fishEngine';
+import type { CheckField, ClassInfo, Student } from '../../types';
 import MobileToolsPanel from './MobileToolsPanel';
 import CorrectionMode from './mobile/CorrectionMode';
 import DailyTaskMode from './mobile/DailyTaskMode';
 import SeatGrid from './mobile/SeatGrid';
+import TodayPage from './mobile/TodayPage';
 
 type Mode = 'task' | 'perform' | 'checker' | 'correction' | 'plus' | 'minus' | 'role' | 'pin' | 'bank';
+
+type Tab = 'today' | 'more';
+
+const TABS: { id: Tab; label: string; icon: IconName }[] = [
+  { id: 'today', label: '今天', icon: 'school' },
+  { id: 'more', label: '更多功能', icon: 'phone' },
+];
 
 const GRID: { id: Mode | 'catch'; label: string }[] = [
   { id: 'task', label: '每日任務' },
@@ -63,6 +74,9 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
   const subject = info.mode === 'subject';
   const grid = GRID.filter((g) => (subject ? !HOMEROOM_ONLY.includes(g.id) : g.id !== 'perform'));
   const [mode, setMode] = useState<Mode>(subject ? 'perform' : 'task');
+  // 科任班沒有作業、訂正、聯絡簿，所以沒有「今天」
+  const [tab, setTab] = useState<Tab>(subject ? 'more' : 'today');
+  const [taskField, setTaskField] = useState<CheckField>('homework');
   const [undo, setUndo] = useState<{ seat: number; delta: number; health?: number } | null>(null);
   const [editing, setEditing] = useState<Student | null>(null);
   const [newPin, setNewPin] = useState('');
@@ -70,7 +84,15 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
   const tapGrid = (id: Mode | 'catch') => {
     if (id === 'catch') return run(() => triggerCatch(classId, students), '已在大白板降下漁網');
     setMode(id);
+    setTaskField('homework');
     setUndo(null);
+  };
+
+  const checkCorrections = () => {
+    setMode('task');
+    setTaskField('correction');
+    setTab('more');
+    window.scrollTo(0, 0);
   };
 
   const tapSeat = (s: Student) => {
@@ -110,40 +132,67 @@ function MobileBody({ classId, info }: { classId: string; info: ClassInfo }) {
 
   return (
     <div className="min-h-screen p-4 max-w-md mx-auto safe-bottom">
-      <header className="flex items-center justify-between mb-3">
-        <h1 className="font-bold text-2xl text-ink/90">{info.name}・教師後台</h1>
-        <Link to={`/teacher/admin/${encodeURIComponent(classId)}`} className="text-ink/50 underline shrink-0">完整管理</Link>
-      </header>
+      {/* 切到「更多功能」時只是藏起來，寫到一半的聯絡簿不會不見 */}
+      {!subject && (
+        <div hidden={tab !== 'today'}>
+          <header className="flex items-center justify-between mb-3">
+            <h1 className="font-bold text-2xl text-ink/90">{info.name}・今天</h1>
+            <span className="text-ink/50 shrink-0">{dayLabel(todayStr())}</span>
+          </header>
+          <TodayPage classId={classId} info={info} students={students} check={check} run={run} onCheckCorrections={checkCorrections} />
+        </div>
+      )}
+      {tab === 'more' && (
+        <>
+          <header className="flex items-center justify-between mb-3">
+            <h1 className="font-bold text-2xl text-ink/90">{info.name}・教師後台</h1>
+            <Link to={`/teacher/admin/${encodeURIComponent(classId)}`} className="text-ink/50 underline shrink-0">完整管理</Link>
+          </header>
 
-      <p className="text-ink/50 mb-2">功能</p>
-      <div className="grid grid-cols-3 gap-3">
-        {grid.map((g) => (
-          <button key={g.id} onClick={() => tapGrid(g.id)}
-            className={`rounded-xl border-2 py-4 text-lg font-bold press ${mode === g.id ? `${ACTIVE[g.id as Mode]} text-ivory` : 'bg-ivory border-line text-ink'}`}>
-            {g.label}{g.id === 'correction' && `（${pendingCount(info.corrections)}）`}
-          </button>
-        ))}
-      </div>
+          <p className="text-ink/50 mb-2">功能</p>
+          <div className="grid grid-cols-3 gap-3">
+            {grid.map((g) => (
+              <button key={g.id} onClick={() => tapGrid(g.id)}
+                className={`rounded-xl border-2 py-4 text-lg font-bold press ${mode === g.id ? `${ACTIVE[g.id as Mode]} text-ivory` : 'bg-ivory border-line text-ink'}`}>
+                {g.label}{g.id === 'correction' && `（${pendingCount(info.corrections)}）`}
+              </button>
+            ))}
+          </div>
 
-      <MobileToolsPanel classId={classId} info={info} students={students} run={run} />
+          <MobileToolsPanel classId={classId} info={info} students={students} run={run} />
 
-      <div className="mt-4">
-        {mode === 'task' && <DailyTaskMode classId={classId} students={students} check={check} run={run} />}
-        {mode === 'correction' && <CorrectionMode classId={classId} info={info} students={students} run={run} />}
-        {mode === 'bank' && <QuestionExcelPanel ownerUid={info.ownerUid} run={run} show={show} />}
-        {!['task', 'correction', 'bank'].includes(mode) && (
-          <>
-            {mode === 'perform' && <p className="text-sm text-ink/60 mb-2">點座號＝這節課表現好：積分 +1、今天的健康 +1（每天午夜歸零）。</p>}
-            {undo && (mode === 'plus' || mode === 'minus' || mode === 'perform') && (
-              <div className="flex justify-end mb-3">
-                <Button variant="secondary" onClick={doUndo}>↩ 復原上一筆</Button>
-              </div>
+          <div className="mt-4">
+            {mode === 'task' && <DailyTaskMode classId={classId} students={students} check={check} initialField={taskField} run={run} />}
+            {mode === 'correction' && <CorrectionMode classId={classId} info={info} students={students} run={run} />}
+            {mode === 'bank' && <QuestionExcelPanel ownerUid={info.ownerUid} run={run} show={show} />}
+            {!['task', 'correction', 'bank'].includes(mode) && (
+              <>
+                {mode === 'perform' && <p className="text-sm text-ink/60 mb-2">點座號＝這節課表現好：積分 +1、今天的健康 +1（每天午夜歸零）。</p>}
+                {undo && (mode === 'plus' || mode === 'minus' || mode === 'perform') && (
+                  <div className="flex justify-end mb-3">
+                    <Button variant="secondary" onClick={doUndo}>↩ 復原上一筆</Button>
+                  </div>
+                )}
+                {mode === 'checker' && <p className="text-sm text-ink/60 mb-2">點座號指派檢核員（{info.checkers.length}/2）</p>}
+                <SeatGrid students={students} isOn={isOn} label={label} onColor={ACTIVE[mode]} onTap={tapSeat} />
+              </>
             )}
-            {mode === 'checker' && <p className="text-sm text-ink/60 mb-2">點座號指派檢核員（{info.checkers.length}/2）</p>}
-            <SeatGrid students={students} isOn={isOn} label={label} onColor={ACTIVE[mode]} onTap={tapSeat} />
-          </>
-        )}
-      </div>
+          </div>
+        </>
+      )}
+
+      {!subject && (
+        <nav className="fixed inset-x-0 bottom-0 z-40 bg-ivory border-t border-line pb-[env(safe-area-inset-bottom)]">
+          <div className="max-w-md mx-auto grid grid-cols-2">
+            {TABS.map((t) => (
+              <button key={t.id} onClick={() => setTab(t.id)} aria-current={tab === t.id ? 'page' : undefined}
+                className={`py-2 flex flex-col items-center gap-0.5 press ${tab === t.id ? 'text-earth font-bold' : 'text-ink/60'}`}>
+                <Icon name={t.icon} scale={2} />{t.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
 
       <Modal open={!!editing} onClose={() => setEditing(null)} title={`${editing?.seat ?? ''} 號 ${editing?.name ?? ''}`}>
         {editing && mode === 'role' && (

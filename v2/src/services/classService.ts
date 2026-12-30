@@ -23,7 +23,7 @@ import {
   roleOf,
   WEEKLY_SALARY,
 } from '../constants';
-import type { ClassInfo, ClassLobby, ClassMode, DailyCheck, FeedEvent, LiveEvent, PrivateRoster, Student } from '../types';
+import type { ClassInfo, ClassLobby, ClassMode, ContactBook, DailyCheck, FeedEvent, LiveEvent, PrivateRoster, Student } from '../types';
 import type { RosterRow } from './excelService';
 import { escapeRate, pickFeeder, todayStr, weekStr } from './fishEngine';
 import { checkRef, classRef, lobbyRef, privateRosterRef, studentRef, teacherRef, txCol, uid } from './refs';
@@ -222,6 +222,14 @@ export async function ensureDailyReset(classId: string): Promise<void> {
 
 export function updateClass(classId: string, patch: Partial<ClassInfo>) {
   return updateDoc(classRef(classId), patch);
+}
+
+/** 聯絡簿預設字級（大白板，px） */
+export const CONTACT_BOOK_FONT = 32;
+
+/** 存聯絡簿：大白板與手機共用，只改有給的欄位，其他沿用目前內容 */
+export function saveContactBook(classId: string, book: ContactBook | undefined, patch: Partial<ContactBook>) {
+  return updateClass(classId, { contactBook: { text: '', date: todayStr(), fontSize: CONTACT_BOOK_FONT, ...book, ...patch } });
 }
 
 /** 選魚大廳的內容：每個座號的魚長什麼樣子 */

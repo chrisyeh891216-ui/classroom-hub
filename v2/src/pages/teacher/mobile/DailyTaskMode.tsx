@@ -8,14 +8,16 @@ interface Props {
   classId: string;
   students: Student[];
   check: DailyCheck;
+  /** 打開時先看哪一項 */
+  initialField: CheckField;
   run: (fn: () => Promise<unknown>, ok?: string) => Promise<void>;
 }
 
 const FIELDS: CheckField[] = ['homework', 'correction', 'exercise'];
 
 /** 每日任務：作業／訂正／運動，各自打勾 = 當日健康 +1；格子顯示是誰勾的 */
-export default function DailyTaskMode({ classId, students, check, run }: Props) {
-  const [field, setField] = useState<CheckField>('homework');
+export default function DailyTaskMode({ classId, students, check, initialField, run }: Props) {
+  const [field, setField] = useState<CheckField>(initialField);
   const [optimistic, setOptimistic] = useState<Record<string, string | null>>({});
 
   const by = (seat: number): string | undefined => {

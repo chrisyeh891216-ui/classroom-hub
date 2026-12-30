@@ -1,6 +1,6 @@
 {
-  "name": "Classroom Hub 班級魚缸",
-  "short_name": "班級魚缸",
+  "name": "Classroom Hub 班級魚缸（新版）",
+  "short_name": "魚缸新版",
   "description": "班級經營與像素魚缸養成：打勾加分、抽卡、自主練習",
   "start_url": "./",
   "scope": "./",
